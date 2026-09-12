@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zstack on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <link>https://wanzi.dev/tags/zstack/</link>
+    <description>Recent content in Zstack on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
+    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
+    <copyright>丸子有记</copyright>
+    <lastBuildDate>Sat, 14 Jun 2025 11:00:00 +0800</lastBuildDate>
+    
+        <atom:link href="https://wanzi.dev/tags/zstack/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>In-depth Comparison of Enterprise Private Cloud Platforms: ZStack vs TStack</title>
+      <link>https://wanzi.dev/post/tools-zstack-tstack/</link>
+      <pubDate>Sat, 14 Jun 2025 11:00:00 +0800</pubDate>
+      <author>wzdushu@gmail.com (wanzi)</author>
+      <guid>https://wanzi.dev/post/tools-zstack-tstack/</guid>
+      
+        <description>&lt;p&gt;Comparison between ZStack and TStack (Tencent Cloud Private Cloud)&lt;/p&gt;
+&lt;p&gt;Due to the specific requirements of financial clients, a selection process for third-party private cloud platforms is necessary during private delivery. This comparison focuses primarily on ZStack and TStack:&lt;/p&gt;
+&lt;p&gt;In the private/hybrid cloud market, &lt;strong&gt;ZStack&lt;/strong&gt; (Yunzhou Tech, backed by Alibaba Cloud) and &lt;strong&gt;TStack&lt;/strong&gt; (Tencent Cloud&amp;rsquo;s proprietary full-stack cloud solution, now mostly integrated into the &lt;strong&gt;TCE/TCS&lt;/strong&gt; ecosystem) represent two typical categories. The former is known for &amp;ldquo;productization, lightweight, independent vendor,&amp;rdquo; while the latter focuses on &amp;ldquo;full-stack capabilities, same source as public cloud, and big tech ecosystem.&amp;rdquo;&lt;/p&gt;
+&lt;h2 id=&#34;1-core-positioning-and-background&#34;&gt;1. Core Positioning and Background&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Dimension&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack (Yunzhou Tech)&lt;/strong&gt;&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack / TCE (Tencent Cloud)&lt;/strong&gt;&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Vendor Nature&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Independent Software Vendor (ISV)&lt;/strong&gt; focused on cloud platform software R&amp;amp;D with strong neutrality.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Cloud Service Provider (CSP)&lt;/strong&gt; representing Tencent&amp;rsquo;s internal technology output, heavily dependent on the Tencent ecosystem.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Core Positioning&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Productized Private Cloud / HCI&lt;/strong&gt; Emphasizes &amp;ldquo;Simple, Scalable, Strong, Smart&amp;rdquo; (4S), positioning as a VMware replacement and for small-to-medium scale private clouds.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Full-Stack Private Cloud / Industry Cloud&lt;/strong&gt; Emphasizes &amp;ldquo;public cloud experience in a private deployment,&amp;rdquo; providing full-stack IaaS+PaaS+SaaS capabilities, targeting digital transformation for large government and enterprises.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Technical DNA&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Self-developed architecture (not a modified OpenStack), high code autonomy, lightweight.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Derived from Tencent Cloud (Tencent Cloud Public), deeply customized based on OpenStack/K8s, platform-heavy.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Typical Clients&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;SMEs, hospitals, schools, some SOEs, edge computing scenarios.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Large central SOEs, government bureaus, financial institutions, groups requiring complex PaaS capabilities.&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;2-comparison-of-architecture-and-technical-features&#34;&gt;2. Comparison of Architecture and Technical Features&lt;/h2&gt;
+&lt;h3 id=&#34;21-architecture-design&#34;&gt;2.1 Architecture Design&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ZStack&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Microservices Architecture&lt;/strong&gt;: All components are process-based with no external dependencies (no need for separate MySQL or RabbitMQ deployment), featuring &lt;strong&gt;one-click installation&lt;/strong&gt; and deployment completion within 30 minutes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stateless Design&lt;/strong&gt;: Management nodes support High Availability (HA) with automatic failover.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Seamless Upgrades&lt;/strong&gt;: Supports seamless online upgrades without business interruption.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Complex Distributed Architecture&lt;/strong&gt;: Relies on a large number of middleware components; deployment usually requires professional team intervention with a longer cycle (days/weeks).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Same Source as Public Cloud&lt;/strong&gt;: Underlying technology is highly consistent with Tencent Cloud Public, suitable for scenarios requiring &amp;ldquo;hybrid cloud consistency.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Modular Delivery&lt;/strong&gt;: Allows selection of Enterprise, Big Data, or AI editions, but high integration leads to relatively high coupling.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;22-virtualization-and-containers&#34;&gt;2.2 Virtualization and Containers&lt;/h3&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Feature&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;ZStack&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;TStack (TCE)&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Virtualization Kernel&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Deeply optimized based on KVM with a self-developed management engine, offering extremely low performance overhead.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Based on KVM, inheriting some features of Tencent Cloud Public&amp;rsquo;s Shenlong architecture, with strong performance.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Container Support&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack Zaku&lt;/strong&gt;: Provides a container engine, supporting unified management of VMs and containers, lightweight K8s.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TCS (Tencent Cloud-native Suite)&lt;/strong&gt;: Enterprise-grade K8s platform with extremely rich features, supporting complex microservice governance and DevOps.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Compute-Storage Separation&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Supports ZStack Cube HCI architecture with built-in distributed storage.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Supports integration with Tencent self-developed storage like CBS/CFS, as well as third-party storage.&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;3-xinchuang-localization-and-ecosystem-compatibility&#34;&gt;3. Xinchuang (Localization) and Ecosystem Compatibility&lt;/h2&gt;
+&lt;p&gt;With the deepening of domestic requirements, Xinchuang capabilities have become a critical factor in selection.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ZStack&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Full-Stack Xinchuang&lt;/strong&gt;: Claims &amp;ldquo;One Cloud, Eight Chips,&amp;rdquo; fully supporting domestic chips such as Phytium, Kunpeng, Hygon, Loongson, Zhaoxin, and Sunway.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ecosystem Adaptation&lt;/strong&gt;: Adapted to 140+ domestic software and hardware products (OS, databases, middleware).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Advantage&lt;/strong&gt;: As an independent vendor, response speed for adaptation to niche domestic chips and operating systems is extremely fast with high flexibility.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mainstream Xinchuang&lt;/strong&gt;: Focuses on supporting mainstream domestic chips like Kunpeng and Phytium (especially vendors with strategic partnerships with Tencent).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ecosystem Binding&lt;/strong&gt;: Deeply integrated with the Tencent Cloud ecosystem (e.g., TDSQL database, TDW big data), performing excellently in Tencent-based Xinchuang solutions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Advantage&lt;/strong&gt;: In large Xinchuang projects for finance and government, can provide full-link backstop services from chip to application.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-om-and-delivery-experience&#34;&gt;4. O&amp;amp;M and Delivery Experience&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Dimension&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;ZStack&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;TStack (TCE)&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Deployment Difficulty&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐ (Extremely Simple) Single node startup, guided Web UI installation, extremely high automation.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐⭐⭐ (Complex) Usually requires on-site deployment by the vendor or certified partners, relying on complex pre-checks and environment preparation.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Daily O&amp;amp;M&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐⭐ (Simple) Intuitive interface, focused features, fast learning curve for general ops staff.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐⭐⭐ (Professional) Extremely rich but complex features, requires a dedicated trained O&amp;amp;M team, steep learning curve.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Upgrade &amp;amp; Maintenance&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Supports seamless online upgrades, fast version iteration.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Rigorous but cumbersome upgrade process, usually involving downtime windows or complex canary release strategies.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;After-sales Service&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Direct vendor service + partners, flexible response.&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Relies on Tencent Cloud&amp;rsquo;s massive service system, comprehensive three-tier support mechanism, but relatively standardized processes (sometimes slightly rigid).&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;5-cost-analysis-tco&#34;&gt;5. Cost Analysis (TCO)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ZStack&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Licensing Model&lt;/strong&gt;: Usually licensed by CPU socket or node count, transparent pricing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware Requirements&lt;/strong&gt;: Relatively low hardware configuration requirements, strong capability for legacy hardware reuse, can use generic x86 servers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Labor Cost&lt;/strong&gt;: Simple O&amp;amp;M significantly reduces reliance on senior operations experts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Overall Assessment&lt;/strong&gt;: &lt;strong&gt;Low initial investment, low long-term holding cost&lt;/strong&gt;, suitable for budget-sensitive projects.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Licensing Model&lt;/strong&gt;: Packaged total solution, including software licensing, implementation fees, and maintenance service fees, higher price.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware Requirements&lt;/strong&gt;: Recommends dedicated hardware or high-performance servers, high requirements for network architecture (often requiring 10GbE起步).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Labor Cost&lt;/strong&gt;: Requires a dedicated cloud management team, high training costs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Overall Assessment&lt;/strong&gt;: &lt;strong&gt;High initial investment, suitable for large projects with sufficient budget pursuing ultimate stability and full-stack capabilities&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-selection-decision-matrix&#34;&gt;6. Selection Decision Matrix&lt;/h2&gt;
+&lt;p&gt;Please refer to the table below based on your actual scenario:&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Scenario Characteristics&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Recommended Solution&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;Rationale&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;VMware Replacement&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ZStack is designed specifically to replace VMware, with mature migration tools, low cost, lightweight architecture, and low risk.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Small/Medium Private Cloud (&amp;lt;50 nodes)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Fast deployment, less O&amp;amp;M, high cost-performance ratio, features are fully sufficient.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Large Gov/Finance Core Cloud (&amp;gt;100 nodes)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Requires extremely high stability, complex PaaS capabilities, and the brand endorsement/backstop service of a major vendor.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Need Deep PaaS/Big Data/AI Capabilities&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Tencent has natural advantages in big data, AI, and WeChat ecosystem integration; TCE can directly reuse public cloud capabilities.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Complex Xinchuang Environment (Mixed Domestic Chips)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Independent vendors usually outperform major vendors&amp;rsquo; standard products in compatibility and adaptation response speed for heterogeneous chips.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Hybrid Cloud Architecture (Linkage with Public Cloud)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;If there are plans to heavily use Tencent Cloud Public in the future, TCE can deliver a true &amp;ldquo;One Cloud&amp;rdquo; experience.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;Limited Budget / Fast Launch&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;Out-of-the-box, production-ready within days, significantly reducing TCO.&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;7-summary-and-recommendations&#34;&gt;7. Summary and Recommendations&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Choose ZStack if:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;You wish to &lt;strong&gt;rapidly build&lt;/strong&gt; a private cloud and are tired of complex OpenStack deployments.&lt;/li&gt;
+&lt;li&gt;Your primary goal is &lt;strong&gt;VMware replacement&lt;/strong&gt; to reduce licensing costs.&lt;/li&gt;
+&lt;li&gt;Your team size is small and lacks dedicated cloud operations experts.&lt;/li&gt;
+&lt;li&gt;You require high &lt;strong&gt;autonomy/controllability&lt;/strong&gt; and a neutral third-party software vendor.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Choose TStack (TCE) if:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;You are a &lt;strong&gt;large group, central SOE, or financial institution&lt;/strong&gt; with near-stringent requirements for stability.&lt;/li&gt;
+&lt;li&gt;You need &lt;strong&gt;full-stack capabilities&lt;/strong&gt; (not just VMs, but also PaaS services like big data, AI, microservice governance).&lt;/li&gt;
+&lt;li&gt;Your strategic direction is &lt;strong&gt;hybrid cloud&lt;/strong&gt;, and you prefer using Tencent Cloud Public as the public side.&lt;/li&gt;
+&lt;li&gt;You have sufficient budget to form a professional cloud management team and purchase advanced vendor services.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;💡 Final Recommendation&lt;/strong&gt;:&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;In the current market environment, &lt;strong&gt;&amp;ldquo;Small &amp;amp; Beautiful&amp;rdquo; and &amp;ldquo;Big &amp;amp; Complete&amp;rdquo; coexist&lt;/strong&gt;. For 80% of generic enterprise scenarios, &lt;strong&gt;ZStack&lt;/strong&gt; is often the more pragmatic and efficient choice;而对于那 20% 关乎国计民生、业务极度复杂的核心场景，&lt;strong&gt;TStack (TCE)&lt;/strong&gt; 的底蕴则不可或缺。建议在选型前进行 &lt;strong&gt;POC 测试&lt;/strong&gt;，重点验证部署效率、信创兼容性及实际业务负载下的性能表现。&lt;/p&gt;
+&lt;p&gt;Actually, in private deployment scenarios, ZStack and TStack already cover the IaaS layer (VMs and distributed storage) and the PaaS container layer. The only missing piece is the RDS platform. Therefore, when adding a third-party RDS platform to complement these two, attention must be paid to compatibility. Generally, ZStack is paired with Woqu, and TStack is paired with ActionTech.&lt;/p&gt;
+&lt;p&gt;After using both Woqu and ActionTech, I recommend using the Woqu platform, mainly because it performs better in terms of platform features, high availability, and UI usability. It supports MySQL, Oracle, SQL Server, PostgreSQL, Redis, MongoDB, OceanBase, TiDB, ES, RabbitMQ, Kafka, RocketMQ, etc.&lt;/p&gt;
+</description>
+      
+    </item>
+    
+  </channel>
+</rss>

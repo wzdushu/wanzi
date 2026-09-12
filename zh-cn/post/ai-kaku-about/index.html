@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+    Kaku使用最佳实践 - 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。
+    </title>
+  
+
+  
+  
+  <link rel="alternate" hreflang="en" href="https://wanzi.dev/post/ai-kaku-about/" />
+  
+  
+  <link rel="alternate" hreflang="zh-cn" href="https://wanzi.dev/zh-cn/post/ai-kaku-about/" />
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.166.0" />
+
+
+<link rel="canonical" href="https://wanzi.dev/zh-cn/post/ai-kaku-about/" />
+
+
+
+
+<meta name="author" content="wanzi" /><meta name="description" content="深入讲解Kaku终端模拟器的安装配置、AI功能集成、国产大模型接入及高效使用技巧" />
+
+
+
+
+
+  
+
+
+
+
+
+
+<meta name="keywords" content="kaku, 终端模拟器, AI工具, LLM, MiniMax" />
+
+
+<meta property="og:url" content="https://wanzi.dev/zh-cn/post/ai-kaku-about/">
+	<meta property="og:site_name" content="丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。">
+	<meta property="og:title" content="Kaku使用最佳实践">
+	<meta property="og:description" content="深入讲解Kaku终端模拟器的安装配置、AI功能集成、国产大模型接入及高效使用技巧">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-03-21T10:30:00+08:00">
+		<meta property="article:modified_time" content="2026-03-21T10:30:00+08:00">
+		<meta property="article:tag" content="Kaku">
+		<meta property="article:tag" content="终端模拟器">
+		<meta property="article:tag" content="AI工具">
+		<meta property="article:tag" content="LLM">
+		<meta property="article:tag" content="MiniMax">
+
+	<meta itemprop="name" content="Kaku使用最佳实践">
+	<meta itemprop="description" content="深入讲解Kaku终端模拟器的安装配置、AI功能集成、国产大模型接入及高效使用技巧">
+	<meta itemprop="datePublished" content="2026-03-21T10:30:00+08:00">
+	<meta itemprop="dateModified" content="2026-03-21T10:30:00+08:00">
+	<meta itemprop="wordCount" content="2550">
+	<meta itemprop="keywords" content="Kaku,终端模拟器,AI工具,LLM,MiniMax">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Kaku使用最佳实践">
+	<meta name="twitter:description" content="深入讲解Kaku终端模拟器的安装配置、AI功能集成、国产大模型接入及高效使用技巧">
+
+<link rel="icon" href="/favicon.ico" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/style.min.5ad46a2b0d346caa9bae55b8856edf519321b73f699f16233466ccbc7c6f2ca3.css" integrity="sha256-WtRqKw00bKqbrlW4hW7fUZMhtz9pnxYjNGbMvHxvLKM=" media="screen"
+  crossorigin="anonymous">
+<style>
+  .wallpaper {
+    background-image: url('https://followingmyfeet.com/wp-content/uploads/2018/02/825_2229-HDR.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+</style>
+
+
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    
+<div class="desktop-header">
+  <div class="desktop-header-logo">
+    <a href="/zh-cn/" class="logo">
+      
+      丸子有记
+      
+    </a>
+  </div>
+
+  <nav class="desktop-navbar">
+    <ul id="menu" class="menu">
+      
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/">Home</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/post/">Archives</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/tags/">Tags</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/categories/">Categories</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/about/">About</a>
+        
+
+        
+
+      </li>
+      
+
+      
+      <li class="menu-item">
+        
+        <a class="menu-item-link menu-parent menu-item-lang" href="#">
+          
+          
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          简体中文
+        </a>
+        <ul class="submenu">
+          
+          
+          <li class="submenu-item">
+            <a href="https://wanzi.dev/">English</a>
+          </li>
+          
+          
+          
+          
+        </ul>
+      </li>
+      
+
+      
+
+      <li class="menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    
+
+<div class="mobile-header">
+  <div id="mobile-navbar" class="mobile-navbar">
+    <div id="mobile-navbar-icon" class="mobile-navbar-icon">
+      
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline icon--menu" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </div>
+    <div class="mobile-navbar-logo">
+      <a href="/zh-cn/" class="logo">丸子有记</a>
+    </div>
+  </div>
+
+  <div id="mobile-menu-close-modal" class="mobile-menu-close-modal"></div>
+  <nav id="mobile-menu" class="mobile-menu">
+    <ul class="mobile-menu-list">
+      <li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/">Home</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/post/">Archives</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/tags/">Tags</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/categories/">Categories</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/about/">About</a>
+        
+        
+      </li>
+      <li class="mobile-menu-item">
+        
+        <div class="mobile-menu-parent mobile-menu-item-lang">
+          <span class="mobile-submenu-open"></span>
+          <a href="#">
+            
+            
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            简体中文
+          </a>
+        </div>
+        <ul class="mobile-submenu-list">
+          
+          <li>
+            
+            <a href="https://wanzi.dev/">English</a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="https://wanzi.dev/zh-cn/"><strong>简体中文</strong></a>
+            
+          </li>
+          
+        </ul>
+      </li>
+
+      
+
+      <li class="mobile-menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="mobile-menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    <div class="content-wrapper">
+    <aside class="left-sidebar">
+      
+<nav class="toc" id="toc">
+    <div class="toc-title">文章目录</div>
+    <div class="toc-content custom-scrollbar">
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#kaku工具介绍">Kaku工具介绍</a>
+      <ul>
+        <li><a href="#什么是kaku">什么是Kaku</a></li>
+        <li><a href="#支持的ai工具">支持的AI工具</a></li>
+        <li><a href="#支持的ai提供商">支持的AI提供商</a></li>
+      </ul>
+    </li>
+    <li><a href="#kaku安装配置">Kaku安装配置</a>
+      <ul>
+        <li><a href="#安装方法">安装方法</a></li>
+        <li><a href="#首次配置">首次配置</a></li>
+        <li><a href="#配置文件">配置文件</a></li>
+      </ul>
+    </li>
+    <li><a href="#ai设置详解">AI设置详解</a>
+      <ul>
+        <li><a href="#配置ai提供商">配置AI提供商</a></li>
+        <li><a href="#手动配置">手动配置</a></li>
+        <li><a href="#minimax配置">MiniMax配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#kaku-assistant功能">Kaku Assistant功能</a>
+      <ul>
+        <li><a href="#kaku-assistant是什么">Kaku Assistant是什么</a></li>
+        <li><a href="#启用禁用assistant">启用/禁用Assistant</a></li>
+        <li><a href="#使用assistant">使用Assistant</a></li>
+      </ul>
+    </li>
+    <li><a href="#快捷键大全">快捷键大全</a>
+      <ul>
+        <li><a href="#全局操作">全局操作</a></li>
+        <li><a href="#标签页导航">标签页导航</a></li>
+        <li><a href="#窗格操作">窗格操作</a></li>
+        <li><a href="#ai功能快捷键">AI功能快捷键</a></li>
+        <li><a href="#git和文件管理">Git和文件管理</a></li>
+        <li><a href="#显示调整">显示调整</a></li>
+      </ul>
+    </li>
+    <li><a href="#shell导航功能">Shell导航功能</a>
+      <ul>
+        <li><a href="#智能目录跳转z命令">智能目录跳转（z命令）</a></li>
+        <li><a href="#其他shell增强功能">其他Shell增强功能</a></li>
+      </ul>
+    </li>
+    <li><a href="#cli工具集成">CLI工具集成</a>
+      <ul>
+        <li><a href="#kaku-init安装的工具">kaku init安装的工具</a></li>
+        <li><a href="#kaku-cli命令">kaku cli命令</a></li>
+      </ul>
+    </li>
+    <li><a href="#进阶配置">进阶配置</a>
+      <ul>
+        <li><a href="#配置文件示例">配置文件示例</a></li>
+        <li><a href="#内置shell配置">内置Shell配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#故障排除">故障排除</a>
+      <ul>
+        <li><a href="#kaku命令找不到">kaku命令找不到</a></li>
+        <li><a href="#诊断问题">诊断问题</a></li>
+        <li><a href="#企业代理配置">企业代理配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#与claude-code的区别">与Claude Code的区别</a></li>
+    <li><a href="#最佳实践总结">最佳实践总结</a>
+      <ul>
+        <li><a href="#1-日常开发工作流">1. 日常开发工作流</a></li>
+        <li><a href="#2-ai功能使用">2. AI功能使用</a></li>
+        <li><a href="#3-快捷键习惯">3. 快捷键习惯</a></li>
+        <li><a href="#4-配置个性化">4. 配置个性化</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+  </nav>
+
+
+    </aside>
+
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">Kaku使用最佳实践</h1>
+          
+
+
+<div class="post-title-i18n">
+  
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+  
+  <div>
+    <a href="https://wanzi.dev/post/ai-kaku-about/">English</a>
+  </div>
+  
+</div>
+
+
+          <div class="post-meta-list">
+  <div class="post-meta-item post-meta-author">
+    
+<svg aria-hidden="true" class="lucide lucide-user-round-pen hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M2 21a8 8 0 0 1 10.821-7.487"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="8" r="5"/></svg>
+    <a href="/zh-cn/about">
+      <span class="post-meta-author-name">
+        wanzi
+      </span>
+    </a>
+    
+  </div>
+
+  <div class="post-meta-item post-meta-time">
+    
+<svg aria-hidden="true" class="lucide lucide-calendar-days hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+    <time datetime=" 2026-03-21">
+      2026-03-21
+    </time>
+
+
+    
+
+  </div>
+
+
+  <div class="post-meta__right">
+    <span class="post-meta-more">
+      约 2550 字 -
+      预计阅读 6 分钟
+      
+      
+      </span>
+
+    <div class="post-meta-item post-meta-category">
+      
+        
+          
+        <a href="https://wanzi.dev/zh-cn/categories/ai/">ai</a>
+    </div>
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <p>Kaku是一款macOS平台的终端模拟器，内置AI助手功能，集成了Claude Code、Codex、Gemini CLI、Copilot CLI、Kimi Code等多种AI工具。本文详细介绍Kaku的安装配置与最佳实践，帮助开发者充分发挥AI辅助编程的潜力。</p>
+<h2 id="kaku工具介绍">Kaku工具介绍</h2>
+<h3 id="什么是kaku">什么是Kaku</h3>
+<p>Kaku是一款macOS平台的终端模拟器，它不仅提供了强大的终端功能，还内置了AI助手能力，可以帮助开发者快速完成命令诊断、代码解释、AI对话等多种任务。</p>
+<p><strong>核心特性</strong>：</p>
+<ul>
+<li>内置AI助手：集成多种AI Coding工具</li>
+<li>智能目录跳转：z命令快速切换目录</li>
+<li>分屏支持：支持垂直/水平分屏</li>
+<li>内置Git工具：集成Lazygit</li>
+<li>文件管理器：内置Yazi文件管理器</li>
+<li>语法高亮：实时命令验证和着色</li>
+<li>国产模型支持：支持MiniMax等国产大模型</li>
+</ul>
+<h3 id="支持的ai工具">支持的AI工具</h3>
+<p>Kaku支持多种主流AI Coding工具：</p>
+<table>
+	<thead>
+			<tr>
+					<th>AI工具</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Claude Code</td>
+					<td>Anthropic官方CLI工具</td>
+			</tr>
+			<tr>
+					<td>Codex</td>
+					<td>OpenAI代码模型</td>
+			</tr>
+			<tr>
+					<td>Gemini CLI</td>
+					<td>Google Gemini CLI</td>
+			</tr>
+			<tr>
+					<td>Copilot CLI</td>
+					<td>GitHub Copilot CLI</td>
+			</tr>
+			<tr>
+					<td>Kimi Code</td>
+					<td>月之暗面Kimi代码助手</td>
+			</tr>
+			<tr>
+					<td>Factory Droid</td>
+					<td>安卓开发AI助手</td>
+			</tr>
+			<tr>
+					<td>OpenClaw</td>
+					<td>开源AI工具</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="支持的ai提供商">支持的AI提供商</h3>
+<table>
+	<thead>
+			<tr>
+					<th>提供商</th>
+					<th>Base URL</th>
+					<th>支持模型</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>VivGrid（默认）</td>
+					<td><code>https://api.vivgrid.com/v1</code></td>
+					<td>DeepSeek-V3.2</td>
+			</tr>
+			<tr>
+					<td>MiniMax</td>
+					<td><code>https://api.minimax.io/v1</code></td>
+					<td>MiniMax-M2.7, M2.7-highspeed, M2.5, M2.5-highspeed</td>
+			</tr>
+			<tr>
+					<td>OpenAI</td>
+					<td><code>https://api.openai.com/v1</code></td>
+					<td>GPT系列（自动检测）</td>
+			</tr>
+			<tr>
+					<td>Custom</td>
+					<td>手动设置</td>
+					<td>手动设置</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="kaku安装配置">Kaku安装配置</h2>
+<h3 id="安装方法">安装方法</h3>
+<p><strong>方式一：下载DMG（推荐）</strong></p>
+<ol>
+<li>访问 <a href="https://github.com/tw93/Kaku/releases/latest">https://github.com/tw93/Kaku/releases/latest</a> 下载最新DMG</li>
+<li>打开DMG文件</li>
+<li>拖拽Kaku到应用程序文件夹</li>
+</ol>
+<p><strong>方式二：Homebrew安装</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-1">1</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>brew install tw93/tap/kakuku</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="首次配置">首次配置</h3>
+<p>首次启动Kaku时，程序会自动设置shell环境。配置命令：</p>
+<table>
+	<thead>
+			<tr>
+					<th>命令</th>
+					<th>功能</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>kaku</code></td>
+					<td>查看所有可用命令</td>
+			</tr>
+			<tr>
+					<td><code>kaku ai</code></td>
+					<td>AI设置</td>
+			</tr>
+			<tr>
+					<td><code>kaku config</code></td>
+					<td>打开设置TUI</td>
+			</tr>
+			<tr>
+					<td><code>kaku doctor</code></td>
+					<td>诊断面板</td>
+			</tr>
+			<tr>
+					<td><code>kaku update</code></td>
+					<td>更新</td>
+			</tr>
+			<tr>
+					<td><code>kaku reset</code></td>
+					<td>重置</td>
+			</tr>
+			<tr>
+					<td><code>kaku init</code></td>
+					<td>初始化</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="配置文件">配置文件</h3>
+<p>Kaku配置文件位于：<code>~/.config/kaku/kaku.lua</code></p>
+<p>配置文件完全兼容WezTerm Lua API，可以进行深度定制。</p>
+<h2 id="ai设置详解">AI设置详解</h2>
+<h3 id="配置ai提供商">配置AI提供商</h3>
+<p>运行以下命令进入AI设置：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-1">1</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>kaku ai</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>操作步骤：</p>
+<ol>
+<li>选择提供商（Provider）</li>
+<li>输入API Key</li>
+<li>选择模型</li>
+</ol>
+<h3 id="手动配置">手动配置</h3>
+<p>编辑 <code>~/.config/kaku/assistant.toml</code> 文件：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-3">3</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 企业代理配置</span>
+</span></span><span style="display:flex;"><span>[assistant]
+</span></span><span style="display:flex;"><span>custom_headers = { <span style="color:#4070a0">&#34;X-Custom-Header&#34;</span> = <span style="color:#4070a0">&#34;value&#34;</span> }</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="minimax配置">MiniMax配置</h3>
+<p>MiniMax是国内可用的AI提供商，M2.7模型速度快，适合日常使用：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-2">2</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 通过 kaku ai 选择 MiniMax 提供商</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 或手动编辑配置文件</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>支持的MiniMax模型：</p>
+<ul>
+<li>MiniMax-M2.7（标准版）</li>
+<li>MiniMax-M2.7-highspeed（高速版）</li>
+<li>MiniMax-M2.5</li>
+<li>MiniMax-M2.5-highspeed</li>
+</ul>
+<h2 id="kaku-assistant功能">Kaku Assistant功能</h2>
+<h3 id="kaku-assistant是什么">Kaku Assistant是什么</h3>
+<p>Kaku Assistant是Kaku内置的AI助手功能，可以：</p>
+<ul>
+<li>自动分析失败的命令并提供修复建议</li>
+<li>智能解释错误信息</li>
+<li>提供操作指导</li>
+</ul>
+<h3 id="启用禁用assistant">启用/禁用Assistant</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-7">7</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 通过 TUI 界面</span>
+</span></span><span style="display:flex;"><span>kaku config
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 或在配置文件中设置</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># ~/.config/kaku/kaku.lua</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020">local</span> <span style="color:#bb60d5">kaku</span> <span style="color:#666">=</span> require<span style="color:#666">(</span><span style="color:#4070a0">&#34;kaku&#34;</span><span style="color:#666">)</span>
+</span></span><span style="display:flex;"><span>kaku.assistant.enabled <span style="color:#666">=</span> true</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="使用assistant">使用Assistant</h3>
+<p>当命令执行失败时，Assistant会自动分析并提供建议。按提示操作即可应用修复方案。</p>
+<h2 id="快捷键大全">快捷键大全</h2>
+<h3 id="全局操作">全局操作</h3>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>快捷键</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>切换全局窗口</td>
+					<td><code>Cmd + Opt + Ctrl + K</code></td>
+			</tr>
+			<tr>
+					<td>新建标签页</td>
+					<td><code>Cmd + T</code></td>
+			</tr>
+			<tr>
+					<td>新建窗口</td>
+					<td><code>Cmd + N</code></td>
+			</tr>
+			<tr>
+					<td>关闭标签页/窗格</td>
+					<td><code>Cmd + W</code></td>
+			</tr>
+			<tr>
+					<td>打开设置面板</td>
+					<td><code>Cmd + ,</code></td>
+			</tr>
+			<tr>
+					<td>清屏</td>
+					<td><code>Cmd + K</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="标签页导航">标签页导航</h3>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>快捷键</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>切换到左/右侧标签</td>
+					<td><code>Cmd + Shift + [</code> / <code>]</code></td>
+			</tr>
+			<tr>
+					<td>切换到指定编号标签</td>
+					<td><code>Cmd + 1-9</code></td>
+			</tr>
+			<tr>
+					<td>重新打开关闭的标签</td>
+					<td><code>Cmd + Shift + T</code></td>
+			</tr>
+			<tr>
+					<td>重命名标签</td>
+					<td>双击标签标题</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="窗格操作">窗格操作</h3>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>快捷键</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>导航窗格</td>
+					<td><code>Cmd + Opt + 方向键</code></td>
+			</tr>
+			<tr>
+					<td>垂直分屏</td>
+					<td><code>Cmd + D</code></td>
+			</tr>
+			<tr>
+					<td>水平分屏</td>
+					<td><code>Cmd + Shift + D</code></td>
+			</tr>
+			<tr>
+					<td>切换分屏方向</td>
+					<td><code>Cmd + Shift + S</code></td>
+			</tr>
+			<tr>
+					<td>缩放/取消缩放窗格</td>
+					<td><code>Cmd + Shift + Enter</code></td>
+			</tr>
+			<tr>
+					<td>调整窗格大小</td>
+					<td><code>Cmd + Ctrl + 方向键</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="ai功能快捷键">AI功能快捷键</h3>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>快捷键</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>AI面板</td>
+					<td><code>Cmd + Shift + A</code></td>
+			</tr>
+			<tr>
+					<td>诊断面板</td>
+					<td><code>Ctrl + Shift + L</code></td>
+			</tr>
+			<tr>
+					<td>应用AI建议</td>
+					<td><code>Cmd + Shift + E</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="git和文件管理">Git和文件管理</h3>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>快捷键</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>打开Lazygit</td>
+					<td><code>Cmd + Shift + G</code></td>
+			</tr>
+			<tr>
+					<td>打开Yazi</td>
+					<td><code>Cmd + Shift + Y</code> 或按 <code>y</code></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="显示调整">显示调整</h3>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>快捷键</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>字体放大</td>
+					<td><code>Cmd + +</code></td>
+			</tr>
+			<tr>
+					<td>字体缩小</td>
+					<td><code>Cmd + -</code></td>
+			</tr>
+			<tr>
+					<td>字体重置</td>
+					<td><code>Cmd + 0</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="shell导航功能">Shell导航功能</h2>
+<h3 id="智能目录跳转z命令">智能目录跳转（z命令）</h3>
+<p>Kaku内置了智能目录跳转功能，会学习用户的常用目录：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-8">8</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 快速跳转到常用目录（会自动学习）</span>
+</span></span><span style="display:flex;"><span>z project
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 列出匹配的目录</span>
+</span></span><span style="display:flex;"><span>z -l proj
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 跳转到最近访问的目录</span>
+</span></span><span style="display:flex;"><span>z -t</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="其他shell增强功能">其他Shell增强功能</h3>
+<ul>
+<li><strong>zsh-completions</strong>：扩展命令补全</li>
+<li><strong>语法高亮</strong>：实时命令验证和着色</li>
+<li><strong>自动建议</strong>：类似Fish shell的历史补全</li>
+</ul>
+<h2 id="cli工具集成">CLI工具集成</h2>
+<h3 id="kaku-init安装的工具">kaku init安装的工具</h3>
+<p>运行 <code>kaku init</code> 时会自动安装以下CLI工具：</p>
+<table>
+	<thead>
+			<tr>
+					<th>工具</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Starship</td>
+					<td>快速提示符（显示目录、git分支、包版本）</td>
+			</tr>
+			<tr>
+					<td>Delta</td>
+					<td>git diff语法高亮分页器</td>
+			</tr>
+			<tr>
+					<td>Lazygit</td>
+					<td>Git可视化界面</td>
+			</tr>
+			<tr>
+					<td>Yazi</td>
+					<td>终端文件管理器</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="kaku-cli命令">kaku cli命令</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-8">8</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 查看帮助</span>
+</span></span><span style="display:flex;"><span>kaku cli --help
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 分割窗格</span>
+</span></span><span style="display:flex;"><span>kaku cli split-pane
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 分割并运行命令</span>
+</span></span><span style="display:flex;"><span>kaku cli split-pane -- bash -c <span style="color:#4070a0">&#34;echo Hello&#34;</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="进阶配置">进阶配置</h2>
+<h3 id="配置文件示例">配置文件示例</h3>
+<p>编辑 <code>~/.config/kaku/kaku.lua</code>：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-15">15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-16">16</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-17"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-17">17</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-18"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-18">18</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">local</span> kaku <span style="color:#666">=</span> require(<span style="color:#4070a0">&#34;kaku&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">-- 窗口透明度</span>
+</span></span><span style="display:flex;"><span>config.window_background_opacity <span style="color:#666">=</span> <span style="color:#40a070">0.8</span>
+</span></span><span style="display:flex;"><span>config.macos_window_background_blur <span style="color:#666">=</span> <span style="color:#40a070">20</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">-- 工作目录继承</span>
+</span></span><span style="display:flex;"><span>config.window_inherit_working_directory <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">true</span>
+</span></span><span style="display:flex;"><span>config.tab_inherit_working_directory <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">true</span>
+</span></span><span style="display:flex;"><span>config.split_pane_inherit_working_directory <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">-- 禁用复制选中</span>
+</span></span><span style="display:flex;"><span>config.copy_on_select <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">false</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">-- 颜色覆盖</span>
+</span></span><span style="display:flex;"><span>config.color_overrides <span style="color:#666">=</span> {
+</span></span><span style="display:flex;"><span>  [<span style="color:#4070a0">&#39;#6E6E6E&#39;</span>] <span style="color:#666">=</span> <span style="color:#4070a0">&#39;#3A3942&#39;</span>,
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="内置shell配置">内置Shell配置</h3>
+<p>如果使用Fish shell，可以在配置中启用Fish集成：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-1">1</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span>config.fish_integration <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">true</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="故障排除">故障排除</h2>
+<h3 id="kaku命令找不到">kaku命令找不到</h3>
+<p>如果终端中找不到 <code>kaku</code> 命令，运行：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-3">3</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>/Applications/Kaku.app/Contents/MacOS/kaku init --update-only
+</span></span><span style="display:flex;"><span><span style="color:#007020">exec</span> zsh -l
+</span></span><span style="display:flex;"><span>kaku doctor</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="诊断问题">诊断问题</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-11">11</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 运行诊断面板</span>
+</span></span><span style="display:flex;"><span>kaku doctor
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 检查配置</span>
+</span></span><span style="display:flex;"><span>kaku config
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 更新Kaku</span>
+</span></span><span style="display:flex;"><span>kaku update
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 重置配置</span>
+</span></span><span style="display:flex;"><span>kaku reset</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="企业代理配置">企业代理配置</h3>
+<p>如果需要通过企业代理访问AI服务，编辑 <code>~/.config/kaku/assistant.toml</code>：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-4">4</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[assistant]
+</span></span><span style="display:flex;"><span>custom_headers = {
+</span></span><span style="display:flex;"><span>    <span style="color:#4070a0">&#34;Proxy-Authorization&#34;</span> = <span style="color:#4070a0">&#34;Bearer your-token&#34;</span>
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="与claude-code的区别">与Claude Code的区别</h2>
+<table>
+	<thead>
+			<tr>
+					<th>特性</th>
+					<th>Kaku</th>
+					<th>Claude Code</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>类型</strong></td>
+					<td>终端模拟器</td>
+					<td>CLI工具</td>
+			</tr>
+			<tr>
+					<td><strong>平台</strong></td>
+					<td>macOS专属</td>
+					<td>跨平台</td>
+			</tr>
+			<tr>
+					<td><strong>AI集成</strong></td>
+					<td>多种AI工具</td>
+					<td>Claude模型</td>
+			</tr>
+			<tr>
+					<td><strong>使用方式</strong></td>
+					<td>内置面板</td>
+					<td>独立对话</td>
+			</tr>
+			<tr>
+					<td><strong>配置复杂度</strong></td>
+					<td>中（Lua配置）</td>
+					<td>低</td>
+			</tr>
+			<tr>
+					<td><strong>国产模型</strong></td>
+					<td>MiniMax支持</td>
+					<td>需配置</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="最佳实践总结">最佳实践总结</h2>
+<h3 id="1-日常开发工作流">1. 日常开发工作流</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>1. 使用 Cmd + Opt + Ctrl + K 打开Kaku
+2. 使用 z 命令快速切换项目目录
+3. 使用内置Git工具（Cmd+Shift+G）管理代码
+4. 命令失败时使用AI面板（Cmd+Shift+A）诊断问题
+5. 使用分屏功能同时查看多个终端</code></pre>
+</div>
+<h3 id="2-ai功能使用">2. AI功能使用</h3>
+<ul>
+<li><strong>日常命令问题</strong>：使用Kaku Assistant自动诊断</li>
+<li><strong>复杂代码问题</strong>：使用Claude Code面板（Cmd+Shift+A）</li>
+<li><strong>需要Kimi</strong>：通过kaku ai切换到Kimi Code</li>
+</ul>
+<h3 id="3-快捷键习惯">3. 快捷键习惯</h3>
+<p>建议将常用快捷键设为肌肉记忆：</p>
+<ul>
+<li><code>Cmd + Shift + A</code> - 打开AI面板</li>
+<li><code>Cmd + Shift + G</code> - 打开Git工具</li>
+<li><code>z &lt;dir&gt;</code> - 快速跳转目录</li>
+</ul>
+<h3 id="4-配置个性化">4. 配置个性化</h3>
+<p>根据个人习惯定制 <code>kaku.lua</code>：</p>
+<ul>
+<li>调整透明度</li>
+<li>配置颜色主题</li>
+<li>设置工作目录继承规则</li>
+</ul>
+<p>Kaku作为一款专为macOS设计的终端模拟器，其内置的AI功能和丰富的快捷键支持使其成为开发者提升效率的利器。掌握好配置和使用技巧，能显著提升日常开发体验。</p>
+
+        </div>
+
+        
+        
+<div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">文章作者</span>
+    <span class="item-content">wanzi</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">上次更新</span>
+    <span class="item-content">
+      2026-03-21
+      
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">许可协议</span>
+    <span class="item-content"><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+
+        
+        
+
+
+        <footer class="post-footer">
+          <div class="post-tags">
+              <a href="https://wanzi.dev/zh-cn/tags/kaku/">kaku</a>
+                <a href="https://wanzi.dev/zh-cn/tags/%E7%BB%88%E7%AB%AF%E6%A8%A1%E6%8B%9F%E5%99%A8/">终端模拟器</a>
+                <a href="https://wanzi.dev/zh-cn/tags/ai%E5%B7%A5%E5%85%B7/">AI工具</a>
+                <a href="https://wanzi.dev/zh-cn/tags/llm/">LLM</a>
+                <a href="https://wanzi.dev/zh-cn/tags/minimax/">MiniMax</a>
+                
+            </div>
+
+
+          
+          <nav class="post-nav">
+            
+              <a class="prev" href="/zh-cn/post/ai-sdd-openspec-develop/">
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-left hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m15 18-6-6 6-6"/></svg>
+                </i>
+                <span class="prev-text nav-default">Openspec进行存量项目开发</span>
+                <span class="prev-text nav-mobile">上一篇</span>
+              </a>
+            
+              <a class="next" href="/zh-cn/post/bigdata-doris-workload-group/">
+                <span class="next-text nav-default">Doris离线分析数仓集群实现资源隔离</span>
+                <span class="prev-text nav-mobile">下一篇</span>
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-right hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"/></svg>
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+        
+      
+
+
+      
+      
+
+  
+
+  
+  
+    <div class="comment">
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="wzdushu/wzdushu.github.io"
+    data-repo-id="R_kgDONA8Shg"
+    data-category="General"
+    data-category-id="DIC_kwDONA8Shs4CjwIH"
+    data-mapping="title"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    
+      data-loading="lazy"
+    
+    crossorigin="anonymous"
+    async
+  ></script>
+</div>
+
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    <aside class="right-sidebar">
+      
+    </aside>
+  </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="social-icon-links">
+  
+
+
+<a href="https://github.com/wzdushu" rel="me noopener" class="social-icon-link" title="github"  target="_blank" >
+  
+<svg aria-hidden="true" class="icon hi-svg-inline" fill="currentColor" height="1em" version="1.1" viewBox="0 0 1024 1024" width="1em" xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <path d="M512 12.672c-282.88 0-512 229.248-512 512 0 226.261333 146.688 418.133333 350.08 485.76 25.6 4.821333 34.986667-11.008 34.986667-24.618667 0-12.16-0.426667-44.373333-0.64-87.04-142.421333 30.890667-172.458667-68.693333-172.458667-68.693333C188.672 770.986667 155.008 755.2 155.008 755.2c-46.378667-31.744 3.584-31.104 3.584-31.104 51.413333 3.584 78.421333 52.736 78.421333 52.736 45.653333 78.293333 119.850667 55.68 149.12 42.581333 4.608-33.109333 17.792-55.68 32.426667-68.48-113.706667-12.8-233.216-56.832-233.216-253.013333 0-55.893333 19.84-101.546667 52.693333-137.386667-5.76-12.928-23.04-64.981333 4.48-135.509333 0 0 42.88-13.738667 140.8 52.48 40.96-11.392 84.48-17.024 128-17.28 43.52 0.256 87.04 5.888 128 17.28 97.28-66.218667 140.16-52.48 140.16-52.48 27.52 70.528 10.24 122.581333 5.12 135.509333 32.64 35.84 52.48 81.493333 52.48 137.386667 0 196.693333-119.68 240-233.6 252.586667 17.92 15.36 34.56 46.762667 34.56 94.72 0 68.522667-0.64 123.562667-0.64 140.202666 0 13.44 8.96 29.44 35.2 24.32C877.44 942.592 1024 750.592 1024 524.672c0-282.752-229.248-512-512-512"></path>
+</svg>
+
+</a>
+
+
+<a href="https://wanzi.dev/zh-cn/index.xml" rel="noopener alternate" type="application/rss&#43;xml" class="social-icon-link" title="rss"
+  target="_blank">
+  
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+</a>
+
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+    2018 -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        
+<svg aria-hidden="true" class="lucide lucide-heart hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </i>
+    </span><span class="author">
+      丸子有记
+      
+    </span></span>
+
+  
+  
+
+  
+  <span>
+    <a href="https://www.foreverblog.cn/" target="_blank" > <img src="https://foreverblog.cn/assets/logo/logo_en_default.png" alt="" style="width:auto;height:16px;"> </a>|<a href="https://beian.miit.gov.cn" target="_blank">京ICP备2021004162号-1</a>
+  </span>
+  
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.4a1b2c3b9898d8254b31e7245263176d8ea0d4777e9077329c4377937580137e.js" integrity="sha256-ShssO5iY2CVLMeckUmMXbY6g1Hd&#43;kHcynEN3k3WAE34=" crossorigin="anonymous"></script>
+
+
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

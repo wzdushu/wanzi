@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tstack on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <link>https://wanzi.dev/zh-cn/tags/tstack/</link>
+    <description>Recent content in Tstack on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
+    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
+    <copyright>丸子有记</copyright>
+    <lastBuildDate>Sat, 14 Jun 2025 11:00:00 +0800</lastBuildDate>
+    
+        <atom:link href="https://wanzi.dev/zh-cn/tags/tstack/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>企业级私有云平台深度对比：ZStack vs TStack</title>
+      <link>https://wanzi.dev/zh-cn/post/tools-zstack-tstack/</link>
+      <pubDate>Sat, 14 Jun 2025 11:00:00 +0800</pubDate>
+      <author>wzdushu@gmail.com (wanzi)</author>
+      <guid>https://wanzi.dev/zh-cn/post/tools-zstack-tstack/</guid>
+      
+        <description>&lt;p&gt;ZStack 与 TStack (腾讯云专有云) 选型对比&lt;/p&gt;
+&lt;p&gt;由于金融客户特殊性要求，需要在私有化交付过程中，进行三方私有云平台选型，本次主要针对Zstack和Tstack进行对比:&lt;/p&gt;
+&lt;p&gt;在私有云/混合云市场中，&lt;strong&gt;ZStack&lt;/strong&gt;（云轴科技,背后为阿里云）与 &lt;strong&gt;TStack&lt;/strong&gt;（腾讯云专有全栈云解决方案，现多整合进 &lt;strong&gt;TCE/TCS&lt;/strong&gt; 体系）是两类典型代表。前者以“产品化、轻量级、独立厂商”著称，后者以“全栈能力、公有云同源、大厂生态”为核心。&lt;/p&gt;
+&lt;h2 id=&#34;1-核心定位与背景&#34;&gt;1. 核心定位与背景&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;维度&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack (云轴科技)&lt;/strong&gt;&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack / TCE (腾讯云)&lt;/strong&gt;&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;厂商性质&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;**独立软件厂商 (ISV)**专注于云平台软件研发，中立性强。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;**公有云厂商 (CSP)**腾讯内部技术输出，强依赖腾讯生态。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;核心定位&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;产品化私有云/超融合&lt;/strong&gt;强调“简单、健壮、弹性、智能”(4S)，主打 VMware 替代及中小规模私有云。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;全栈私有云/行业云&lt;/strong&gt;强调“公有云体验私有化”，提供 IaaS+PaaS+SaaS 全栈能力，主打大型政企数字化转型。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;技术基因&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;自研架构 (非 OpenStack 魔改)，代码自主率高，轻量级。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;源于腾讯公有云 (Tencent Cloud)，基于 OpenStack/K8s 深度定制，重平台化。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;典型客户&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;中小企业、医院、学校、部分国企、边缘计算场景。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;大型央企、政府委办局、金融机构、需要复杂 PaaS 能力的集团。&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;2-架构与技术特性对比&#34;&gt;2. 架构与技术特性对比&lt;/h2&gt;
+&lt;h3 id=&#34;21-架构设计&#34;&gt;2.1 架构设计&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;ZStack&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;微服务架构&lt;/strong&gt;：所有组件进程化，无外部依赖（如无需单独部署 MySQL、RabbitMQ），&lt;strong&gt;一键安装&lt;/strong&gt;，30分钟即可完成部署。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;无状态设计&lt;/strong&gt;：管理节点支持高可用 (HA)，故障自动切换。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;升级平滑&lt;/strong&gt;：支持无缝在线升级，不中断业务。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;复杂分布式架构&lt;/strong&gt;：依赖大量中间件组件，部署通常需要专业团队介入，周期较长（天/周级别）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;公有云同源&lt;/strong&gt;：底层技术与腾讯公有云高度一致，适合需要“混合云一致性”的场景。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;模块化交付&lt;/strong&gt;：可按需选择企业版、大数据版、AI版等，但集成度高导致耦合度也相对较高。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;22-虚拟化与容器&#34;&gt;2.2 虚拟化与容器&lt;/h3&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;功能&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;ZStack&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;TStack (TCE)&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;虚拟化内核&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;基于 KVM 深度优化，自研管理引擎，性能损耗极低。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;基于 KVM，继承腾讯公有云神龙架构部分特性，性能强劲。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;容器支持&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack Zaku&lt;/strong&gt;：提供容器引擎，支持虚拟机与容器统一管理，轻量级 K8s。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TCS (Tencent Cloud-native Suite)&lt;/strong&gt;：企业级 K8s 平台，功能极其丰富，支持复杂的微服务治理、DevOps。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;存算分离&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;支持 ZStack Cube 超融合架构，内置分布式存储。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;支持 CBS/CFS 等腾讯自研存储对接，也可对接第三方存储。&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;3-信创与生态兼容性&#34;&gt;3. 信创与生态兼容性&lt;/h2&gt;
+&lt;p&gt;随着国产化要求的深入，信创能力成为选型的关键一票。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ZStack&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;全栈信创&lt;/strong&gt;：宣称“一云八芯”，全面支持飞腾、鲲鹏、海光、龙芯、兆芯、申威等国产芯片。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;生态适配&lt;/strong&gt;：已适配 140+ 国产软硬件产品（操作系统、数据库、中间件）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;优势&lt;/strong&gt;：作为独立厂商，对国产小众芯片和操作系统的适配响应速度极快，灵活性高。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;主流信创&lt;/strong&gt;：重点支持鲲鹏、飞腾等主流国产芯片（尤其是与腾讯有战略合作的厂商）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;生态绑定&lt;/strong&gt;：深度整合腾讯云生态（如 TDSQL 数据库、TDW 大数据），在腾讯系信创方案中表现优异。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;优势&lt;/strong&gt;：在金融、政务等大型信创项目中，能提供从芯片到应用的全链路兜底服务。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;4-运维与交付体验&#34;&gt;4. 运维与交付体验&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;维度&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;ZStack&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;TStack (TCE)&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;部署难度&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐ (极简)单节点即可启动，Web 界面引导式安装，自动化程度极高。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐⭐⭐ (复杂)通常需要原厂或认证合作伙伴现场部署，依赖复杂的预检查和环境准备。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;日常运维&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐⭐ (简单)界面直观，功能聚焦，普通运维人员上手快。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;⭐⭐⭐ (专业)功能极其丰富但复杂，需要专门培训的运维团队，学习曲线陡峭。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;升级维护&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;支持在线无缝升级，版本迭代快。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;升级流程严谨但繁琐，通常涉及停机窗口或复杂的灰度发布策略。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;售后服务&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;原厂直服 + 合作伙伴，响应灵活。&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;依托腾讯云庞大的服务体系，三线支持机制完善，但流程相对标准化（有时略显僵化）。&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;5-成本分析-tco&#34;&gt;5. 成本分析 (TCO)&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ZStack&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;授权模式&lt;/strong&gt;：通常按 CPU 插槽或节点数授权，价格透明。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;硬件要求&lt;/strong&gt;：对硬件配置要求相对较低，利旧能力强，可使用通用 x86 服务器。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;人力成本&lt;/strong&gt;：由于运维简单，可大幅降低对高级运维专家的依赖。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;总体评价&lt;/strong&gt;：&lt;strong&gt;初期投入低，长期持有成本低&lt;/strong&gt;，适合预算敏感型项目。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;授权模式&lt;/strong&gt;：整体解决方案打包，包含软件授权、实施费、维保服务费，价格较高。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;硬件要求&lt;/strong&gt;：推荐专用硬件或高性能服务器，对网络架构要求高（往往需要万兆网络起步）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;人力成本&lt;/strong&gt;：需要专职云管团队，培训成本高。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;总体评价&lt;/strong&gt;：&lt;strong&gt;初期投入高，适合预算充足、追求极致稳定性和全栈能力的大型项目&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;6-选型决策矩阵&#34;&gt;6. 选型决策矩阵&lt;/h2&gt;
+&lt;p&gt;请根据您的实际场景对照下表：&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;场景特征&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;推荐方案&lt;/th&gt;
+					&lt;th style=&#34;text-align: left&#34;&gt;理由&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;VMware 替代&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;ZStack 专为替代 VMware 设计，迁移工具成熟，成本低，架构轻量，风险小。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;中小型私有云 (&amp;lt;50 节点)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;部署快，运维少，性价比高，功能完全够用。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;大型政企/金融核心云 (&amp;gt;100 节点)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;需要极高的稳定性、复杂的 PaaS 能力、以及大厂的品牌背书和兜底服务。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;需要深度 PaaS/大数据/AI 能力&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;腾讯在大数据、AI、微信生态整合上有天然优势，TCE 能直接复用公有云能力。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;信创环境复杂 (多种国产芯片混用)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;独立厂商对异构芯片的兼容性和适配响应速度通常优于大厂标准品。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;混合云架构 (与公有云联动)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;TStack (TCE)&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;如果未来计划重度使用腾讯公有云，TCE 能实现真正的“一朵云”体验。&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;预算有限 / 快速上线&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;&lt;strong&gt;ZStack&lt;/strong&gt;&lt;/td&gt;
+					&lt;td style=&#34;text-align: left&#34;&gt;开箱即用，几天内即可投产，显著降低 TCO。&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;7-总结与建议&#34;&gt;7. 总结与建议&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;选择 ZStack，如果：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;您希望&lt;strong&gt;快速构建&lt;/strong&gt;私有云，厌倦了复杂的 OpenStack 部署。&lt;/li&gt;
+&lt;li&gt;您的主要目标是&lt;strong&gt;替代 VMware&lt;/strong&gt;，降低授权成本。&lt;/li&gt;
+&lt;li&gt;您的团队规模较小，缺乏专门的云运维专家。&lt;/li&gt;
+&lt;li&gt;您需要高度的&lt;strong&gt;自主可控&lt;/strong&gt;和中立的第三方软件供应商。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;选择 TStack (TCE)，如果：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;您是&lt;strong&gt;大型集团、央企或金融机构&lt;/strong&gt;，对稳定性有近乎苛刻的要求。&lt;/li&gt;
+&lt;li&gt;您需要&lt;strong&gt;全栈能力&lt;/strong&gt;（不仅仅是虚拟机，还包括大数据、AI、微服务治理等 PaaS 服务）。&lt;/li&gt;
+&lt;li&gt;您的战略方向是&lt;strong&gt;混合云&lt;/strong&gt;，且倾向于使用腾讯公有云作为公有侧。&lt;/li&gt;
+&lt;li&gt;您有足够的预算组建专业的云管团队，并购买原厂高级服务。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;💡 最终建议&lt;/strong&gt;：&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;在当下的市场环境下，&lt;strong&gt;“小而美”与“大而全”并存&lt;/strong&gt;。对于 80% 的通用型企业场景，&lt;strong&gt;ZStack&lt;/strong&gt; 往往是更务实、更高效的选择；而对于那 20% 关乎国计民生、业务极度复杂的核心场景，&lt;strong&gt;TStack (TCE)&lt;/strong&gt; 的大厂底蕴则不可或缺。建议在选型前进行 &lt;strong&gt;POC 测试&lt;/strong&gt;，重点验证部署效率、信创兼容性及实际业务负载下的性能表现。&lt;/p&gt;
+&lt;p&gt;其实在私有化部署场景中，zstack和stack已经涵盖了，IAAS层虚拟机和分布式存储、PaaS容器层，唯一缺少的是RDS平台，因此对于配合这两个平台，在增配三方RDS平台的时候也需要注意适配度，一般Zstack配套沃趣，Tstack配套爱可生；&lt;/p&gt;
+&lt;p&gt;在使用了沃趣和爱可生两家后，建议使用沃趣平台，主要原因为平台功能、高可用、UI易用这三点做的比较好一些, 支持Mysql、Oracle、SQL Server、PostgreSQL、Redis、MongoDB、OceanBase、TiDB、ES、RabbitMQ、Kafka、RocketMQ等.&lt;/p&gt;
+</description>
+      
+    </item>
+    
+  </channel>
+</rss>

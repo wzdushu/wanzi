@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+    Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster - Wanzi&#39;s Blog – Notes on life, tech, and DevOps.
+    </title>
+  
+
+  
+  
+  <link rel="alternate" hreflang="zh-cn" href="https://wanzi.dev/zh-cn/post/bigdata-doris-workload-group/" />
+  
+  
+  <link rel="alternate" hreflang="en" href="https://wanzi.dev/post/bigdata-doris-workload-group/" />
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.166.0" />
+
+
+<link rel="canonical" href="https://wanzi.dev/post/bigdata-doris-workload-group/" />
+
+
+
+
+<meta name="author" content="wanzi" /><meta name="description" content="Doris Offline Analysis Data Warehouse Cluster Resource Isolation Implementation" />
+
+
+
+
+
+  
+
+
+
+
+
+
+<meta name="keywords" content="doris, 数仓, data-warehouse" />
+
+
+<meta property="og:url" content="https://wanzi.dev/post/bigdata-doris-workload-group/">
+	<meta property="og:site_name" content="Wanzi&#39;s Blog – Notes on life, tech, and DevOps.">
+	<meta property="og:title" content="Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster">
+	<meta property="og:description" content="Doris Offline Analysis Data Warehouse Cluster Resource Isolation Implementation">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-02-28T09:30:00+08:00">
+		<meta property="article:modified_time" content="2026-02-28T09:30:00+08:00">
+		<meta property="article:tag" content="Doris">
+		<meta property="article:tag" content="数仓">
+		<meta property="article:tag" content="Data-Warehouse">
+
+	<meta itemprop="name" content="Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster">
+	<meta itemprop="description" content="Doris Offline Analysis Data Warehouse Cluster Resource Isolation Implementation">
+	<meta itemprop="datePublished" content="2026-02-28T09:30:00+08:00">
+	<meta itemprop="dateModified" content="2026-02-28T09:30:00+08:00">
+	<meta itemprop="wordCount" content="2150">
+	<meta itemprop="keywords" content="Doris,数仓,Data-Warehouse">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster">
+	<meta name="twitter:description" content="Doris Offline Analysis Data Warehouse Cluster Resource Isolation Implementation">
+
+<link rel="icon" href="/favicon.ico" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/style.min.5ad46a2b0d346caa9bae55b8856edf519321b73f699f16233466ccbc7c6f2ca3.css" integrity="sha256-WtRqKw00bKqbrlW4hW7fUZMhtz9pnxYjNGbMvHxvLKM=" media="screen"
+  crossorigin="anonymous">
+<style>
+  .wallpaper {
+    background-image: url('https://followingmyfeet.com/wp-content/uploads/2018/02/825_2229-HDR.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+</style>
+
+
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    
+<div class="desktop-header">
+  <div class="desktop-header-logo">
+    <a href="/" class="logo">
+      
+      丸子有记
+      
+    </a>
+  </div>
+
+  <nav class="desktop-navbar">
+    <ul id="menu" class="menu">
+      
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/">Home</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/post/">Archives</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/tags/">Tags</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/categories/">Categories</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/about/">About</a>
+        
+
+        
+
+      </li>
+      
+
+      
+      <li class="menu-item">
+        
+        <a class="menu-item-link menu-parent menu-item-lang" href="#">
+          
+          
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          English
+        </a>
+        <ul class="submenu">
+          
+          
+          
+          
+          <li class="submenu-item">
+            <a href="https://wanzi.dev/zh-cn/">简体中文</a>
+          </li>
+          
+          
+        </ul>
+      </li>
+      
+
+      
+
+      <li class="menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    
+
+<div class="mobile-header">
+  <div id="mobile-navbar" class="mobile-navbar">
+    <div id="mobile-navbar-icon" class="mobile-navbar-icon">
+      
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline icon--menu" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </div>
+    <div class="mobile-navbar-logo">
+      <a href="/" class="logo">丸子有记</a>
+    </div>
+  </div>
+
+  <div id="mobile-menu-close-modal" class="mobile-menu-close-modal"></div>
+  <nav id="mobile-menu" class="mobile-menu">
+    <ul class="mobile-menu-list">
+      <li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/">Home</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/post/">Archives</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/tags/">Tags</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/categories/">Categories</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/about/">About</a>
+        
+        
+      </li>
+      <li class="mobile-menu-item">
+        
+        <div class="mobile-menu-parent mobile-menu-item-lang">
+          <span class="mobile-submenu-open"></span>
+          <a href="#">
+            
+            
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            English
+          </a>
+        </div>
+        <ul class="mobile-submenu-list">
+          
+          <li>
+            
+            <a href="https://wanzi.dev/"><strong>English</strong></a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="https://wanzi.dev/zh-cn/">简体中文</a>
+            
+          </li>
+          
+        </ul>
+      </li>
+
+      
+
+      <li class="mobile-menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="mobile-menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    <div class="content-wrapper">
+    <aside class="left-sidebar">
+      
+<nav class="toc" id="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-content custom-scrollbar">
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#i-background">I. Background</a></li>
+    <li><a href="#ii-workload-group-introduction">II. Workload Group Introduction</a></li>
+    <li><a href="#iii-doris-cluster-adjustment-to-support-cgroup-manual-deployment">III. Doris Cluster Adjustment to Support Cgroup (Manual Deployment)</a>
+      <ul>
+        <li><a href="#31-cgroup-environment-configuration">3.1 Cgroup Environment Configuration</a></li>
+        <li><a href="#32-create-doris-cgroup-directory">3.2 Create Doris CGroup Directory</a></li>
+        <li><a href="#33-cgroup-v2-additional-configuration">3.3 CGroup v2 Additional Configuration</a></li>
+        <li><a href="#34-configure-be-and-restart">3.4 Configure BE and Restart</a></li>
+        <li><a href="#35-persistent-configuration-optional">3.5 Persistent Configuration (Optional)</a></li>
+      </ul>
+    </li>
+    <li><a href="#iv-batch-enable-cgroup-on-doris-nodes-via-ansible">IV. Batch Enable Cgroup on Doris Nodes via Ansible</a>
+      <ul>
+        <li><a href="#41-preparation">4.1 Preparation</a></li>
+        <li><a href="#42-configure-host-inventory">4.2 Configure Host Inventory</a></li>
+        <li><a href="#43-create-ansible-playbook">4.3 Create Ansible Playbook</a></li>
+        <li><a href="#44-execute-batch-deployment">4.4 Execute Batch Deployment</a></li>
+      </ul>
+    </li>
+    <li><a href="#v-workload-group-management">V. Workload Group Management</a>
+      <ul>
+        <li><a href="#51-create-workload-group">5.1 Create Workload Group</a></li>
+        <li><a href="#52-attribute-details">5.2 Attribute Details</a></li>
+        <li><a href="#53-modify-workload-group">5.3 Modify Workload Group</a></li>
+        <li><a href="#54-delete-workload-group">5.4 Delete Workload Group</a></li>
+      </ul>
+    </li>
+    <li><a href="#vi-user-binding-and-authorization">VI. User Binding and Authorization</a>
+      <ul>
+        <li><a href="#61-view-available-workload-groups">6.1 View Available Workload Groups</a></li>
+        <li><a href="#62-authorization">6.2 Authorization</a></li>
+        <li><a href="#63-binding-method-1-user-properties-recommended">6.3 Binding Method 1: User Properties (Recommended)</a></li>
+      </ul>
+    </li>
+    <li><a href="#vii-monitoring-and-viewing">VII. Monitoring and Viewing</a>
+      <ul>
+        <li><a href="#71-view-workload-group-list">7.1 View Workload Group List</a></li>
+        <li><a href="#72-view-resource-usage">7.2 View Resource Usage</a></li>
+        <li><a href="#73-system-table-field-description">7.3 System Table Field Description</a></li>
+      </ul>
+    </li>
+    <li><a href="#viii-cpu-softhard-limit-mode-switching">VIII. CPU Soft/Hard Limit Mode Switching</a>
+      <ul>
+        <li><a href="#81-mode-description">8.1 Mode Description</a></li>
+        <li><a href="#82-switch-from-soft-limit-to-hard-limit">8.2 Switch from Soft Limit to Hard Limit</a></li>
+        <li><a href="#83-switch-from-hard-limit-back-to-soft-limit">8.3 Switch from Hard Limit Back to Soft Limit</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+  </nav>
+
+
+    </aside>
+
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster</h1>
+          
+
+
+<div class="post-title-i18n">
+  
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+  
+  <div>
+    <a href="https://wanzi.dev/zh-cn/post/bigdata-doris-workload-group/">简体中文</a>
+  </div>
+  
+</div>
+
+
+          <div class="post-meta-list">
+  <div class="post-meta-item post-meta-author">
+    
+<svg aria-hidden="true" class="lucide lucide-user-round-pen hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M2 21a8 8 0 0 1 10.821-7.487"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="8" r="5"/></svg>
+    <a href="/about">
+      <span class="post-meta-author-name">
+        wanzi
+      </span>
+    </a>
+    
+  </div>
+
+  <div class="post-meta-item post-meta-time">
+    
+<svg aria-hidden="true" class="lucide lucide-calendar-days hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+    <time datetime=" 2026-02-28">
+      2026-02-28
+    </time>
+
+
+    
+
+  </div>
+
+
+  <div class="post-meta__right">
+    <span class="post-meta-more">
+      2150 words -
+      5 min read
+      
+      
+      </span>
+
+    <div class="post-meta-item post-meta-category">
+      
+        
+          
+        <a href="https://wanzi.dev/categories/bigdata/">bigdata</a>
+    </div>
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <h2 id="i-background">I. Background</h2>
+<p>With rapid business development, the current offline analysis data warehouse Doris cluster is facing resource contention issues due to diverse computing needs such as daily data science jobs, offline batch processing, and customer-side report queries. To address this, resource limits need to be implemented for different account resource requests. After research, the official Doris Workload Group solution has been adopted.</p>
+<p>Doris version: doris-2.1.8-1-834d802457</p>
+<h2 id="ii-workload-group-introduction">II. Workload Group Introduction</h2>
+<p>Workload Group is an in-process resource isolation mechanism provided by Apache Doris that achieves resource isolation between different business loads through fine-grained division of CPU, memory, and IO resources within BE processes.</p>
+<p>The principle is as shown in the diagram below:</p>
+<p><img src="https://wnote.com/images/2026/02/workload_group.png" alt="workload_group"></p>
+<p>Currently supported isolation capabilities include:</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">Resource Type</th>
+					<th style="text-align: left">Isolation Method</th>
+					<th style="text-align: right">Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">CPU</td>
+					<td style="text-align: left">Soft limit / Hard limit</td>
+					<td style="text-align: right">Soft limit allocates by weight, hard limit is absolute upper bound</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Memory</td>
+					<td style="text-align: left">Soft limit / Hard limit</td>
+					<td style="text-align: right">Hard limit automatically kills queries to free up memory when exceeded</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">IO</td>
+					<td style="text-align: left">Speed limit</td>
+					<td style="text-align: right">Limits IO throughput for reading local/remote files</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Concurrency</td>
+					<td style="text-align: left">Queuing mechanism</td>
+					<td style="text-align: right">Exceeding concurrency queries enter queue to wait</td>
+			</tr>
+	</tbody>
+</table>
+<p>For more information: <a href="https://doris.apache.org/zh-CN/docs/2.1/admin-manual/workload-management/workload-group">https://doris.apache.org/zh-CN/docs/2.1/admin-manual/workload-management/workload-group</a></p>
+<h2 id="iii-doris-cluster-adjustment-to-support-cgroup-manual-deployment">III. Doris Cluster Adjustment to Support Cgroup (Manual Deployment)</h2>
+<h3 id="31-cgroup-environment-configuration">3.1 Cgroup Environment Configuration</h3>
+<p>Check the system&rsquo;s supported CGroup version:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>root@doristest:~# cat /proc/filesystems | grep cgroup
+nodev   cgroup
+nodev   cgroup2</code></pre>
+</div>
+<p>Confirm the effective CGroup version:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>root@doristest:~# ls /sys/fs/cgroup/cpu/
+ls: cannot access &#39;/sys/fs/cgroup/cpu/&#39;: No such file or directory 
+root@doristest:~# ls /sys/fs/cgroup/cgroup.controllers
+/sys/fs/cgroup/cgroup.controllers # Indicates cgroup v2 is in effect</code></pre>
+</div>
+<h3 id="32-create-doris-cgroup-directory">3.2 Create Doris CGroup Directory</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># ========== CGroup v1 Operations ==========
+mkdir /sys/fs/cgroup/cpu/doris
+
+# Set permissions (root is the user running BE)
+chmod 770 /sys/fs/cgroup/cpu/doris
+chown -R root:root /sys/fs/cgroup/cpu/doris
+
+
+# ========== CGroup v2 Operations ==========
+mkdir /sys/fs/cgroup/doris
+
+# Set permissions
+chmod 770 /sys/fs/cgroup/doris
+chown -R root:root /sys/fs/cgroup/doris  # Adjust as needed, currently root</code></pre>
+</div>
+<h3 id="33-cgroup-v2-additional-configuration">3.3 CGroup v2 Additional Configuration</h3>
+<p>CGroup v2 has stricter permission control and requires additional configuration:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># Modify root directory cgroup.procs file permissions
+chmod a+w /sys/fs/cgroup/cgroup.procs
+
+# Enable CPU controller
+# Enter doris directory
+cd /sys/fs/cgroup/doris
+
+# Enable CPU controller (by modifying parent subtree_control)
+# Already set by default, can be ignored
+echo +cpu &gt; ../cgroup.subtree_control
+
+# Verify: Check if cpu.max file appears in doris directory
+/sys/fs/cgroup/doris/cpu.max
+# And cgroup.controllers should contain cpu
+# cat /sys/fs/cgroup/cgroup.controllers 
+cpuset cpu io memory hugetlb pids rdma misc</code></pre>
+</div>
+<h3 id="34-configure-be-and-restart">3.4 Configure BE and Restart</h3>
+<p>Edit the be.conf file:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># ========== CGroup v1 Configuration ==========
+doris_cgroup_cpu_path = /sys/fs/cgroup/cpu/doris
+
+# ========== CGroup v2 Configuration ==========
+doris_cgroup_cpu_path = /sys/fs/cgroup/doris</code></pre>
+</div>
+<p>Restart BE service:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># Restart BE
+./bin/stop_be.sh
+./bin/start_be.sh</code></pre>
+</div>
+<p>Verification: Check the be.INFO log</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>grep &#34;add thread&#34; log/be.INFO
+# Appearance of &#34;add thread xxx to group&#34; indicates successful configuration</code></pre>
+</div>
+<h3 id="35-persistent-configuration-optional">3.5 Persistent Configuration (Optional)</h3>
+<p>CGroup configuration will be cleared after machine reboot. It is recommended to use systemd to create an auto-configuration service on boot:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># /etc/systemd/system/doris-cgroup.service
+[Unit]
+Description=Doris CGroup Setup
+Before=doris-be.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c &#39;mkdir -p /sys/fs/cgroup/cpu/doris &amp;&amp; chmod 770 /sys/fs/cgroup/cpu/doris &amp;&amp; chown -R doris:doris /sys/fs/cgroup/cpu/doris&#39;
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+</div>
+<p>Set to auto-start on boot:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>systemctl enable doris-cgroup.service</code></pre>
+</div>
+<h2 id="iv-batch-enable-cgroup-on-doris-nodes-via-ansible">IV. Batch Enable Cgroup on Doris Nodes via Ansible</h2>
+<h3 id="41-preparation">4.1 Preparation</h3>
+<p>Before executing batch deployment, confirm the following information:</p>
+<ol>
+<li><strong>Confirm CGroup version</strong>: CGroup version (v1 or v2) for all Doris BE nodes</li>
+<li><strong>Prepare host inventory</strong>: Edit Ansible&rsquo;s hosts file to add all BE nodes</li>
+<li><strong>Confirm BE user</strong>: User running Doris BE service (currently root)</li>
+</ol>
+<h3 id="42-configure-host-inventory">4.2 Configure Host Inventory</h3>
+<p>Edit the <code>hosts</code> file:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-3">3</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">[doris_dabe_nodes]</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># If nodes have different CGroup versions, they can be grouped. Here only specifying offline analysis warehouse BE nodes</span>
+</span></span><span style="display:flex;"><span><span style="color:#4070a0">10.18.7.160</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="43-create-ansible-playbook">4.3 Create Ansible Playbook</h3>
+<p>Create file <code>setup_doris_cgroup.yaml</code>:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-1">  1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-2">  2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-3">  3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-4">  4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-5">  5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-6">  6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-7">  7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-8">  8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-9">  9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-10"> 10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-11"> 11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-12"> 12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-13"> 13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-14"> 14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-15"> 15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-16"> 16</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-17"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-17"> 17</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-18"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-18"> 18</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-19"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-19"> 19</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-20"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-20"> 20</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-21"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-21"> 21</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-22"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-22"> 22</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-23"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-23"> 23</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-24"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-24"> 24</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-25"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-25"> 25</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-26"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-26"> 26</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-27"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-27"> 27</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-28"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-28"> 28</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-29"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-29"> 29</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-30"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-30"> 30</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-31"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-31"> 31</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-32"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-32"> 32</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-33"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-33"> 33</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-34"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-34"> 34</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-35"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-35"> 35</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-36"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-36"> 36</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-37"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-37"> 37</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-38"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-38"> 38</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-39"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-39"> 39</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-40"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-40"> 40</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-41"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-41"> 41</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-42"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-42"> 42</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-43"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-43"> 43</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-44"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-44"> 44</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-45"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-45"> 45</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-46"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-46"> 46</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-47"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-47"> 47</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-48"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-48"> 48</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-49"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-49"> 49</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-50"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-50"> 50</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-51"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-51"> 51</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-52"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-52"> 52</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-53"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-53"> 53</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-54"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-54"> 54</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-55"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-55"> 55</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-56"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-56"> 56</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-57"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-57"> 57</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-58"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-58"> 58</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-59"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-59"> 59</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-60"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-60"> 60</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-61"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-61"> 61</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-62"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-62"> 62</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-63"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-63"> 63</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-64"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-64"> 64</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-65"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-65"> 65</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-66"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-66"> 66</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-67"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-67"> 67</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-68"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-68"> 68</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-69"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-69"> 69</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-70"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-70"> 70</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-71"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-71"> 71</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-72"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-72"> 72</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-73"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-73"> 73</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-74"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-74"> 74</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-75"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-75"> 75</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-76"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-76"> 76</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-77"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-77"> 77</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-78"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-78"> 78</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-79"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-79"> 79</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-80"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-80"> 80</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-81"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-81"> 81</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-82"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-82"> 82</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-83"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-83"> 83</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-84"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-84"> 84</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-85"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-85"> 85</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-86"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-86"> 86</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-87"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-87"> 87</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-88"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-88"> 88</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-89"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-89"> 89</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-90"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-90"> 90</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-91"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-91"> 91</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-92"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-92"> 92</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-93"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-93"> 93</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-94"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-94"> 94</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-95"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-95"> 95</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-96"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-96"> 96</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-97"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-97"> 97</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-98"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-98"> 98</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-99"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-99"> 99</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-100"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-100">100</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-101"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-101">101</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-102"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-102">102</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-103"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-103">103</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-104"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-104">104</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-105"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-105">105</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-106"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-106">106</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-107"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-107">107</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-108"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-108">108</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#0e84b5;font-weight:bold">---</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Setup Doris CGroup Configuration<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span><span style="color:#062873;font-weight:bold">hosts</span>:<span style="color:#bbb"> </span>doris_dabe_nodes<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span><span style="color:#062873;font-weight:bold">become</span>:<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">true</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span><span style="color:#062873;font-weight:bold">vars</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#60a0b0;font-style:italic"># CGroup configuration path (automatically selected based on version)</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#062873;font-weight:bold">cgroup_v1_path</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;/sys/fs/cgroup/cpu/doris&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#062873;font-weight:bold">cgroup_v2_path</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;/sys/fs/cgroup/doris&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#062873;font-weight:bold">doris_user</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;root&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#062873;font-weight:bold">doris_group</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;root&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span><span style="color:#062873;font-weight:bold">tasks</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Detect CGroup version<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">stat</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">path</span>:<span style="color:#bbb"> </span>/sys/fs/cgroup/cpu/<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">register</span>:<span style="color:#bbb"> </span>cgroup_v1_check<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Set CGroup path based on version<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">set_fact</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">cgroup_path</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;{{ cgroup_v1_path if cgroup_v1_check.stat.exists else cgroup_v2_path }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">cgroup_version</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;{{ &#39;v1&#39; if cgroup_v1_check.stat.exists else &#39;v2&#39; }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Display detected CGroup version<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">debug</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">msg</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;Node {{ inventory_hostname }} uses CGroup {{ cgroup_version }}, path: {{ cgroup_path }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Create CGroup directory<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">file</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">path</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;{{ cgroup_path }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">state</span>:<span style="color:#bbb"> </span>directory<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">mode</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#39;0770&#39;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">owner</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;{{ doris_user }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">group</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;{{ doris_group }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">register</span>:<span style="color:#bbb"> </span>cgroup_dir_result<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Configure CGroup v2 specific settings<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">block</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Enable write permission on cgroup.procs<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">file</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span><span style="color:#062873;font-weight:bold">path</span>:<span style="color:#bbb"> </span>/sys/fs/cgroup/cgroup.procs<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span><span style="color:#062873;font-weight:bold">mode</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#39;a+w&#39;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Enable CPU controller for CGroup v2<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">shell</span>:<span style="color:#bbb"> </span>|<span style="color:#4070a0;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">            if ! grep -q &#39;+cpu&#39; /sys/fs/cgroup/cgroup.subtree_control 2&gt;/dev/null; then
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">              echo &#39;+cpu&#39; &gt; /sys/fs/cgroup/cgroup.subtree_control
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">            fi</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">args</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span><span style="color:#062873;font-weight:bold">executable</span>:<span style="color:#bbb"> </span>/bin/bash<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">ignore_errors</span>:<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">yes</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Verify CPU controller is enabled<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">stat</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span><span style="color:#062873;font-weight:bold">path</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;{{ cgroup_path }}/cpu.max&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">register</span>:<span style="color:#bbb"> </span>cpu_controller_check<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Display CPU controller status<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">          </span><span style="color:#062873;font-weight:bold">debug</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span><span style="color:#062873;font-weight:bold">msg</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#34;CPU controller is {{ &#39;enabled&#39; if cpu_controller_check.stat.exists else &#39;NOT enabled&#39; }}&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">when</span>:<span style="color:#bbb"> </span>cgroup_version == &#39;v2&#39;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Verify CGroup directory structure<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">shell</span>:<span style="color:#bbb"> </span>|<span style="color:#4070a0;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">        echo &#34;=== CGroup Version: {{ cgroup_version }} ===&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">        echo &#34;CGroup Path: {{ cgroup_path }}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">        ls -la {{ cgroup_path }} 2&gt;/dev/null || echo &#34;Directory verified&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">        echo &#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">        if [ &#34;{{ cgroup_version }}&#34; = &#34;v2&#34; ]; then
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          echo &#34;=== CPU Controller Check ===&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          cat /sys/fs/cgroup/cgroup.controllers 2&gt;/dev/null
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          test -f {{ cgroup_path }}/cpu.max &amp;&amp; echo &#34;cpu.max: EXISTS&#34; || echo &#34;cpu.max: NOT FOUND&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">        fi</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">args</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">executable</span>:<span style="color:#bbb"> </span>/bin/bash<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">register</span>:<span style="color:#bbb"> </span>verify_result<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Display verification results<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">debug</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">var</span>:<span style="color:#bbb"> </span>verify_result.stdout_lines<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Create systemd service for CGroup persistence (optional)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">copy</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">dest</span>:<span style="color:#bbb"> </span>/etc/systemd/system/doris-cgroup.service<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">content</span>:<span style="color:#bbb"> </span>|<span style="color:#4070a0;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          [Unit]
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          Description=Doris CGroup Setup
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          Before=doris-be.service
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          [Service]
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          Type=oneshot
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          ExecStart=/bin/bash -c &#39;mkdir -p {{ cgroup_path }} &amp;&amp; chmod 770 {{ cgroup_path }} &amp;&amp; chown -R {{ doris_user }}:{{ doris_group }} {{ cgroup_path }}&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          {% if cgroup_version == &#39;v2&#39; %}
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          ExecStartPost=/bin/bash -c &#39;chmod a+w /sys/fs/cgroup/cgroup.procs&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          ExecStartPost=/bin/bash -c &#39;echo &#34;+cpu&#34; &gt; /sys/fs/cgroup/cgroup.subtree_control 2&gt;/dev/null || true&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          {% endif %}
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          [Install]
+</span></span></span><span style="display:flex;"><span><span style="color:#4070a0;font-style:italic">          WantedBy=multi-user.target</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">mode</span>:<span style="color:#bbb"> </span><span style="color:#4070a0">&#39;0644&#39;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">when</span>:<span style="color:#bbb"> </span>cgroup_dir_result is changed<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">notify</span>:<span style="color:#bbb"> </span>Enable systemd service<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">  </span><span style="color:#062873;font-weight:bold">handlers</span>:<span style="color:#bbb">   
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>- <span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>Enable systemd service<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">      </span><span style="color:#062873;font-weight:bold">systemd</span>:<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">name</span>:<span style="color:#bbb"> </span>doris-cgroup<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">enabled</span>:<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">yes</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span><span style="color:#062873;font-weight:bold">daemon_reload</span>:<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">yes</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="44-execute-batch-deployment">4.4 Execute Batch Deployment</h3>
+<p>Syntax check and dry run</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-8">8</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 1. Syntax check</span>
+</span></span><span style="display:flex;"><span>ansible-playbook -i hosts setup_doris_cgroup.yaml --syntax-check
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 2. List all tasks to be executed</span>
+</span></span><span style="display:flex;"><span>ansible-playbook -i hosts setup_doris_cgroup.yaml --list-tasks
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 3. Dry run (not actually executing, only showing changes to be made)</span>
+</span></span><span style="display:flex;"><span>ansible-playbook -i hosts setup_doris_cgroup.yaml --check --diff</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h4 id="45-official-execution-and-verification-of-deployment-results">4.5 Official Execution and Verification of Deployment Results</h4>
+<p>Official execution</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-12-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-12-8">8</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># Method 1: Execute on all BE nodes</span>
+</span></span><span style="display:flex;"><span>ansible-playbook -i hosts setup_doris_cgroup.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># Method 2: Execute only on specific nodes (e.g., test on single node first)</span>
+</span></span><span style="display:flex;"><span>ansible-playbook -i hosts setup_doris_cgroup.yaml --limit 10.18.7.101
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># Method 3: Execute step by step, each task requires confirmation</span>
+</span></span><span style="display:flex;"><span>ansible-playbook -i hosts setup_doris_cgroup.yaml --step</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>Adjust Doris BE configuration via Doris Manager (rolling restart):</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># ========== CGroup v1 Configuration ==========
+doris_cgroup_cpu_path = /sys/fs/cgroup/cpu/doris
+
+# ========== CGroup v2 Configuration ==========
+doris_cgroup_cpu_path = /sys/fs/cgroup/doris</code></pre>
+</div>
+<p><img src="https://wnote.com/images/2026/02/dorirs_cgroups.png" alt="doris be增加Cgroup配置"></p>
+<p>Verification:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-14-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-14-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-14-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-14-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-14-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-14-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-14-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-14-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-14-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-14-5">5</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 1. Check if CGroup directory is created</span>
+</span></span><span style="display:flex;"><span>ansible doris_dabe_nodes -i hosts -m shell -a <span style="color:#4070a0">&#34;ls -la /sys/fs/cgroup/doris 2&gt;/dev/null || ls -la /sys/fs/cgroup/cpu/doris 2&gt;/dev/null&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 2. Check CGroup initialization in BE logs (adjust according to actual BE log path)</span>
+</span></span><span style="display:flex;"><span>ansible doris_dabe_nodes -i hosts -m shell -a <span style="color:#4070a0">&#34;tail -100 /opt/doris/doris/be/log/be.INFO | grep -i &#39;cgroup\|add thread&#39; | tail -5&#34;</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>At this point, Doris BE nodes have enabled Cgroup resource limits.</p>
+<h2 id="v-workload-group-management">V. Workload Group Management</h2>
+<h3 id="51-create-workload-group">5.1 Create Workload Group</h3>
+<p>Basic example (CPU soft limit)</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-15-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-15-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-15-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-15-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-15-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-15-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-15-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-15-4">4</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">CREATE</span><span style="color:#bbb"> </span>WORKLOAD<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">GROUP</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">IF</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">NOT</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">EXISTS</span><span style="color:#bbb"> </span>g1<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>PROPERTIES<span style="color:#bbb"> </span>(<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;cpu_share&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;1024&#34;</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>);</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>Complete configuration example</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-15">15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-16">16</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-17"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-17">17</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-18"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-18">18</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-16-19"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-16-19">19</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">CREATE</span><span style="color:#bbb"> </span>WORKLOAD<span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">GROUP</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">IF</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">NOT</span><span style="color:#bbb"> </span><span style="color:#007020;font-weight:bold">EXISTS</span><span style="color:#bbb"> </span>etl_group<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>PROPERTIES<span style="color:#bbb"> </span>(<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#60a0b0;font-style:italic">-- CPU configuration (soft limit mode)
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;cpu_share&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;2048&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;cpu_hard_limit&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;40%&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#60a0b0;font-style:italic">-- Memory configuration (hard limit mode)
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;memory_limit&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;40%&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;enable_memory_overcommit&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;false&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#60a0b0;font-style:italic">-- Concurrency control
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;max_concurrency&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;1&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;max_queue_size&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;100&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;queue_timeout&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;10000&#34;</span>,<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#60a0b0;font-style:italic">-- IO speed limit
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;read_bytes_per_second&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;104857600&#34;</span>,<span style="color:#bbb">        </span><span style="color:#60a0b0;font-style:italic">-- 100MB/s
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#4070a0">&#34;remote_read_bytes_per_second&#34;</span><span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#4070a0">&#34;52428800&#34;</span><span style="color:#bbb">   </span><span style="color:#60a0b0;font-style:italic">-- 50MB/s
+</span></span></span><span style="display:flex;"><span>);</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="52-attribute-details">5.2 Attribute Details</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Attribute Name</th>
+					<th>Type</th>
+					<th>Default Value</th>
+					<th>Value Range</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>cpu_share</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1, 10000]</td>
+					<td>CPU soft limit weight, higher value means higher priority</td>
+			</tr>
+			<tr>
+					<td>cpu_hard_limit</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1%, 100%]</td>
+					<td>CPU hard limit percentage (new in version 2.1)</td>
+			</tr>
+			<tr>
+					<td>memory_limit</td>
+					<td>FLOAT</td>
+					<td>-1</td>
+					<td>(0%, 100%]</td>
+					<td>Memory limit percentage</td>
+			</tr>
+			<tr>
+					<td>enable_memory_overcommit</td>
+					<td>BOOL</td>
+					<td>true</td>
+					<td>true/false</td>
+					<td>true=soft limit (can exceed), false=hard limit</td>
+			</tr>
+			<tr>
+					<td>max_concurrency</td>
+					<td>INT</td>
+					<td>2147483647</td>
+					<td>[0, 2147483647]</td>
+					<td>Maximum concurrent queries</td>
+			</tr>
+			<tr>
+					<td>max_queue_size</td>
+					<td>INT</td>
+					<td>0</td>
+					<td>[0, 2147483647]</td>
+					<td>Queue length (0=no queuing)</td>
+			</tr>
+			<tr>
+					<td>queue_timeout</td>
+					<td>INT</td>
+					<td>0</td>
+					<td>[0, 2147483647]</td>
+					<td>Queue timeout (milliseconds)</td>
+			</tr>
+			<tr>
+					<td>scan_thread_num</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1, 2147483647]</td>
+					<td>Scan thread count (-1=use BE configuration)</td>
+			</tr>
+			<tr>
+					<td>max_remote_scan_thread_num</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1, 2147483647]</td>
+					<td>Maximum scan thread count for external tables</td>
+			</tr>
+			<tr>
+					<td>min_remote_scan_thread_num</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1, 2147483647]</td>
+					<td>Minimum scan thread count for external tables</td>
+			</tr>
+			<tr>
+					<td>read_bytes_per_second</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1, 9223372036854775807]</td>
+					<td>Internal table read IO limit (bytes/second)</td>
+			</tr>
+			<tr>
+					<td>remote_read_bytes_per_second</td>
+					<td>INT</td>
+					<td>-1</td>
+					<td>[1, 9223372036854775807]</td>
+					<td>External table read IO limit (bytes/second)</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Notes</strong>:</p>
+<ol>
+<li>Must specify at least one attribute when creating</li>
+<li>CGroup v1 cpu_share default is 1024, range 2-262144</li>
+<li>CGroup v2 cpu_share default is 100, range 1-10000</li>
+<li>Sum of all Workload Group memory_limit cannot exceed 100%</li>
+<li>Sum of all Workload Group cpu_hard_limit cannot exceed 100%</li>
+</ol>
+<h3 id="53-modify-workload-group">5.3 Modify Workload Group</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>ALTER WORKLOAD GROUP g1 PROPERTIES(&#39;cpu_share&#39; = &#39;4096&#39;);
+
+-- Change memory limit to hard limit
+ALTER WORKLOAD GROUP g1 PROPERTIES(
+    &#39;memory_limit&#39; = &#39;30%&#39;,
+    &#39;enable_memory_overcommit&#39; = &#39;false&#39;
+);
+
+-- Modify concurrency and queuing parameters
+ALTER WORKLOAD GROUP g1 PROPERTIES(
+    &#39;max_concurrency&#39; = &#39;100&#39;,
+    &#39;max_queue_size&#39; = &#39;200&#39;,
+    &#39;queue_timeout&#39; = &#39;30000&#39;
+);
+
+-- Add CPU hard limit (hard limit mode must be enabled first)
+ALTER WORKLOAD GROUP g1 PROPERTIES(&#39;cpu_hard_limit&#39; = &#39;20%&#39;);</code></pre>
+</div>
+<h3 id="54-delete-workload-group">5.4 Delete Workload Group</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>- Delete specified Workload Group
+DROP WORKLOAD GROUP g1;</code></pre>
+</div>
+<p>Note: The default normal group cannot be deleted.</p>
+<h2 id="vi-user-binding-and-authorization">VI. User Binding and Authorization</h2>
+<h3 id="61-view-available-workload-groups">6.1 View Available Workload Groups</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- View Workload Groups that the current user has permission to use
+SELECT name FROM information_schema.workload_groups;</code></pre>
+</div>
+<h3 id="62-authorization">6.2 Authorization</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- Grant user permission to use specified Workload Group
+GRANT USAGE_PRIV ON WORKLOAD GROUP &#39;g1&#39; TO &#39;user_1&#39;@&#39;%&#39;;
+
+-- Grant permission to all Workload Groups
+GRANT USAGE_PRIV ON WORKLOAD GROUP &#39;*&#39; TO &#39;user_1&#39;@&#39;%&#39;;
+
+-- Revoke permission
+REVOKE USAGE_PRIV ON WORKLOAD GROUP &#39;g1&#39; FROM &#39;user_1&#39;@&#39;%&#39;;</code></pre>
+</div>
+<h3 id="63-binding-method-1-user-properties-recommended">6.3 Binding Method 1: User Properties (Recommended)</h3>
+<p>Set default Workload Group for user (persistent):</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- Set user&#39;s default Workload Group
+SET PROPERTY FOR &#39;user_1&#39; = &#39;default_workload_group&#39; = &#39;g1&#39;;
+
+-- View user properties
+SHOW PROPERTY FOR &#39;user_1&#39;;</code></pre>
+</div>
+<h2 id="vii-monitoring-and-viewing">VII. Monitoring and Viewing</h2>
+<h3 id="71-view-workload-group-list">7.1 View Workload Group List</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- Show statement
+SHOW WORKLOAD GROUPS;
+
+-- System table query
+SELECT * FROM information_schema.workload_groups;</code></pre>
+</div>
+<h3 id="72-view-resource-usage">7.2 View Resource Usage</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- View memory usage of each Workload Group (unit: MB)
+SELECT 
+    workload_group_id,
+    name,
+    MEMORY_USAGE_BYTES / 1024 / 1024 AS mem_used_mb,
+    CPU_USAGE_PERCENT AS cpu_percent
+FROM workload_group_resource_usage;
+
+-- View details of specific Workload Group
+SELECT * FROM information_schema.workload_groups WHERE name = &#39;g1&#39;;</code></pre>
+</div>
+<h3 id="73-system-table-field-description">7.3 System Table Field Description</h3>
+<h4 id="workload_groups-table">workload_groups table</h4>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ID</td>
+					<td>Workload Group ID</td>
+			</tr>
+			<tr>
+					<td>NAME</td>
+					<td>Name</td>
+			</tr>
+			<tr>
+					<td>CPU_SHARE</td>
+					<td>CPU soft limit weight</td>
+			</tr>
+			<tr>
+					<td>MEMORY_LIMIT</td>
+					<td>Memory limit percentage</td>
+			</tr>
+			<tr>
+					<td>ENABLE_MEMORY_OVERCOMMIT</td>
+					<td>Whether memory overcommit is allowed</td>
+			</tr>
+			<tr>
+					<td>MAX_CONCURRENCY</td>
+					<td>Maximum concurrency</td>
+			</tr>
+			<tr>
+					<td>MAX_QUEUE_SIZE</td>
+					<td>Queue length</td>
+			</tr>
+			<tr>
+					<td>QUEUE_TIMEOUT</td>
+					<td>Queue timeout</td>
+			</tr>
+			<tr>
+					<td>CPU_HARD_LIMIT</td>
+					<td>CPU hard limit percentage</td>
+			</tr>
+			<tr>
+					<td>SCAN_THREAD_NUM</td>
+					<td>Scan thread count</td>
+			</tr>
+			<tr>
+					<td>READ_BYTES_PER_SECOND</td>
+					<td>Internal table IO limit</td>
+			</tr>
+			<tr>
+					<td>REMOTE_READ_BYTES_PER_SECOND</td>
+					<td>External table IO limit</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="viii-cpu-softhard-limit-mode-switching">VIII. CPU Soft/Hard Limit Mode Switching</h2>
+<h3 id="81-mode-description">8.1 Mode Description</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Mode</th>
+					<th>Characteristics</th>
+					<th>Applicable Scenarios</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>CPU soft limit</td>
+					<td>Allocates CPU time by weight, can use all CPU when idle</td>
+					<td>Large load fluctuations, want to fully utilize resources</td>
+			</tr>
+			<tr>
+					<td>CPU hard limit</td>
+					<td>Absolute upper limit, cannot exceed even if CPU is idle</td>
+					<td>Need strict resource isolation, guarantee SLA</td>
+			</tr>
+	</tbody>
+</table>
+<p>Note: Only one mode can be used in a cluster at the same time, cannot be mixed.</p>
+<h3 id="82-switch-from-soft-limit-to-hard-limit">8.2 Switch from Soft Limit to Hard Limit</h3>
+<p>Step 1: Set hard limit values for all Workload Groups</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- Must set cpu_hard_limit for all Groups
+ALTER WORKLOAD GROUP g1 PROPERTIES(&#39;cpu_hard_limit&#39; = &#39;30%&#39;);
+ALTER WORKLOAD GROUP g2 PROPERTIES(&#39;cpu_hard_limit&#39; = &#39;20%&#39;);
+ALTER WORKLOAD GROUP normal PROPERTIES(&#39;cpu_hard_limit&#39; = &#39;50%&#39;);
+
+-- Verify: Sum of all Group&#39;s cpu_hard_limit &lt;= 100%
+SELECT SUM(cpu_hard_limit) FROM information_schema.workload_groups 
+WHERE cpu_hard_limit &gt; 0;</code></pre>
+</div>
+<p>Step 2: Enable cluster hard limit switch</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- Takes effect immediately in memory (invalid after restart)
+ADMIN SET FRONTEND CONFIG (&#34;enable_cpu_hard_limit&#34; = &#34;true&#34;);
+
+-- Persistent configuration: Modify fe.conf for all FEs
+echo &#34;experimental_enable_cpu_hard_limit = true&#34; &gt;&gt; fe/conf/fe.conf</code></pre>
+</div>
+<h3 id="83-switch-from-hard-limit-back-to-soft-limit">8.3 Switch from Hard Limit Back to Soft Limit</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>-- Disable hard limit switch (automatically switches back to soft limit mode)
+ADMIN SET FRONTEND CONFIG (&#34;enable_cpu_hard_limit&#34; = &#34;false&#34;);</code></pre>
+</div>
+<p>For persistence, modify fe.conf to false or delete the configuration.</p>
+<p>The above is the overall solution for adding resource limits to the Doris offline analysis data warehouse.</p>
+<p>Reference document: <a href="https://doris.apache.org/zh-CN/docs/2.1/admin-manual/workload-management/workload-group">https://doris.apache.org/zh-CN/docs/2.1/admin-manual/workload-management/workload-group</a></p>
+
+        </div>
+
+        
+        
+<div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content">wanzi</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+      2026-02-28
+      
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+
+        
+        
+<div class="post-reward">
+  <input type="checkbox" name="reward" id="reward" hidden />
+  <label class="reward-button" for="reward">Reward</label>
+  <div class="qr-code">
+    
+    
+    
+  </div>
+</div>
+
+
+        <footer class="post-footer">
+          <div class="post-tags">
+              <a href="https://wanzi.dev/tags/doris/">doris</a>
+                <a href="https://wanzi.dev/tags/%E6%95%B0%E4%BB%93/">数仓</a>
+                <a href="https://wanzi.dev/tags/data-warehouse/">data-warehouse</a>
+                
+            </div>
+
+
+          
+          <nav class="post-nav">
+            
+              <a class="prev" href="/post/ai-kaku-about/">
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-left hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m15 18-6-6 6-6"/></svg>
+                </i>
+                <span class="prev-text nav-default">Kaku Best Practices</span>
+                <span class="prev-text nav-mobile">Prev</span>
+              </a>
+            
+              <a class="next" href="/post/ai-sdd-openspec-speckit/">
+                <span class="next-text nav-default">Choosing SDD Tools: OpenSpec or Spec-Kit</span>
+                <span class="prev-text nav-mobile">Next</span>
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-right hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"/></svg>
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+        
+      
+
+
+      
+      
+
+  
+
+  
+  
+    <div class="comment">
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="wzdushu/wzdushu.github.io"
+    data-repo-id="R_kgDONA8Shg"
+    data-category="General"
+    data-category-id="DIC_kwDONA8Shs4CjwIH"
+    data-mapping="title"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    
+      data-loading="lazy"
+    
+    crossorigin="anonymous"
+    async
+  ></script>
+</div>
+
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    <aside class="right-sidebar">
+      
+    </aside>
+  </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="social-icon-links">
+  
+
+
+<a href="https://github.com/wzdushu" rel="me noopener" class="social-icon-link" title="github"  target="_blank" >
+  
+<svg aria-hidden="true" class="icon hi-svg-inline" fill="currentColor" height="1em" version="1.1" viewBox="0 0 1024 1024" width="1em" xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <path d="M512 12.672c-282.88 0-512 229.248-512 512 0 226.261333 146.688 418.133333 350.08 485.76 25.6 4.821333 34.986667-11.008 34.986667-24.618667 0-12.16-0.426667-44.373333-0.64-87.04-142.421333 30.890667-172.458667-68.693333-172.458667-68.693333C188.672 770.986667 155.008 755.2 155.008 755.2c-46.378667-31.744 3.584-31.104 3.584-31.104 51.413333 3.584 78.421333 52.736 78.421333 52.736 45.653333 78.293333 119.850667 55.68 149.12 42.581333 4.608-33.109333 17.792-55.68 32.426667-68.48-113.706667-12.8-233.216-56.832-233.216-253.013333 0-55.893333 19.84-101.546667 52.693333-137.386667-5.76-12.928-23.04-64.981333 4.48-135.509333 0 0 42.88-13.738667 140.8 52.48 40.96-11.392 84.48-17.024 128-17.28 43.52 0.256 87.04 5.888 128 17.28 97.28-66.218667 140.16-52.48 140.16-52.48 27.52 70.528 10.24 122.581333 5.12 135.509333 32.64 35.84 52.48 81.493333 52.48 137.386667 0 196.693333-119.68 240-233.6 252.586667 17.92 15.36 34.56 46.762667 34.56 94.72 0 68.522667-0.64 123.562667-0.64 140.202666 0 13.44 8.96 29.44 35.2 24.32C877.44 942.592 1024 750.592 1024 524.672c0-282.752-229.248-512-512-512"></path>
+</svg>
+
+</a>
+
+
+<a href="https://wanzi.dev/index.xml" rel="noopener alternate" type="application/rss&#43;xml" class="social-icon-link" title="rss"
+  target="_blank">
+  
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+</a>
+
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+    2018 -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        
+<svg aria-hidden="true" class="lucide lucide-heart hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </i>
+    </span><span class="author">
+      丸子有记
+      
+    </span></span>
+
+  
+  
+
+  
+  <span>
+    <a href="https://www.foreverblog.cn/" target="_blank" > <img src="https://foreverblog.cn/assets/logo/logo_en_default.png" alt="" style="width:auto;height:16px;"> </a>|<a href="https://beian.miit.gov.cn" target="_blank">京ICP备2021004162号-1</a>
+  </span>
+  
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.4a1b2c3b9898d8254b31e7245263176d8ea0d4777e9077329c4377937580137e.js" integrity="sha256-ShssO5iY2CVLMeckUmMXbY6g1Hd&#43;kHcynEN3k3WAE34=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

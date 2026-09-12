@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+    选择SDD工具：OpenSpec 还是 Spec-Kit - 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。
+    </title>
+  
+
+  
+  
+  <link rel="alternate" hreflang="en" href="https://wanzi.dev/post/ai-sdd-openspec-speckit/" />
+  
+  
+  <link rel="alternate" hreflang="zh-cn" href="https://wanzi.dev/zh-cn/post/ai-sdd-openspec-speckit/" />
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.166.0" />
+
+
+<link rel="canonical" href="https://wanzi.dev/zh-cn/post/ai-sdd-openspec-speckit/" />
+
+
+
+
+<meta name="author" content="wanzi" /><meta name="description" content="对比分析OpenSpec和Spec-Kit两大SDD工具的特点、优劣势及适用场景，帮助开发者做出正确选择" />
+
+
+
+
+
+  
+
+
+
+
+
+
+<meta name="keywords" content="SDD, OpenSpec, Spec-Kit, AI编程" />
+
+
+<meta property="og:url" content="https://wanzi.dev/zh-cn/post/ai-sdd-openspec-speckit/">
+	<meta property="og:site_name" content="丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。">
+	<meta property="og:title" content="选择SDD工具：OpenSpec 还是 Spec-Kit">
+	<meta property="og:description" content="对比分析OpenSpec和Spec-Kit两大SDD工具的特点、优劣势及适用场景，帮助开发者做出正确选择">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-02-27T10:30:00+08:00">
+		<meta property="article:modified_time" content="2026-02-27T10:30:00+08:00">
+		<meta property="article:tag" content="SDD">
+		<meta property="article:tag" content="Openspec">
+		<meta property="article:tag" content="Spec-Kit">
+		<meta property="article:tag" content="AI编程">
+
+	<meta itemprop="name" content="选择SDD工具：OpenSpec 还是 Spec-Kit">
+	<meta itemprop="description" content="对比分析OpenSpec和Spec-Kit两大SDD工具的特点、优劣势及适用场景，帮助开发者做出正确选择">
+	<meta itemprop="datePublished" content="2026-02-27T10:30:00+08:00">
+	<meta itemprop="dateModified" content="2026-02-27T10:30:00+08:00">
+	<meta itemprop="wordCount" content="2404">
+	<meta itemprop="keywords" content="SDD,Openspec,Spec-Kit,AI编程">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="选择SDD工具：OpenSpec 还是 Spec-Kit">
+	<meta name="twitter:description" content="对比分析OpenSpec和Spec-Kit两大SDD工具的特点、优劣势及适用场景，帮助开发者做出正确选择">
+
+<link rel="icon" href="/favicon.ico" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/style.min.5ad46a2b0d346caa9bae55b8856edf519321b73f699f16233466ccbc7c6f2ca3.css" integrity="sha256-WtRqKw00bKqbrlW4hW7fUZMhtz9pnxYjNGbMvHxvLKM=" media="screen"
+  crossorigin="anonymous">
+<style>
+  .wallpaper {
+    background-image: url('https://followingmyfeet.com/wp-content/uploads/2018/02/825_2229-HDR.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+</style>
+
+
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    
+<div class="desktop-header">
+  <div class="desktop-header-logo">
+    <a href="/zh-cn/" class="logo">
+      
+      丸子有记
+      
+    </a>
+  </div>
+
+  <nav class="desktop-navbar">
+    <ul id="menu" class="menu">
+      
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/">Home</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/post/">Archives</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/tags/">Tags</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/categories/">Categories</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/about/">About</a>
+        
+
+        
+
+      </li>
+      
+
+      
+      <li class="menu-item">
+        
+        <a class="menu-item-link menu-parent menu-item-lang" href="#">
+          
+          
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          简体中文
+        </a>
+        <ul class="submenu">
+          
+          
+          <li class="submenu-item">
+            <a href="https://wanzi.dev/">English</a>
+          </li>
+          
+          
+          
+          
+        </ul>
+      </li>
+      
+
+      
+
+      <li class="menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    
+
+<div class="mobile-header">
+  <div id="mobile-navbar" class="mobile-navbar">
+    <div id="mobile-navbar-icon" class="mobile-navbar-icon">
+      
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline icon--menu" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </div>
+    <div class="mobile-navbar-logo">
+      <a href="/zh-cn/" class="logo">丸子有记</a>
+    </div>
+  </div>
+
+  <div id="mobile-menu-close-modal" class="mobile-menu-close-modal"></div>
+  <nav id="mobile-menu" class="mobile-menu">
+    <ul class="mobile-menu-list">
+      <li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/">Home</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/post/">Archives</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/tags/">Tags</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/categories/">Categories</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/about/">About</a>
+        
+        
+      </li>
+      <li class="mobile-menu-item">
+        
+        <div class="mobile-menu-parent mobile-menu-item-lang">
+          <span class="mobile-submenu-open"></span>
+          <a href="#">
+            
+            
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            简体中文
+          </a>
+        </div>
+        <ul class="mobile-submenu-list">
+          
+          <li>
+            
+            <a href="https://wanzi.dev/">English</a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="https://wanzi.dev/zh-cn/"><strong>简体中文</strong></a>
+            
+          </li>
+          
+        </ul>
+      </li>
+
+      
+
+      <li class="mobile-menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="mobile-menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/zh-cn/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    <div class="content-wrapper">
+    <aside class="left-sidebar">
+      
+<nav class="toc" id="toc">
+    <div class="toc-title">文章目录</div>
+    <div class="toc-content custom-scrollbar">
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#openspec与spec-kit概览">OpenSpec与Spec-Kit概览</a>
+      <ul>
+        <li><a href="#openspec简介">OpenSpec简介</a></li>
+        <li><a href="#spec-kit简介">Spec-Kit简介</a></li>
+      </ul>
+    </li>
+    <li><a href="#安装与配置">安装与配置</a>
+      <ul>
+        <li><a href="#openspec安装">OpenSpec安装</a></li>
+        <li><a href="#spec-kit安装">Spec-Kit安装</a></li>
+      </ul>
+    </li>
+    <li><a href="#核心功能对比">核心功能对比</a>
+      <ul>
+        <li><a href="#基础功能">基础功能</a></li>
+        <li><a href="#openspec斜杠命令">OpenSpec斜杠命令</a></li>
+        <li><a href="#spec-kit斜杠命令">Spec-Kit斜杠命令</a></li>
+      </ul>
+    </li>
+    <li><a href="#工作流程对比">工作流程对比</a>
+      <ul>
+        <li><a href="#openspec工作流">OpenSpec工作流</a></li>
+        <li><a href="#spec-kit工作流">Spec-Kit工作流</a></li>
+      </ul>
+    </li>
+    <li><a href="#ai代理支持对比">AI代理支持对比</a>
+      <ul>
+        <li><a href="#openspec支持">OpenSpec支持</a></li>
+        <li><a href="#spec-kit支持">Spec-Kit支持</a></li>
+      </ul>
+    </li>
+    <li><a href="#spec-kit扩展生态">Spec-Kit扩展生态</a>
+      <ul>
+        <li><a href="#扩展extensions">扩展（Extensions）</a></li>
+        <li><a href="#预设presets">预设（Presets）</a></li>
+      </ul>
+    </li>
+    <li><a href="#适用场景对比">适用场景对比</a>
+      <ul>
+        <li><a href="#选择openspec的场景">选择OpenSpec的场景</a></li>
+        <li><a href="#选择spec-kit的场景">选择Spec-Kit的场景</a></li>
+      </ul>
+    </li>
+    <li><a href="#总结对比">总结对比</a>
+      <ul>
+        <li><a href="#最终建议">最终建议</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+  </nav>
+
+
+    </aside>
+
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">选择SDD工具：OpenSpec 还是 Spec-Kit</h1>
+          
+
+
+<div class="post-title-i18n">
+  
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+  
+  <div>
+    <a href="https://wanzi.dev/post/ai-sdd-openspec-speckit/">English</a>
+  </div>
+  
+</div>
+
+
+          <div class="post-meta-list">
+  <div class="post-meta-item post-meta-author">
+    
+<svg aria-hidden="true" class="lucide lucide-user-round-pen hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M2 21a8 8 0 0 1 10.821-7.487"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="8" r="5"/></svg>
+    <a href="/zh-cn/about">
+      <span class="post-meta-author-name">
+        wanzi
+      </span>
+    </a>
+    
+  </div>
+
+  <div class="post-meta-item post-meta-time">
+    
+<svg aria-hidden="true" class="lucide lucide-calendar-days hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+    <time datetime=" 2026-02-27">
+      2026-02-27
+    </time>
+
+
+    
+
+  </div>
+
+
+  <div class="post-meta__right">
+    <span class="post-meta-more">
+      约 2404 字 -
+      预计阅读 5 分钟
+      
+      
+      </span>
+
+    <div class="post-meta-item post-meta-category">
+      
+        
+          
+        <a href="https://wanzi.dev/zh-cn/categories/ai/">ai</a>
+    </div>
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <p>在前文《什么是SDD》中我们了解了规范驱动开发的重要性，本文将深入对比两款主流SDD工具——OpenSpec和Spec-Kit，帮助开发者根据自身需求做出选择。</p>
+<h2 id="openspec与spec-kit概览">OpenSpec与Spec-Kit概览</h2>
+<h3 id="openspec简介">OpenSpec简介</h3>
+<p><strong>OpenSpec</strong> 是由Fission AI开发的规格驱动开发(SDD)框架，专门为AI编程助手打造。</p>
+<p><strong>项目地址</strong>：https://github.com/Fission-AI/OpenSpec</p>
+<p><strong>核心特点</strong>：</p>
+<ul>
+<li>轻量级规格层，让人类和AI在写代码前对齐</li>
+<li>每个变更有独立文件夹，包含提案、规格、设计和任务</li>
+<li>支持20+种AI助手通过斜杠命令集成</li>
+<li>灵活迭代，无刚性阶段门控</li>
+<li>完整的变更生命周期管理</li>
+</ul>
+<h3 id="spec-kit简介">Spec-Kit简介</h3>
+<p><strong>Spec-Kit</strong> 是由GitHub开发的规格驱动开发开源工具包。</p>
+<p><strong>项目地址</strong>：https://github.com/github/spec-kit</p>
+<p><strong>核心特点</strong>：</p>
+<ul>
+<li>将规格文档变为可执行规范，直接生成可工作代码</li>
+<li>支持多种AI代理：Claude Code、Copilot、Gemini CLI、Codex、Cursor、Windsurf等</li>
+<li>完整的工作流程：Constitution → Specify → Plan → Tasks → Implement</li>
+<li>丰富的扩展生态：Jira集成、Azure DevOps集成、代码审查等</li>
+<li>支持Greenfield和Brownfield项目</li>
+</ul>
+<h2 id="安装与配置">安装与配置</h2>
+<h3 id="openspec安装">OpenSpec安装</h3>
+<p><strong>前置要求</strong>：Node.js 20.19.0或更高版本</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-5">5</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># npm安装</span>
+</span></span><span style="display:flex;"><span>npm install -g @fission-ai/openspec@latest
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 也支持pnpm、yarn、bun和nix</span>
+</span></span><span style="display:flex;"><span>pnpm add -g @fission-ai/openspec</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p><strong>初始化项目</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-8">8</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 在项目目录初始化</span>
+</span></span><span style="display:flex;"><span>openspec init
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 选择工作流配置</span>
+</span></span><span style="display:flex;"><span>openspec config profile
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 刷新AI指导</span>
+</span></span><span style="display:flex;"><span>openspec update</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p><strong>禁用遥测（可选）</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-3">3</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#007020">export</span> <span style="color:#bb60d5">OPENSPEC_TELEMETRY</span><span style="color:#666">=</span><span style="color:#40a070">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 或</span>
+</span></span><span style="display:flex;"><span><span style="color:#007020">export</span> <span style="color:#bb60d5">DO_NOT_TRACK</span><span style="color:#666">=</span><span style="color:#40a070">1</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="spec-kit安装">Spec-Kit安装</h3>
+<p><strong>前置要求</strong>：Python环境（推荐使用uv）</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-8">8</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 持久化安装（推荐）</span>
+</span></span><span style="display:flex;"><span>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 一次性使用</span>
+</span></span><span style="display:flex;"><span>uvx --from git+https://github.com/github/spec-kit.git specify init &lt;PROJECT_NAME&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 升级</span>
+</span></span><span style="display:flex;"><span>uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p><strong>初始化项目</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-11">11</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 创建新项目</span>
+</span></span><span style="display:flex;"><span>specify init &lt;PROJECT_NAME&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 在现有项目中初始化</span>
+</span></span><span style="display:flex;"><span>specify init . --ai claude
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 指定AI代理初始化</span>
+</span></span><span style="display:flex;"><span>specify init --here --ai claude
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 检查环境</span>
+</span></span><span style="display:flex;"><span>specify check</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="核心功能对比">核心功能对比</h2>
+<h3 id="基础功能">基础功能</h3>
+<table>
+	<thead>
+			<tr>
+					<th>功能</th>
+					<th>OpenSpec</th>
+					<th>Spec-Kit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>实现语言</strong></td>
+					<td>Node.js</td>
+					<td>Python</td>
+			</tr>
+			<tr>
+					<td><strong>CLI工具</strong></td>
+					<td>openspec</td>
+					<td>specify</td>
+			</tr>
+			<tr>
+					<td><strong>AI代理支持</strong></td>
+					<td>20+种</td>
+					<td>10+种</td>
+			</tr>
+			<tr>
+					<td><strong>变更结构</strong></td>
+					<td>提案+规格+设计+任务</td>
+					<td>Constitution+Specify+Plan+Tasks</td>
+			</tr>
+			<tr>
+					<td><strong>状态管理</strong></td>
+					<td>完整生命周期</td>
+					<td>阶段式流程</td>
+			</tr>
+			<tr>
+					<td><strong>扩展生态</strong></td>
+					<td>基础</td>
+					<td>丰富（Jira、Azure DevOps等）</td>
+			</tr>
+			<tr>
+					<td><strong>并行执行</strong></td>
+					<td>基础支持</td>
+					<td>工作包模式</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="openspec斜杠命令">OpenSpec斜杠命令</h3>
+<table>
+	<thead>
+			<tr>
+					<th>命令</th>
+					<th>功能</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>/opsx:propose &quot;想法&quot;</code></td>
+					<td>创建新提案</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:new</code></td>
+					<td>创建新变更</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:continue</code></td>
+					<td>继续变更</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:apply</code></td>
+					<td>执行任务</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:ff</code></td>
+					<td>快进完成</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:verify</code></td>
+					<td>验证变更</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:sync</code></td>
+					<td>同步状态</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:archive</code></td>
+					<td>归档已完成变更</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:bulk-archive</code></td>
+					<td>批量归档</td>
+			</tr>
+			<tr>
+					<td><code>/opsx:onboard</code></td>
+					<td>新成员入门</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="spec-kit斜杠命令">Spec-Kit斜杠命令</h3>
+<table>
+	<thead>
+			<tr>
+					<th>命令</th>
+					<th>功能</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>/speckit.constitution</code></td>
+					<td>建立项目治理原则</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.specify</code></td>
+					<td>定义功能需求</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.plan</code></td>
+					<td>技术规划</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.tasks</code></td>
+					<td>分解任务</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.implement</code></td>
+					<td>执行实现</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.clarify</code></td>
+					<td>澄清模糊需求</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.analyze</code></td>
+					<td>一致性分析</td>
+			</tr>
+			<tr>
+					<td><code>/speckit.checklist</code></td>
+					<td>质量检查</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="工作流程对比">工作流程对比</h2>
+<h3 id="openspec工作流">OpenSpec工作流</h3>
+<p>OpenSpec以变更为核心，每个变更有独立的文件夹结构：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>变更文件夹结构：
+├── proposal.md      # 提案描述
+├── spec.md          # 规格说明
+├── design.md        # 技术设计
+├── tasks.md         # 任务清单
+└── artifacts/       # 产出物</code></pre>
+</div>
+<p><strong>开发循环</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>1. 提出想法
+   /opsx:propose &#34;添加用户认证功能&#34;
+
+2. 创建变更
+   /opsx:new
+   # 创建变更文件夹
+
+3. 编写规格
+   编辑 spec.md
+
+4. 技术设计
+   编辑 design.md
+
+5. 执行任务
+   /opsx:apply
+
+6. 验证完成
+   /opsx:verify
+
+7. 归档
+   /opsx:archive</code></pre>
+</div>
+<h3 id="spec-kit工作流">Spec-Kit工作流</h3>
+<p>Spec-Kit采用阶段式流程，强调规范文档的可执行性：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>工作流程：
+Constitution → Specify → Plan → Tasks → Implement</code></pre>
+</div>
+<p><strong>开发循环</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>1. 初始化项目
+   specify init . --ai claude
+
+2. 建立原则
+   /speckit.constitution
+   # 定义项目治理规范
+
+3. 定义规格
+   /speckit.specify
+   # 描述要构建的功能
+
+4. 制定计划
+   /speckit.plan
+   # 提供技术栈和架构
+
+5. 分解任务
+   /speckit.tasks
+   # 生成可执行任务列表
+
+6. 执行实现
+   /speckit.implement
+   # 按计划实现功能</code></pre>
+</div>
+<h2 id="ai代理支持对比">AI代理支持对比</h2>
+<h3 id="openspec支持">OpenSpec支持</h3>
+<ul>
+<li>Claude Code ✅</li>
+<li>GitHub Copilot ✅</li>
+<li>Gemini CLI ✅</li>
+<li>以及20+种其他AI助手</li>
+</ul>
+<h3 id="spec-kit支持">Spec-Kit支持</h3>
+<table>
+	<thead>
+			<tr>
+					<th>AI代理</th>
+					<th>支持</th>
+					<th>备注</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Claude Code</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>GitHub Copilot</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Gemini CLI</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Codex CLI</td>
+					<td>✅</td>
+					<td>需 <code>--ai-skills</code> 参数</td>
+			</tr>
+			<tr>
+					<td>Cursor</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Windsurf</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Qoder CLI</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Kilo Code</td>
+					<td>✅</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td>Generic</td>
+					<td>✅</td>
+					<td>需指定 <code>--ai-commands-dir</code></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="spec-kit扩展生态">Spec-Kit扩展生态</h2>
+<p>Spec-Kit拥有丰富的扩展和预设：</p>
+<h3 id="扩展extensions">扩展（Extensions）</h3>
+<table>
+	<thead>
+			<tr>
+					<th>扩展</th>
+					<th>功能</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>AI-Driven Engineering (AIDE)</td>
+					<td>7步结构化工作流</td>
+			</tr>
+			<tr>
+					<td>Jira Integration</td>
+					<td>与Jira同步任务</td>
+			</tr>
+			<tr>
+					<td>Azure DevOps Integration</td>
+					<td>与Azure DevOps同步</td>
+			</tr>
+			<tr>
+					<td>Review Extension</td>
+					<td>代码审查</td>
+			</tr>
+			<tr>
+					<td>Verify Extension</td>
+					<td>规格验证</td>
+			</tr>
+			<tr>
+					<td>Spec Sync</td>
+					<td>检测规格与实现偏差</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="预设presets">预设（Presets）</h3>
+<table>
+	<thead>
+			<tr>
+					<th>预设</th>
+					<th>功能</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>AIDE In-Place Migration</td>
+					<td>技术迁移预设</td>
+			</tr>
+			<tr>
+					<td>Pirate Speak</td>
+					<td>海盗风格输出</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="适用场景对比">适用场景对比</h2>
+<h3 id="选择openspec的场景">选择OpenSpec的场景</h3>
+<ul>
+<li>需要完整变更追踪的项目</li>
+<li>重视提案→规格→设计→任务流程的团队</li>
+<li>多AI工具混合使用的环境</li>
+<li>喜欢灵活迭代而非严格阶段的项目</li>
+<li>需要频繁变更审查的团队</li>
+</ul>
+<h3 id="选择spec-kit的场景">选择Spec-Kit的场景</h3>
+<ul>
+<li>企业环境，需要Jira/Azure DevOps集成</li>
+<li>需要代码审查和质量门控</li>
+<li>重视规格文档可执行性的团队</li>
+<li>需要技术迁移支持的场景</li>
+<li>使用Claude Code、Copilot等主流AI代理</li>
+</ul>
+<h2 id="总结对比">总结对比</h2>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>┌─────────────────────────────────────────────────────────┐
+│                      SDD工具对比                          │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│   OpenSpec                │         Spec-Kit             │
+│   ─────────               │         ─────────             │
+│   • Node.js实现          │         • Python实现          │
+│   • 变更驱动             │         • 规格可执行          │
+│   • 20+ AI助手支持       │         • 10+ AI助手支持      │
+│   • 灵活迭代             │         • 阶段式流程           │
+│   • 完整变更生命周期     │         • 丰富扩展生态         │
+│                          │         • 企业集成支持         │
+│                                                         │
+│   适合:                    │         适合:                  │
+│   • 变更追踪重要          │         • 企业环境              │
+│   • 灵活迭代流程          │         • 质量门控              │
+│   • 多AI工具混用          │         • 规格验证              │
+│                                                         │
+└─────────────────────────────────────────────────────────┘</code></pre>
+</div>
+<h3 id="最终建议">最终建议</h3>
+<p><strong>选择OpenSpec如果</strong>：</p>
+<ul>
+<li>需要完整的提案→规格→设计→任务流程</li>
+<li>重视变更的历史追踪和审查</li>
+<li>喜欢灵活迭代的工作方式</li>
+<li>使用多种AI编程工具</li>
+</ul>
+<p><strong>选择Spec-Kit如果</strong>：</p>
+<ul>
+<li>需要与企业工具（Jira、Azure DevOps）集成</li>
+<li>重视代码审查和质量验证</li>
+<li>需要规格与实现一致性检查</li>
+<li>使用Claude Code、Copilot等主流AI代理</li>
+</ul>
+<p><strong>可以结合使用</strong>：两个工具可以互补——使用OpenSpec进行快速变更探索，使用Spec-Kit进行企业级规范管理。</p>
+
+        </div>
+
+        
+        
+<div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">文章作者</span>
+    <span class="item-content">wanzi</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">上次更新</span>
+    <span class="item-content">
+      2026-02-27
+      
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">许可协议</span>
+    <span class="item-content"><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+
+        
+        
+
+
+        <footer class="post-footer">
+          <div class="post-tags">
+              <a href="https://wanzi.dev/zh-cn/tags/sdd/">SDD</a>
+                <a href="https://wanzi.dev/zh-cn/tags/openspec/">OpenSpec</a>
+                <a href="https://wanzi.dev/zh-cn/tags/spec-kit/">Spec-Kit</a>
+                <a href="https://wanzi.dev/zh-cn/tags/ai%E7%BC%96%E7%A8%8B/">AI编程</a>
+                
+            </div>
+
+
+          
+          <nav class="post-nav">
+            
+              <a class="prev" href="/zh-cn/post/bigdata-doris-workload-group/">
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-left hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m15 18-6-6 6-6"/></svg>
+                </i>
+                <span class="prev-text nav-default">Doris离线分析数仓集群实现资源隔离</span>
+                <span class="prev-text nav-mobile">上一篇</span>
+              </a>
+            
+              <a class="next" href="/zh-cn/post/ai-sdd/">
+                <span class="next-text nav-default">什么是SDD？为什么AI编程工具里需要用到它</span>
+                <span class="prev-text nav-mobile">下一篇</span>
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-right hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"/></svg>
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+        
+      
+
+
+      
+      
+
+  
+
+  
+  
+    <div class="comment">
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="wzdushu/wzdushu.github.io"
+    data-repo-id="R_kgDONA8Shg"
+    data-category="General"
+    data-category-id="DIC_kwDONA8Shs4CjwIH"
+    data-mapping="title"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    
+      data-loading="lazy"
+    
+    crossorigin="anonymous"
+    async
+  ></script>
+</div>
+
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    <aside class="right-sidebar">
+      
+    </aside>
+  </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="social-icon-links">
+  
+
+
+<a href="https://github.com/wzdushu" rel="me noopener" class="social-icon-link" title="github"  target="_blank" >
+  
+<svg aria-hidden="true" class="icon hi-svg-inline" fill="currentColor" height="1em" version="1.1" viewBox="0 0 1024 1024" width="1em" xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <path d="M512 12.672c-282.88 0-512 229.248-512 512 0 226.261333 146.688 418.133333 350.08 485.76 25.6 4.821333 34.986667-11.008 34.986667-24.618667 0-12.16-0.426667-44.373333-0.64-87.04-142.421333 30.890667-172.458667-68.693333-172.458667-68.693333C188.672 770.986667 155.008 755.2 155.008 755.2c-46.378667-31.744 3.584-31.104 3.584-31.104 51.413333 3.584 78.421333 52.736 78.421333 52.736 45.653333 78.293333 119.850667 55.68 149.12 42.581333 4.608-33.109333 17.792-55.68 32.426667-68.48-113.706667-12.8-233.216-56.832-233.216-253.013333 0-55.893333 19.84-101.546667 52.693333-137.386667-5.76-12.928-23.04-64.981333 4.48-135.509333 0 0 42.88-13.738667 140.8 52.48 40.96-11.392 84.48-17.024 128-17.28 43.52 0.256 87.04 5.888 128 17.28 97.28-66.218667 140.16-52.48 140.16-52.48 27.52 70.528 10.24 122.581333 5.12 135.509333 32.64 35.84 52.48 81.493333 52.48 137.386667 0 196.693333-119.68 240-233.6 252.586667 17.92 15.36 34.56 46.762667 34.56 94.72 0 68.522667-0.64 123.562667-0.64 140.202666 0 13.44 8.96 29.44 35.2 24.32C877.44 942.592 1024 750.592 1024 524.672c0-282.752-229.248-512-512-512"></path>
+</svg>
+
+</a>
+
+
+<a href="https://wanzi.dev/zh-cn/index.xml" rel="noopener alternate" type="application/rss&#43;xml" class="social-icon-link" title="rss"
+  target="_blank">
+  
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+</a>
+
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+    2018 -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        
+<svg aria-hidden="true" class="lucide lucide-heart hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </i>
+    </span><span class="author">
+      丸子有记
+      
+    </span></span>
+
+  
+  
+
+  
+  <span>
+    <a href="https://www.foreverblog.cn/" target="_blank" > <img src="https://foreverblog.cn/assets/logo/logo_en_default.png" alt="" style="width:auto;height:16px;"> </a>|<a href="https://beian.miit.gov.cn" target="_blank">京ICP备2021004162号-1</a>
+  </span>
+  
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.4a1b2c3b9898d8254b31e7245263176d8ea0d4777e9077329c4377937580137e.js" integrity="sha256-ShssO5iY2CVLMeckUmMXbY6g1Hd&#43;kHcynEN3k3WAE34=" crossorigin="anonymous"></script>
+
+
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

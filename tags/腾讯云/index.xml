@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>腾讯云 on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <link>https://wanzi.dev/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/</link>
+    <description>Recent content in 腾讯云 on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
+    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
+    <copyright>丸子有记</copyright>
+    <lastBuildDate>Wed, 07 Sep 2022 12:22:42 +0800</lastBuildDate>
+    
+        <atom:link href="https://wanzi.dev/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>Some summaries and reflections on CDN construction</title>
+      <link>https://wanzi.dev/post/linux-cdn-cloud-aliyun-cloudfront/</link>
+      <pubDate>Wed, 07 Sep 2022 12:22:42 +0800</pubDate>
+      <author>wzdushu@gmail.com (wanzi)</author>
+      <guid>https://wanzi.dev/post/linux-cdn-cloud-aliyun-cloudfront/</guid>
+      
+        <description>&lt;p&gt;The ongoing COVID-19 pandemic has repeatedly disrupted daily life and work. Over the past half year, I&amp;rsquo;ve experienced a lot—family members fell seriously ill, my grandmother passed away, and there were numerous personal matters to handle, which led me to pause blogging for six months.&lt;/p&gt;
+&lt;p&gt;Amid economic downturns, many industries have begun layoffs and business scaling back. Taking advantage of recent free time, I’m summarizing my past experience with CDN services.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;i-architectural-analysis-of-large-scale-websites&#34;&gt;I. Architectural Analysis of Large-Scale Websites&lt;/h2&gt;
+&lt;p&gt;In the mobile internet era, designing architectures for high-concurrency large-scale websites is far from simple. Here’s a concise overview across several key aspects:&lt;/p&gt;
+&lt;h3 id=&#34;1-client-side&#34;&gt;1. Client Side:&lt;/h3&gt;
+&lt;p&gt;Devices include desktop PCs, mobile phones, smart devices, etc.&lt;/p&gt;
+&lt;p&gt;Browser layers mainly consist of Chrome, Microsoft IE/Edge, Safari, Firefox, Opera, etc.—classification is primarily based on browser engines.&lt;/p&gt;
+&lt;p&gt;Protocol layer:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;(1) Standard web pages: HTTP/1.1, HTTP/2, QUIC&lt;/li&gt;
+&lt;li&gt;(2) Streaming media: RTMP, HTTP-FLV, HLS (m3u8)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-cdn-layer&#34;&gt;2. CDN Layer:&lt;/h3&gt;
+&lt;p&gt;For small to medium-sized websites, commercial CDN services are usually sufficient.&lt;/p&gt;
+&lt;p&gt;For large or ultra-large websites, a hybrid approach—combining self-built and commercial CDN—is recommended. This will be discussed in detail later.&lt;/p&gt;
+&lt;p&gt;In the CDN domain, two core components dominate: &lt;strong&gt;caching layer&lt;/strong&gt; and &lt;strong&gt;routing layer&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Depending on business scenarios, typical use cases include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Static content acceleration&lt;/li&gt;
+&lt;li&gt;Dynamic content acceleration&lt;/li&gt;
+&lt;li&gt;Download acceleration&lt;/li&gt;
+&lt;li&gt;Audio acceleration&lt;/li&gt;
+&lt;li&gt;Video acceleration&lt;/li&gt;
+&lt;li&gt;Live streaming acceleration&lt;/li&gt;
+&lt;li&gt;P2P acceleration&lt;/li&gt;
+&lt;li&gt;Security acceleration&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-static-services&#34;&gt;3. Static Services:&lt;/h3&gt;
+&lt;p&gt;Frontend delivery models typically involve H5, mini-programs, Android, iOS. Core assets include HTML/CSS/JS.&lt;/p&gt;
+&lt;p&gt;Popular frontend frameworks: Vue, React, Angular.&lt;/p&gt;
+&lt;p&gt;Typically served via Nginx or OpenResty on the backend, with SSL certificates, expiration policies, CORS configurations, etc., properly set up.&lt;/p&gt;
+&lt;h3 id=&#34;4-dynamic-services&#34;&gt;4. Dynamic Services:&lt;/h3&gt;
+&lt;p&gt;Based on the company’s primary programming language—commonly PHP, Java, Go, Python, etc.&lt;/p&gt;
+&lt;p&gt;Most companies now run dynamic services within Docker or Kubernetes clusters.&lt;/p&gt;
+&lt;p&gt;If true static/dynamic separation isn’t feasible and traffic must go through CDN, it&amp;rsquo;s advisable to configure &lt;strong&gt;origin-pull strategies&lt;/strong&gt; to minimize routing overhead.&lt;/p&gt;
+&lt;h3 id=&#34;5-data-caching-layer&#34;&gt;5. Data Caching Layer:&lt;/h3&gt;
+&lt;p&gt;Common solutions: Redis, Memcached.&lt;/p&gt;
+&lt;p&gt;In cloud-native ecosystems, etcd and TiKV are also used for caching purposes.&lt;/p&gt;
+&lt;h3 id=&#34;6-database-servers&#34;&gt;6. Database Servers:&lt;/h3&gt;
+&lt;p&gt;Traditional relational databases: MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, DB2.&lt;/p&gt;
+&lt;p&gt;NoSQL alternatives: MongoDB, HBase, Cassandra (Facebook), etc.&lt;/p&gt;
+&lt;p&gt;With increasing demands for performance and massive data handling, modern distributed databases are gaining traction:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;TiDB (open-source by PingCAP)&lt;/li&gt;
+&lt;li&gt;Greenplum&lt;/li&gt;
+&lt;li&gt;DorisDB (open-source by Baidu)&lt;/li&gt;
+&lt;li&gt;ClickHouse&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;7-distributed-storage&#34;&gt;7. Distributed Storage:&lt;/h3&gt;
+&lt;p&gt;Common choices: Ceph, HDFS, GlusterFS, GFS—selected based on specific use cases.&lt;/p&gt;
+&lt;p&gt;Currently, Ceph and HDFS dominate the market:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ceph&lt;/strong&gt;: Supports block storage, object storage, and file systems; widely adopted by cloud providers. It integrates well with OpenStack and Kubernetes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HDFS&lt;/strong&gt;: Ideal for massive data storage, often paired with Hadoop and Spark. However, its support for cloud-native environments is limited.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;ii-self-built-cdn-vs-commercial-cdn&#34;&gt;II. Self-Built CDN vs. Commercial CDN?&lt;/h2&gt;
+&lt;h3 id=&#34;1-choosing-between-cdn-options&#34;&gt;1. Choosing Between CDN Options&lt;/h3&gt;
+&lt;p&gt;Deciding between self-building a CDN or using a commercial one depends on your company’s scale, cost constraints, and operational needs.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;For &lt;strong&gt;general static file acceleration&lt;/strong&gt;, if traffic is under 10M PV/month, avoid self-building—commercial CDNs suffice. Prioritize vendors offering low cost and strong performance.&lt;/li&gt;
+&lt;li&gt;For &lt;strong&gt;large file downloads&lt;/strong&gt;, if your bandwidth is constrained, don’t build your own CDN—stick with commercial options.&lt;/li&gt;
+&lt;li&gt;For &lt;strong&gt;audio and on-demand video acceleration&lt;/strong&gt;, if your R&amp;amp;D team lacks expertise, opt for commercial CDNs with wide node coverage, low pricing, and proven results.&lt;/li&gt;
+&lt;li&gt;For &lt;strong&gt;live streaming&lt;/strong&gt;, where user experience is critical, prioritize CDN providers with excellent network quality across their edge nodes—preferably major cloud-based CDN vendors.&lt;/li&gt;
+&lt;li&gt;For &lt;strong&gt;dynamic acceleration&lt;/strong&gt; and &lt;strong&gt;security acceleration&lt;/strong&gt;, choose vendors with robust origin-pull paths and mature security mechanisms.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-how-to-build-your-own-cdn&#34;&gt;2. How to Build Your Own CDN?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hardware&lt;/strong&gt;: Select servers with high cost-performance ratios—focus on disk, memory, and CPU specs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Center Bandwidth&lt;/strong&gt;: Partner with telecom agents. Prefer data centers with:
+&lt;ul&gt;
+&lt;li&gt;High outbound capacity&lt;/li&gt;
+&lt;li&gt;Excellent network links&lt;/li&gt;
+&lt;li&gt;Strong DDoS protection&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cache Nodes&lt;/strong&gt;: Choose from Nginx, Apache Traffic Server, Varnish, Squid.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Routing System&lt;/strong&gt;: Use third-party intelligent CDN solutions. If you have strong R&amp;amp;D capabilities, consider Bind View or Bind DLZ.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;High Availability &amp;amp; Load Balancing&lt;/strong&gt;: Options include LVS, Nginx, Keepalived, HAProxy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-how-to-choose-a-commercial-cdn&#34;&gt;3. How to Choose a Commercial CDN?&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Domestic CDN Providers&lt;/strong&gt;:
+Alibaba Cloud, Tencent Cloud, NetEase Cloud, Huawei Cloud, Baidu Cloud, Kingsoft Cloud, White Mountain Cloud, Qiniu Cloud, Blue Network, UpYun, Dalian, UCloud, QingCloud, etc.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;International CDN Providers&lt;/strong&gt;:
+AWS CloudFront, Akamai, Google Cloud CDN, Fastly, Limelight, Cloudflare, StackPath, CDNetworks, etc.&lt;/p&gt;
+&lt;p&gt;When selecting a CDN provider—domestic or international—consider these metrics:&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Metric&lt;/th&gt;
+					&lt;th&gt;Evaluation Criteria&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(1) Node Distribution&lt;/td&gt;
+					&lt;td&gt;More nodes closer to users → better acceleration&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(2) First Screen Time&lt;/td&gt;
+					&lt;td&gt;Shorter loading time → better UX&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(3) Node Latency&lt;/td&gt;
+					&lt;td&gt;Lower latency → better network path&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(4) Download Speed&lt;/td&gt;
+					&lt;td&gt;Faster download → strong server + network performance&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(5) Packet Loss Rate&lt;/td&gt;
+					&lt;td&gt;Low loss → stable end-user connectivity&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(6) Origin Pull Rate&lt;/td&gt;
+					&lt;td&gt;Lower ratio of origin requests/traffic → better offloading&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(7) Hit Rate&lt;/td&gt;
+					&lt;td&gt;Higher hit rate → more cached content → better performance&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(8) Platform Features&lt;/td&gt;
+					&lt;td&gt;Rich functionality, complete features, good UI/UX&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(9) Support Responsiveness&lt;/td&gt;
+					&lt;td&gt;How quickly the operations team responds and resolves issues&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;(10) Routing Strategy&lt;/td&gt;
+					&lt;td&gt;Evaluate whether the vendor’s routing logic is rational and effective&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;iii-summary&#34;&gt;III. Summary&lt;/h2&gt;
+&lt;p&gt;In recent years, with the rise of cloud computing, China’s CDN industry has undergone significant consolidation. Former giants like NetEase Cloud and Blue Network have been largely overtaken by Alibaba Cloud and Tencent Cloud. Once-prominent Dalian’s business has declined, Kuaiwang was acquired by CenturyLink, White Mountain Cloud has pivoted toward edge computing, while mid-tier players like Kingsoft Cloud, UCloud, Qiniu Cloud, UpYun are gradually capturing market share.&lt;/p&gt;
+&lt;p&gt;In conclusion, the future direction of the CDN industry remains uncertain. But current trends show all major vendors aggressively investing in edge computing. With advancements in 5G, AI, and containerization technologies, CDN is no longer just a standalone technology—it must continuously integrate with other innovations and ultimately serve real-world applications in our daily lives.&lt;/p&gt;
+</description>
+      
+    </item>
+    
+  </channel>
+</rss>

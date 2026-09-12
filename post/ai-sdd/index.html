@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+    What is SDD? Why is it needed in AI programming tools? - Wanzi&#39;s Blog – Notes on life, tech, and DevOps.
+    </title>
+  
+
+  
+  
+  <link rel="alternate" hreflang="zh-cn" href="https://wanzi.dev/zh-cn/post/ai-sdd/" />
+  
+  
+  <link rel="alternate" hreflang="en" href="https://wanzi.dev/post/ai-sdd/" />
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.166.0" />
+
+
+<link rel="canonical" href="https://wanzi.dev/post/ai-sdd/" />
+
+
+
+
+<meta name="author" content="wanzi" /><meta name="description" content="An in-depth analysis of the concept of SDD (Specification-Driven Development), exploring why modern AI programming tools are increasingly relying on the SDD model." />
+
+
+
+
+
+  
+
+
+
+
+
+
+<meta name="keywords" content="SDD, spec, AI编程, Claude Code" />
+
+
+<meta property="og:url" content="https://wanzi.dev/post/ai-sdd/">
+	<meta property="og:site_name" content="Wanzi&#39;s Blog – Notes on life, tech, and DevOps.">
+	<meta property="og:title" content="What is SDD? Why is it needed in AI programming tools?">
+	<meta property="og:description" content="An in-depth analysis of the concept of SDD (Specification-Driven Development), exploring why modern AI programming tools are increasingly relying on the SDD model.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-02-25T10:30:00+08:00">
+		<meta property="article:modified_time" content="2026-02-25T10:30:00+08:00">
+		<meta property="article:tag" content="SDD">
+		<meta property="article:tag" content="Spec">
+		<meta property="article:tag" content="AI编程">
+		<meta property="article:tag" content="Claude Code">
+
+	<meta itemprop="name" content="What is SDD? Why is it needed in AI programming tools?">
+	<meta itemprop="description" content="An in-depth analysis of the concept of SDD (Specification-Driven Development), exploring why modern AI programming tools are increasingly relying on the SDD model.">
+	<meta itemprop="datePublished" content="2026-02-25T10:30:00+08:00">
+	<meta itemprop="dateModified" content="2026-02-25T10:30:00+08:00">
+	<meta itemprop="wordCount" content="2256">
+	<meta itemprop="keywords" content="SDD,Spec,AI编程,Claude Code">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="What is SDD? Why is it needed in AI programming tools?">
+	<meta name="twitter:description" content="An in-depth analysis of the concept of SDD (Specification-Driven Development), exploring why modern AI programming tools are increasingly relying on the SDD model.">
+
+<link rel="icon" href="/favicon.ico" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/style.min.5ad46a2b0d346caa9bae55b8856edf519321b73f699f16233466ccbc7c6f2ca3.css" integrity="sha256-WtRqKw00bKqbrlW4hW7fUZMhtz9pnxYjNGbMvHxvLKM=" media="screen"
+  crossorigin="anonymous">
+<style>
+  .wallpaper {
+    background-image: url('https://followingmyfeet.com/wp-content/uploads/2018/02/825_2229-HDR.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+</style>
+
+
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    
+<div class="desktop-header">
+  <div class="desktop-header-logo">
+    <a href="/" class="logo">
+      
+      丸子有记
+      
+    </a>
+  </div>
+
+  <nav class="desktop-navbar">
+    <ul id="menu" class="menu">
+      
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/">Home</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/post/">Archives</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/tags/">Tags</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/categories/">Categories</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/about/">About</a>
+        
+
+        
+
+      </li>
+      
+
+      
+      <li class="menu-item">
+        
+        <a class="menu-item-link menu-parent menu-item-lang" href="#">
+          
+          
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          English
+        </a>
+        <ul class="submenu">
+          
+          
+          
+          
+          <li class="submenu-item">
+            <a href="https://wanzi.dev/zh-cn/">简体中文</a>
+          </li>
+          
+          
+        </ul>
+      </li>
+      
+
+      
+
+      <li class="menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    
+
+<div class="mobile-header">
+  <div id="mobile-navbar" class="mobile-navbar">
+    <div id="mobile-navbar-icon" class="mobile-navbar-icon">
+      
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline icon--menu" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </div>
+    <div class="mobile-navbar-logo">
+      <a href="/" class="logo">丸子有记</a>
+    </div>
+  </div>
+
+  <div id="mobile-menu-close-modal" class="mobile-menu-close-modal"></div>
+  <nav id="mobile-menu" class="mobile-menu">
+    <ul class="mobile-menu-list">
+      <li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/">Home</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/post/">Archives</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/tags/">Tags</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/categories/">Categories</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="https://wanzi.dev/about/">About</a>
+        
+        
+      </li>
+      <li class="mobile-menu-item">
+        
+        <div class="mobile-menu-parent mobile-menu-item-lang">
+          <span class="mobile-submenu-open"></span>
+          <a href="#">
+            
+            
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            English
+          </a>
+        </div>
+        <ul class="mobile-submenu-list">
+          
+          <li>
+            
+            <a href="https://wanzi.dev/"><strong>English</strong></a>
+            
+          </li>
+          
+          <li>
+            
+            <a href="https://wanzi.dev/zh-cn/">简体中文</a>
+            
+          </li>
+          
+        </ul>
+      </li>
+
+      
+
+      <li class="mobile-menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="mobile-menu-item">
+        <a class="menu-item-link" href="https://wanzi.dev/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    <div class="content-wrapper">
+    <aside class="left-sidebar">
+      
+<nav class="toc" id="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-content custom-scrollbar">
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#what-is-sdd">What is SDD</a>
+      <ul>
+        <li><a href="#definition-of-sdd">Definition of SDD</a></li>
+        <li><a href="#sdd-vs-traditional-development-models">SDD vs Traditional Development Models</a></li>
+      </ul>
+    </li>
+    <li><a href="#why-ai-programming-needs-sdd">Why AI Programming Needs SDD</a>
+      <ul>
+        <li><a href="#challenges-in-ai-programming">Challenges in AI Programming</a></li>
+        <li><a href="#how-sdd-solves-these-problems">How SDD Solves These Problems</a></li>
+        <li><a href="#value-of-sdd-in-ai-programming">Value of SDD in AI Programming</a></li>
+      </ul>
+    </li>
+    <li><a href="#core-components-of-sdd">Core Components of SDD</a>
+      <ul>
+        <li><a href="#1-spec-file-structure">1. Spec File Structure</a></li>
+        <li><a href="#2-specification-writing-principles">2. Specification Writing Principles</a></li>
+        <li><a href="#3-mapping-specifications-to-code">3. Mapping Specifications to Code</a></li>
+      </ul>
+    </li>
+    <li><a href="#sdd-workflow">SDD Workflow</a>
+      <ul>
+        <li><a href="#complete-development-process">Complete Development Process</a></li>
+        <li><a href="#spec-review-checklist">Spec Review Checklist</a></li>
+      </ul>
+    </li>
+    <li><a href="#sdd-tool-ecosystem">SDD Tool Ecosystem</a>
+      <ul>
+        <li><a href="#mainstream-sdd-tools">Mainstream SDD Tools</a></li>
+        <li><a href="#claude-code-and-sdd">Claude Code and SDD</a></li>
+      </ul>
+    </li>
+    <li><a href="#sdd-best-practices">SDD Best Practices</a>
+      <ul>
+        <li><a href="#specification-writing-tips">Specification Writing Tips</a></li>
+        <li><a href="#common-pitfalls">Common Pitfalls</a></li>
+      </ul>
+    </li>
+    <li><a href="#summary">Summary</a>
+      <ul>
+        <li><a href="#core-value-of-sdd">Core Value of SDD</a></li>
+        <li><a href="#sdd-applicability-scenarios">SDD Applicability Scenarios</a></li>
+        <li><a href="#learning-suggestions">Learning Suggestions</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+  </nav>
+
+
+    </aside>
+
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">What is SDD? Why is it needed in AI programming tools?</h1>
+          
+
+
+<div class="post-title-i18n">
+  
+<svg aria-hidden="true" class="lucide lucide-languages hi-svg-inline icon--languages" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+  
+  <div>
+    <a href="https://wanzi.dev/zh-cn/post/ai-sdd/">简体中文</a>
+  </div>
+  
+</div>
+
+
+          <div class="post-meta-list">
+  <div class="post-meta-item post-meta-author">
+    
+<svg aria-hidden="true" class="lucide lucide-user-round-pen hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M2 21a8 8 0 0 1 10.821-7.487"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="8" r="5"/></svg>
+    <a href="/about">
+      <span class="post-meta-author-name">
+        wanzi
+      </span>
+    </a>
+    
+  </div>
+
+  <div class="post-meta-item post-meta-time">
+    
+<svg aria-hidden="true" class="lucide lucide-calendar-days hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+    <time datetime=" 2026-02-25">
+      2026-02-25
+    </time>
+
+
+    
+
+  </div>
+
+
+  <div class="post-meta__right">
+    <span class="post-meta-more">
+      2256 words -
+      5 min read
+      
+      
+      </span>
+
+    <div class="post-meta-item post-meta-category">
+      
+        
+          
+        <a href="https://wanzi.dev/categories/ai/">ai</a>
+    </div>
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <p>With the rising popularity of AI programming tools, a crucial concept is reshaping how we collaborate with AI to write code—SDD (Specification-Driven Development). This article will delve into the core philosophy of SDD and why mainstream AI programming tools are choosing to support the SDD model.</p>
+<h2 id="what-is-sdd">What is SDD</h2>
+<h3 id="definition-of-sdd">Definition of SDD</h3>
+<p><strong>Specification-Driven Development (SDD)</strong> is a software development methodology that emphasizes writing clear, precise specifications before writing code, and then strictly implementing code according to those specifications.</p>
+<p><strong>Core Principles</strong>:</p>
+<ul>
+<li><strong>Spec First</strong>: A Spec must be written before code implementation.</li>
+<li><strong>Precise Description</strong>: Use formal or semi-formal languages to describe requirements.</li>
+<li><strong>Bidirectional Traceability</strong>: Specifications and code remain consistent and can be verified against each other.</li>
+<li><strong>Iterative Refinement</strong>: Start with a simple specification and gradually refine and improve it.</li>
+</ul>
+<h3 id="sdd-vs-traditional-development-models">SDD vs Traditional Development Models</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Dimension</th>
+					<th>Traditional Development</th>
+					<th>SDD</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Starting Point</strong></td>
+					<td>Requirement documents or verbal descriptions</td>
+					<td>Precisely written Spec files</td>
+			</tr>
+			<tr>
+					<td><strong>Flexibility</strong></td>
+					<td>Requirements change while writing</td>
+					<td>Implementation after specification confirmation</td>
+			</tr>
+			<tr>
+					<td><strong>Verification</strong></td>
+					<td>Mainly manual testing</td>
+					<td>Specifications serve as test cases</td>
+			</tr>
+			<tr>
+					<td><strong>AI Collaboration</strong></td>
+					<td>AI has broad creative freedom</td>
+					<td>AI executes according to specifications</td>
+			</tr>
+			<tr>
+					<td><strong>Change Handling</strong></td>
+					<td>High cost of requirement changes</td>
+					<td>Specification changes drive code modifications</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="why-ai-programming-needs-sdd">Why AI Programming Needs SDD</h2>
+<h3 id="challenges-in-ai-programming">Challenges in AI Programming</h3>
+<p><strong>1. Context Understanding Bias</strong></p>
+<p>Although AI models are powerful, they cannot fully understand ambiguous human descriptions. Requirements in traditional development are often like:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>&#34;Implement a user login function with basic validation&#34;</code></pre>
+</div>
+<p>Such ambiguous descriptions lead to AI-generated code that does not match expectations.</p>
+<p><strong>2. Unstable Generated Code Quality</strong></p>
+<p>Without specification constraints, AI might:</p>
+<ul>
+<li>Miss handling of edge cases</li>
+<li>Ignore security considerations</li>
+<li>Have inconsistent API design styles</li>
+<li>Implement code inconsistent with the existing project style</li>
+</ul>
+<p><strong>3. Difficult Iteration and Maintenance</strong></p>
+<p>When AI generates code without specifications:</p>
+<ul>
+<li>It is hard to judge if requirements are met</li>
+<li>The scope of impact is unknown during modifications</li>
+<li>It is difficult for new team members to understand the design intent</li>
+</ul>
+<h3 id="how-sdd-solves-these-problems">How SDD Solves These Problems</h3>
+<p><strong>Specifications Provide Precise Intent</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code># Traditional requirement description
+&#34;Implement a user login function&#34;
+
+# SDD specification description
+## Functional Requirements
+1. Support username/email + password login
+2. Generate JWT token upon successful login, valid for 24 hours
+3. Lock account for 15 minutes after 3 incorrect password attempts
+4. Login interface requires brute-force protection (Rate limiting: max 10 attempts per IP within 5 minutes)
+
+## Interface Specification
+- POST /api/v1/auth/login
+- Request: { &#34;username&#34;: string, &#34;password&#34;: string }
+- Response: { &#34;token&#34;: string, &#34;expiresIn&#34;: 86400 }
+
+## Error Handling
+- 400: Parameter validation failed
+- 401: Username or password incorrect
+- 423: Account locked
+
+## Security Requirements
+- Use bcrypt for password storage
+- Returned token must not contain sensitive information</code></pre>
+</div>
+<p><strong>Specifications as Test Cases</strong></p>
+<p>SDD specifications can be directly or tool-converted into:</p>
+<ul>
+<li>API Mock tests</li>
+<li>Unit test cases</li>
+<li>Integration test scenarios</li>
+<li>Acceptance criteria</li>
+</ul>
+<h3 id="value-of-sdd-in-ai-programming">Value of SDD in AI Programming</h3>
+<p><strong>1. Reduce Hallucinations</strong></p>
+<p>When constrained by clear specifications, AI is more likely to generate code that meets expectations rather than &ldquo;creating&rdquo; non-existent features.</p>
+<p><strong>2. Improve Code Consistency</strong></p>
+<p>Specifications define unified:</p>
+<ul>
+<li>API design styles</li>
+<li>Code organization structure</li>
+<li>Naming conventions</li>
+<li>Error handling patterns</li>
+</ul>
+<p><strong>3. Facilitate Review and Collaboration</strong></p>
+<p>The clarity of specifications allows:</p>
+<ul>
+<li>Code reviews to be based on evidence</li>
+<li>Team members to work in parallel</li>
+<li>New members to quickly understand the project</li>
+</ul>
+<p><strong>4. Support Progressive Development</strong></p>
+<p>SDD supports starting with a simple specification and gradually expanding it:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-15">15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-16">16</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-spec" data-lang="spec"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># v1.0 Minimum Viable Version</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">## AuthService</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>login(username,<span style="color:#bbb"> </span>password):<span style="color:#bbb"> </span>Promise&lt;User&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># v1.1 Add token support</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">## AuthService</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>login(username,<span style="color:#bbb"> </span>password):<span style="color:#bbb"> </span>Promise&lt;LoginResult&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>logout(token):<span style="color:#bbb"> </span>Promise&lt;void&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>refreshToken(token):<span style="color:#bbb"> </span>Promise&lt;LoginResult&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># v1.2 Add third-party login</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">## AuthService</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>login(username,<span style="color:#bbb"> </span>password):<span style="color:#bbb"> </span>Promise&lt;LoginResult&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>loginWithOAuth(provider,<span style="color:#bbb"> </span>code):<span style="color:#bbb"> </span>Promise&lt;LoginResult&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>logout(token):<span style="color:#bbb"> </span>Promise&lt;void&gt;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>refreshToken(token):<span style="color:#bbb"> </span>Promise&lt;LoginResult&gt;</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="core-components-of-sdd">Core Components of SDD</h2>
+<h3 id="1-spec-file-structure">1. Spec File Structure</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>project/
+├── SPEC.md              # Main specification file
+├── api/
+│   └── openapi.yaml     # API specification
+├── models/
+│   └── schema.md        # Data model specification
+└── specs/
+    ├── auth.md          # Authentication module specification
+    ├── user.md          # User module specification
+    └── ...</code></pre>
+</div>
+<h3 id="2-specification-writing-principles">2. Specification Writing Principles</h3>
+<p><strong>FIRRN Principles</strong>:</p>
+<ul>
+<li><strong>F</strong>actual: Describe the actual behavior of the system, not a wish list.</li>
+<li><strong>I</strong>ndependent: Each specification module describes one function independently.</li>
+<li><strong>R</strong>eadable: Specifications should be easy to understand and maintain.</li>
+<li><strong>R</strong>ealistic: Specifications must be achievable and testable.</li>
+<li><strong>N</strong>ecessary: Every requirement is necessary.</li>
+</ul>
+<h3 id="3-mapping-specifications-to-code">3. Mapping Specifications to Code</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-15">15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-16">16</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-17"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-17">17</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-18"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-18">18</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-spec" data-lang="spec"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">## UserService.getUserById</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">### Description</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>Get<span style="color:#bbb"> </span>user<span style="color:#bbb"> </span>information<span style="color:#bbb"> </span>by<span style="color:#bbb"> </span>user<span style="color:#bbb"> </span>ID<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">### Input</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>userId:<span style="color:#bbb"> </span>string<span style="color:#bbb"> </span>(Required,<span style="color:#bbb"> </span>User<span style="color:#bbb"> </span>ID)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">### Output</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>User<span style="color:#bbb"> </span>object<span style="color:#bbb"> </span>or<span style="color:#bbb"> </span>null<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">### Behavior</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>1.<span style="color:#bbb"> </span>Validate<span style="color:#bbb"> </span>userId<span style="color:#bbb"> </span>format<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>2.<span style="color:#bbb"> </span>Query<span style="color:#bbb"> </span>user<span style="color:#bbb"> </span>from<span style="color:#bbb"> </span>database<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>3.<span style="color:#bbb"> </span>Return<span style="color:#bbb"> </span>user<span style="color:#bbb"> </span>information<span style="color:#bbb"> </span>(password<span style="color:#bbb"> </span>field<span style="color:#bbb"> </span>excluded)<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic">### Errors</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>-<span style="color:#bbb"> </span>InvalidUserIdError:<span style="color:#bbb"> </span>userId<span style="color:#bbb"> </span>format<span style="color:#bbb"> </span>is<span style="color:#bbb"> </span>invalid</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>Corresponding code:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-15">15</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">async</span> getUserById(userId: <span style="color:#902000">string</span>)<span style="color:#666">:</span> Promise&lt;<span style="color:#062873;font-weight:bold">User</span> <span style="">|</span> <span style="color:#4070a0">null</span>&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#60a0b0;font-style:italic">// 1. Validate userId format
+</span></span></span><span style="display:flex;"><span>  <span style="color:#007020;font-weight:bold">if</span> (<span style="color:#666">!</span>isValidUserId(userId)) {
+</span></span><span style="display:flex;"><span>    <span style="color:#007020;font-weight:bold">throw</span> <span style="color:#007020;font-weight:bold">new</span> InvalidUserIdError(userId);
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#60a0b0;font-style:italic">// 2. Query user from database
+</span></span></span><span style="display:flex;"><span>  <span style="color:#007020;font-weight:bold">const</span> user <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">await</span> <span style="color:#007020;font-weight:bold">this</span>.db.users.findOne({
+</span></span><span style="display:flex;"><span>    where<span style="color:#666">:</span> { id: <span style="color:#902000">userId</span> },
+</span></span><span style="display:flex;"><span>    attributes<span style="color:#666">:</span> { exclude<span style="color:#666">:</span> [<span style="color:#4070a0">&#39;password&#39;</span>] }
+</span></span><span style="display:flex;"><span>  });
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#60a0b0;font-style:italic">// 3. Return user information
+</span></span></span><span style="display:flex;"><span>  <span style="color:#007020;font-weight:bold">return</span> user;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="sdd-workflow">SDD Workflow</h2>
+<h3 id="complete-development-process">Complete Development Process</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>┌─────────────────────────────────────────────────────────┐
+│  1. Requirement Analysis                                 │
+│     - Collect business requirements                       │
+│     - Identify key use cases                              │
+│     - Determine constraints                               │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│  2. Write Spec (Specification)                           │
+│     - Write SPEC.md                                       │
+│     - Define API interfaces                               │
+│     - Describe data models                                │
+│     - Clarify boundary conditions and error handling     │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│  3. Review and Confirmation                               │
+│     - Technical review                                   │
+│     - Business confirmation                               │
+│     - Lock specification after consensus                 │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│  4. AI Generates Code                                    │
+│     - Generate code based on Spec                         │
+│     - Generate unit tests                                 │
+│     - Generate API documentation                          │
+└───────────────────────┬─────────────────────────────────┘
+                        ▼
+┌─────────────────────────────────────────────────────────┐
+│  5. Verification and Iteration                            │
+│     - Does code conform to Spec?                         │
+│     - Is test coverage complete?                         │
+│     - Update Spec or fix code when issues are found      │
+└─────────────────────────────────────────────────────────┘</code></pre>
+</div>
+<h3 id="spec-review-checklist">Spec Review Checklist</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Functional description is clear and unambiguous</li>
+<li><input disabled="" type="checkbox"> Inputs and outputs are clearly defined</li>
+<li><input disabled="" type="checkbox"> Boundary conditions are covered</li>
+<li><input disabled="" type="checkbox"> Error handling is complete</li>
+<li><input disabled="" type="checkbox"> API design is consistent</li>
+<li><input disabled="" type="checkbox"> Data model is reasonable</li>
+<li><input disabled="" type="checkbox"> Security considerations are comprehensive</li>
+<li><input disabled="" type="checkbox"> Performance requirements are clear</li>
+</ul>
+<h2 id="sdd-tool-ecosystem">SDD Tool Ecosystem</h2>
+<h3 id="mainstream-sdd-tools">Mainstream SDD Tools</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Tool</th>
+					<th>Features</th>
+					<th>Use Cases</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Spec-Kit</strong></td>
+					<td>Designed for AI programming, CLI tool</td>
+					<td>Claude Code integration</td>
+			</tr>
+			<tr>
+					<td><strong>OpenSpec</strong></td>
+					<td>Open standard, community-driven</td>
+					<td>Cross-tool universal</td>
+			</tr>
+			<tr>
+					<td><strong>Stopify</strong></td>
+					<td>Simple Markdown format</td>
+					<td>Lightweight projects</td>
+			</tr>
+			<tr>
+					<td><strong>Docusaurus</strong></td>
+					<td>Documentation-driven</td>
+					<td>Projects with mature documentation</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="claude-code-and-sdd">Claude Code and SDD</h3>
+<p>Claude Code natively supports the SDD workflow:</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-13">13</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 1. Create project and write specification</span>
+</span></span><span style="display:flex;"><span>mkdir my-project <span style="color:#666">&amp;&amp;</span> <span style="color:#007020">cd</span> my-project
+</span></span><span style="display:flex;"><span>claude <span style="color:#4070a0">&#34;Initialize a Node.js REST API project, create SPEC.md specification file&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 2. Implement based on specification</span>
+</span></span><span style="display:flex;"><span>claude <span style="color:#4070a0">&#34;Implement the user authentication module according to SPEC.md&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 3. Verify if implementation conforms to specification</span>
+</span></span><span style="display:flex;"><span>claude <span style="color:#4070a0">&#34;Check if the current implementation fully conforms to the definitions in SPEC.md&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># 4. Sync modifications when specification updates</span>
+</span></span><span style="display:flex;"><span><span style="color:#60a0b0;font-style:italic"># Edit SPEC.md to add new features</span>
+</span></span><span style="display:flex;"><span>claude <span style="color:#4070a0">&#34;Refactor related code according to the updated SPEC.md&#34;</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h2 id="sdd-best-practices">SDD Best Practices</h2>
+<h3 id="specification-writing-tips">Specification Writing Tips</h3>
+<p><strong>1. Use Structured Format</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-15">15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-16">16</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-17"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-17">17</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-18"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-18">18</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">## Function Name
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Description
+</span></span></span><span style="display:flex;"><span>Brief description of what the function does
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Input
+</span></span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">-</span> param1: type (description)
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">-</span> param2: type (description)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Output
+</span></span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">-</span> type: description
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Behavior
+</span></span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">1.</span> Step 1
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">2.</span> Step 2
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Errors
+</span></span></span><span style="display:flex;"><span>- ErrorType: description</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p><strong>2. Use Concrete Examples</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>### Login Success Example
+Input: { &#34;username&#34;: &#34;user@example.com&#34;, &#34;password&#34;: &#34;correct_password&#34; }
+Output: { &#34;token&#34;: &#34;eyJhbGciOiJIUzI1NiIs...&#34;, &#34;expiresIn&#34;: 86400 }
+
+### Password Error Example
+Input: { &#34;username&#34;: &#34;user@example.com&#34;, &#34;password&#34;: &#34;wrong_password&#34; }
+Output: 401 { &#34;error&#34;: &#34;INVALID_CREDENTIALS&#34;, &#34;message&#34;: &#34;用户名或密码错误&#34; }</code></pre>
+</div>
+<p><strong>3. Define Clear Acceptance Criteria</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <pre tabindex="0"><code>## Acceptance Criteria
+- [ ] Username format validation is correct
+- [ ] Password strength validation is correct
+- [ ] Valid token returned on successful login
+- [ ] Error count statistics are correct
+- [ ] Account locking function works normally
+- [ ] Token expiration handling is correct</code></pre>
+</div>
+<h3 id="common-pitfalls">Common Pitfalls</h3>
+<p><strong>1. Specifications Are Too Detailed</strong></p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-7">7</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span><span style="color:#000080;font-weight:bold"># Bad practice: Dictating code implementation details
+</span></span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Implementation
+</span></span></span><span style="display:flex;"><span>Use a for loop to iterate through the array, call the helper function on line 5
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#000080;font-weight:bold"># Good practice: Only describing behavior
+</span></span></span><span style="display:flex;"><span><span style="color:#800080;font-weight:bold">### Implementation
+</span></span></span><span style="display:flex;"><span>Process data items in the specified order</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p><strong>2. Specifications and Implementation Are Out of Sync</strong></p>
+<ul>
+<li>Update the Spec every time code is updated.</li>
+<li>Spec changes must go through review.</li>
+<li>Forbid &ldquo;code implemented but Spec not updated&rdquo;.</li>
+</ul>
+<p><strong>3. Over-abstraction</strong></p>
+<p>Specifications must be concrete and executable, not vague architectural designs.</p>
+<h2 id="summary">Summary</h2>
+<h3 id="core-value-of-sdd">Core Value of SDD</h3>
+<ol>
+<li><strong>Clarity</strong>: Eliminates ambiguous requirements and reduces communication costs.</li>
+<li><strong>Verifiability</strong>: Specifications can be directly converted into test cases.</li>
+<li><strong>Maintainability</strong>: Code and documentation always remain consistent.</li>
+<li><strong>AI-Friendly</strong>: Provides clear execution goals for AI.</li>
+</ol>
+<h3 id="sdd-applicability-scenarios">SDD Applicability Scenarios</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Scenario</th>
+					<th>SDD Suitability</th>
+					<th>Reason</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>AI-assisted programming</td>
+					<td>Very Suitable</td>
+					<td>AI needs clear instructions</td>
+			</tr>
+			<tr>
+					<td>Complex business systems</td>
+					<td>Suitable</td>
+					<td>Reduces requirement understanding deviations</td>
+			</tr>
+			<tr>
+					<td>Rapid prototyping</td>
+					<td>Average</td>
+					<td>Specifications might become a burden</td>
+			</tr>
+			<tr>
+					<td>Personal small projects</td>
+					<td>Optional</td>
+					<td>Over-design might be wasteful</td>
+			</tr>
+			<tr>
+					<td>Multi-person collaborative projects</td>
+					<td>Very Suitable</td>
+					<td>Unified understanding and standards</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="learning-suggestions">Learning Suggestions</h3>
+<ol>
+<li><strong>Start with Small Projects</strong>: Choose a simple project to practice the SDD workflow.</li>
+<li><strong>Use Good Tools</strong>: Recommend starting with Spec-Kit or simple Markdown.</li>
+<li><strong>Keep Specifications Updated</strong>: Specifications are not one-time; they require continuous maintenance.</li>
+<li><strong>Collaborate with AI</strong>: Let AI help you generate the specification draft, and you review and refine it.</li>
+</ol>
+<p>SDD is not a silver bullet, but it provides a reliable framework for AI programming. As AI programming tools continue to evolve, SDD will become an important foundation for efficient human-computer collaboration.</p>
+
+        </div>
+
+        
+        
+<div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content">wanzi</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+      2026-02-25
+      
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC  BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+
+        
+        
+
+
+        <footer class="post-footer">
+          <div class="post-tags">
+              <a href="https://wanzi.dev/tags/sdd/">SDD</a>
+                <a href="https://wanzi.dev/tags/spec/">spec</a>
+                <a href="https://wanzi.dev/tags/ai%E7%BC%96%E7%A8%8B/">AI编程</a>
+                <a href="https://wanzi.dev/tags/claude-code/">Claude Code</a>
+                
+            </div>
+
+
+          
+          <nav class="post-nav">
+            
+              <a class="prev" href="/post/ai-sdd-openspec-speckit/">
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-left hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m15 18-6-6 6-6"/></svg>
+                </i>
+                <span class="prev-text nav-default">Choosing SDD Tools: OpenSpec or Spec-Kit</span>
+                <span class="prev-text nav-mobile">Prev</span>
+              </a>
+            
+              <a class="next" href="/post/bigdata-doris-manager-multi-cluster/">
+                <span class="next-text nav-default">Doris Manager Unified Deployment and Multi-Cluster Management</span>
+                <span class="prev-text nav-mobile">Next</span>
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-right hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"/></svg>
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+        
+      
+
+
+      
+      
+
+  
+
+  
+  
+    <div class="comment">
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="wzdushu/wzdushu.github.io"
+    data-repo-id="R_kgDONA8Shg"
+    data-category="General"
+    data-category-id="DIC_kwDONA8Shs4CjwIH"
+    data-mapping="title"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    
+      data-loading="lazy"
+    
+    crossorigin="anonymous"
+    async
+  ></script>
+</div>
+
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    <aside class="right-sidebar">
+      
+    </aside>
+  </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="social-icon-links">
+  
+
+
+<a href="https://github.com/wzdushu" rel="me noopener" class="social-icon-link" title="github"  target="_blank" >
+  
+<svg aria-hidden="true" class="icon hi-svg-inline" fill="currentColor" height="1em" version="1.1" viewBox="0 0 1024 1024" width="1em" xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
+  <path d="M512 12.672c-282.88 0-512 229.248-512 512 0 226.261333 146.688 418.133333 350.08 485.76 25.6 4.821333 34.986667-11.008 34.986667-24.618667 0-12.16-0.426667-44.373333-0.64-87.04-142.421333 30.890667-172.458667-68.693333-172.458667-68.693333C188.672 770.986667 155.008 755.2 155.008 755.2c-46.378667-31.744 3.584-31.104 3.584-31.104 51.413333 3.584 78.421333 52.736 78.421333 52.736 45.653333 78.293333 119.850667 55.68 149.12 42.581333 4.608-33.109333 17.792-55.68 32.426667-68.48-113.706667-12.8-233.216-56.832-233.216-253.013333 0-55.893333 19.84-101.546667 52.693333-137.386667-5.76-12.928-23.04-64.981333 4.48-135.509333 0 0 42.88-13.738667 140.8 52.48 40.96-11.392 84.48-17.024 128-17.28 43.52 0.256 87.04 5.888 128 17.28 97.28-66.218667 140.16-52.48 140.16-52.48 27.52 70.528 10.24 122.581333 5.12 135.509333 32.64 35.84 52.48 81.493333 52.48 137.386667 0 196.693333-119.68 240-233.6 252.586667 17.92 15.36 34.56 46.762667 34.56 94.72 0 68.522667-0.64 123.562667-0.64 140.202666 0 13.44 8.96 29.44 35.2 24.32C877.44 942.592 1024 750.592 1024 524.672c0-282.752-229.248-512-512-512"></path>
+</svg>
+
+</a>
+
+
+<a href="https://wanzi.dev/index.xml" rel="noopener alternate" type="application/rss&#43;xml" class="social-icon-link" title="rss"
+  target="_blank">
+  
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+</a>
+
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+    2018 -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        
+<svg aria-hidden="true" class="lucide lucide-heart hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </i>
+    </span><span class="author">
+      丸子有记
+      
+    </span></span>
+
+  
+  
+
+  
+  <span>
+    <a href="https://www.foreverblog.cn/" target="_blank" > <img src="https://foreverblog.cn/assets/logo/logo_en_default.png" alt="" style="width:auto;height:16px;"> </a>|<a href="https://beian.miit.gov.cn" target="_blank">京ICP备2021004162号-1</a>
+  </span>
+  
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.4a1b2c3b9898d8254b31e7245263176d8ea0d4777e9077329c4377937580137e.js" integrity="sha256-ShssO5iY2CVLMeckUmMXbY6g1Hd&#43;kHcynEN3k3WAE34=" crossorigin="anonymous"></script>
+
+
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

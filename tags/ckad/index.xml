@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ckad on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <link>https://wanzi.dev/tags/ckad/</link>
+    <description>Recent content in Ckad on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
+    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
+    <copyright>丸子有记</copyright>
+    <lastBuildDate>Mon, 19 Aug 2024 10:10:42 +0800</lastBuildDate>
+    
+        <atom:link href="https://wanzi.dev/tags/ckad/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>One Week to CKA: Experience Sharing</title>
+      <link>https://wanzi.dev/post/kubernetes-cka-2024/</link>
+      <pubDate>Mon, 19 Aug 2024 10:10:42 +0800</pubDate>
+      <author>wzdushu@gmail.com (wanzi)</author>
+      <guid>https://wanzi.dev/post/kubernetes-cka-2024/</guid>
+      
+        <description>&lt;p&gt;I&amp;rsquo;ve long wanted to obtain a cloud-native &amp;amp; k8s related certification, and the sooner the better. Due to work, I kept postponing it until this year, and I watched its price increase twice (which is a bit painful to mention).&lt;/p&gt;
+&lt;p&gt;Recently, I finally had a week free to fully prepare for the exam. Since I have been using Kubernetes in my production environment at work, my plan was to absorb more exam points and do a lot of practice questions before the exam.&lt;/p&gt;
+&lt;p&gt;Below, I summarize my CKA exam journey over the past week, hoping it will be helpful to you.&lt;/p&gt;
+&lt;h2 id=&#34;comprehensive-understanding-of-cka&#34;&gt;Comprehensive Understanding of CKA&lt;/h2&gt;
+&lt;h3 id=&#34;1-what-is-cka&#34;&gt;1. What is CKA?&lt;/h3&gt;
+&lt;p&gt;CKA stands for Certified Kubernetes Administrator, which is the first Kubernetes-based certification offered by CNCF. The entire exam consists of practical questions, and the invigilation is extremely strict, making CKA one of the most recognized and valuable Kubernetes certifications globally.&lt;/p&gt;
+&lt;h3 id=&#34;2-how-long-is-the-cka-certificate-valid&#34;&gt;2. How long is the CKA certificate valid?&lt;/h3&gt;
+&lt;p&gt;The CKA certificate is valid for 3 years, but starting from April 1, 2024, the validity period for newly certified CKA certificates will change to 2 years. Candidates who pass the exam and obtain the certificate before April 1, 2024, will still have a 3-year validity period.&lt;/p&gt;
+&lt;p&gt;After the certificate expires, you need to retake the exam and meet the exam requirements. The exam is conducted online, with a duration of 2 hours, consisting of 17 questions, a total score of 100, and a passing score of 66.&lt;/p&gt;
+&lt;h3 id=&#34;3-what-is-the-use-of-cka&#34;&gt;3. What is the use of CKA?&lt;/h3&gt;
+&lt;p&gt;For companies, Kubernetes Certified Service Providers (KCSP) generally require 3 CKA holders.
+For individuals, obtaining a CKA certification is an important indicator of their learning outcomes. It not only allows for systematic learning of knowledge but also serves as proof of technical capability to potential employers.&lt;/p&gt;
+&lt;h3 id=&#34;4-comparison-analysis-of-cka-ckad-and-cks&#34;&gt;4. Comparison Analysis of CKA, CKAD, and CKS&lt;/h3&gt;
+&lt;p&gt;In fact, the CNCF foundation mainly offers these three Kubernetes-related certifications, each with different focuses, allowing candidates to choose based on their actual situation.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CKA&lt;/strong&gt;: Certified Kubernetes Administrator, focuses on Kubernetes system administration, such as basic installation, configuration, and management of production-grade clusters, involving key concepts like Kubernetes networking, storage, security, maintenance, logging, monitoring, application lifecycle, troubleshooting, and API object primitives.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CKAD&lt;/strong&gt;: Certified Kubernetes Application Developer, focuses on designing, building, and deploying cloud-native applications on Kubernetes, such as using Kubernetes core primitives to create/migrate, configure, expose, and observe scalable applications.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CKS&lt;/strong&gt;: Certified Kubernetes Security, focuses on Kubernetes security, such as building, deploying, and runtime protection of containerized applications and Kubernetes platform security.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;By preparing for the three certifications, CKA covers a broader range of knowledge and is relatively more difficult. If you pass the CKA and then take the CKAD or CKS, you will find it easier to pass, as 60-80% of the knowledge points are interrelated.&lt;/p&gt;
+&lt;h3 id=&#34;5-what-are-the-main-knowledge-points-covered-in-the-cka-exam&#34;&gt;5. What are the main knowledge points covered in the CKA exam?&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Part 1: Cluster Architecture, Installation, and Configuration (25%)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Managing Role-Based Access Control (RBAC)&lt;/li&gt;
+&lt;li&gt;Installing a basic cluster using Kubeadm&lt;/li&gt;
+&lt;li&gt;Managing a highly available Kubernetes cluster&lt;/li&gt;
+&lt;li&gt;Setting up infrastructure to deploy a Kubernetes cluster&lt;/li&gt;
+&lt;li&gt;Performing version upgrades on a Kubernetes cluster using Kubeadm&lt;/li&gt;
+&lt;li&gt;Implementing etcd backup and restore&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Part 2: Workloads and Scheduling (15%)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Understanding Deployments and how to perform rolling updates and rollbacks&lt;/li&gt;
+&lt;li&gt;Configuring applications using ConfigMaps and Secrets&lt;/li&gt;
+&lt;li&gt;Understanding how to scale applications&lt;/li&gt;
+&lt;li&gt;Understanding the primitives used to create robust, self-healing application deployments&lt;/li&gt;
+&lt;li&gt;Understanding how resource limits affect Pod scheduling&lt;/li&gt;
+&lt;li&gt;Understanding manifest management and general template tools&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Part 3: Services and Networking (20%)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Understanding host network configuration on cluster nodes&lt;/li&gt;
+&lt;li&gt;Understanding connectivity between Pods&lt;/li&gt;
+&lt;li&gt;Understanding ClusterIP, NodePort, LoadBalancer service types, and endpoints&lt;/li&gt;
+&lt;li&gt;Understanding how to use Ingress controllers and Ingress resources&lt;/li&gt;
+&lt;li&gt;Understanding how to configure and use CoreDNS&lt;/li&gt;
+&lt;li&gt;Selecting the appropriate Container Network Interface (CNI) plugin&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Part 4: Storage (10%)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Understanding StorageClasses and Persistent Volumes&lt;/li&gt;
+&lt;li&gt;Understanding volume modes, access modes, and volume reclaim policies&lt;/li&gt;
+&lt;li&gt;Understanding Persistent Volume Claim (PVC) primitives&lt;/li&gt;
+&lt;li&gt;Understanding how to configure applications with persistent storage&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Part 5: Troubleshooting (30%)&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Evaluating cluster and node logs&lt;/li&gt;
+&lt;li&gt;Understanding how to monitor applications&lt;/li&gt;
+&lt;li&gt;Managing container standard output and standard error logs&lt;/li&gt;
+&lt;li&gt;Troubleshooting application failures&lt;/li&gt;
+&lt;li&gt;Troubleshooting cluster component failures&lt;/li&gt;
+&lt;li&gt;Troubleshooting network issues&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;cka-pre-exam-preparation&#34;&gt;CKA Pre-Exam Preparation&lt;/h2&gt;
+&lt;h3 id=&#34;registration-and-payment&#34;&gt;Registration and Payment&lt;/h3&gt;
+&lt;p&gt;Registration link: &lt;a href=&#34;https://training.linuxfoundation.cn/certificates/1&#34;&gt;https://training.linuxfoundation.cn/certificates/1&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;The price has increased compared to before, so it&amp;rsquo;s recommended to wait for Black Friday when there&amp;rsquo;s usually a 50% discount.&lt;/p&gt;
+&lt;p&gt;You can choose between Chinese or English invigilation. It&amp;rsquo;s suggested to choose Chinese, although the difference is not significant, and even if the questions are in English, they are generally understandable.&lt;/p&gt;
+&lt;p&gt;After successful registration, log in to the backend and note down the exam voucher code, which will be needed later.&lt;/p&gt;
+&lt;h3 id=&#34;activating-the-exam-code&#34;&gt;Activating the Exam Code&lt;/h3&gt;
+&lt;p&gt;Refer to the following link for the entire exam process: &lt;a href=&#34;https://training.linuxfoundation.cn/news/308&#34;&gt;https://training.linuxfoundation.cn/news/308&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Step 1:&lt;/strong&gt; Register a Linux Foundation ID (LFID). Make sure your name matches your ID card, passport, and real-name authentication, otherwise, you may not pass the exam reservation.&lt;/p&gt;
+&lt;p&gt;Registration and exam reservation link: &lt;a href=&#34;https://trainingportal.linuxfoundation.org/&#34;&gt;https://trainingportal.linuxfoundation.org/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Step 2:&lt;/strong&gt; Use the previously obtained exam voucher to register for the exam. Normally, without registering for the exam, the voucher is only valid for 1 month. After registering, the voucher is valid for 1 year.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Step 3:&lt;/strong&gt; Schedule the exam&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Exam time:&lt;/strong&gt; The entire exam lasts 2 hours. It is recommended to choose a time slot around 1-2 AM Shanghai time, as the exam servers are overseas, and this time slot is less likely to experience lag.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exam language and invigilation language:&lt;/strong&gt; Choose Chinese directly.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Computer environment check:&lt;/strong&gt; Before the exam, you need to check the exam system environment. It is recommended to use Chrome. Do not install PSI in advance; install it half an hour before the exam. The day before the exam, it is recommended to disable or uninstall software like Sunflower, Todesk, VMware, and Lemon, as these can cause delays.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Once the reservation is successful, you can start preparing for the exam.&lt;/p&gt;
+&lt;h3 id=&#34;precautions-for-the-exam-environment&#34;&gt;Precautions for the Exam Environment&lt;/h3&gt;
+&lt;p&gt;Before the exam, it is recommended to have a VPN ready, but it is suggested not to use it during the exam unless your network is extremely slow, causing you to be disconnected from the exam system. In that case, you can use the VPN.&lt;/p&gt;
+&lt;p&gt;From pre-exam preparation to entering the actual exam, the following five steps are required:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Step 1:&lt;/strong&gt; PSI environment check. You must pass this check to proceed with the exam. It is essential to start this process half an hour before the exam, as it can take about 20 minutes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Step 2:&lt;/strong&gt; Facial recognition, which requires taking a photo with your computer&amp;rsquo;s camera.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Step 3:&lt;/strong&gt; Identity verification, where you need to take photos of your ID card and passport with the camera. The invigilator will check these.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Step 4:&lt;/strong&gt; The invigilator will ask you to show your surroundings with the laptop camera. There should be nothing on or under the table, and no items within 1 meter. No one should be talking near you, and it is best to place your phone more than 1 meter away where the invigilator can see it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Step 5:&lt;/strong&gt; The invigilator will ask you to raise your hands to check if you are holding anything and if you have earplugs in your ears.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Once all the above is confirmed, the invigilator will ask if you are ready to start the exam. Confirm with &amp;ldquo;OK,&amp;rdquo; and the exam time will begin from this point.&lt;/p&gt;
+&lt;h3 id=&#34;exam-time-questions-and-results&#34;&gt;Exam Time, Questions, and Results&lt;/h3&gt;
+&lt;p&gt;The reason for highlighting the exam time is that the total exam duration is 2 hours, with 17 questions. This can feel both long and short.&lt;/p&gt;
+&lt;p&gt;Since the exam server is in the US, you may frequently encounter lag, which can make answering each question take longer.&lt;/p&gt;
+&lt;p&gt;For those with very limited preparation time, it is recommended to place a clock or wear a watch opposite your computer, as the exam system time is in US time, making it easy to lose track of time.&lt;/p&gt;
+&lt;p&gt;Regarding the exam questions, it is suggested to start with the simpler ones, as 60-70% can be solved via command line;&lt;/p&gt;
+&lt;p&gt;Remember to execute &lt;code&gt;kubectl config context xxxxk8s&lt;/code&gt; to select the specified cluster for each question;&lt;/p&gt;
+&lt;p&gt;Questions involving PV/PVC, Netpol, and YAML writing should be done later, and cluster upgrades can be left for last.&lt;/p&gt;
+&lt;p&gt;Generally, the results will be available 24 hours after the exam, with a passing score of 66. If you cannot enter the exam due to environmental issues, contact the invigilator as soon as possible. If the result is unsatisfactory, you have one more chance to retake the exam, and you can reschedule directly.&lt;/p&gt;
+&lt;h3 id=&#34;question-analysis&#34;&gt;Question Analysis&lt;/h3&gt;
+&lt;p&gt;Below are eight sample questions collected from the internet, which I personally found slightly challenging. These questions are similar in type to the actual exam questions, and it is recommended to try them out. Therefore, if you can write Kubernetes resource object YAML files by hand, do so, as it will save more time.&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-1&#34;&gt; 1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-2&#34;&gt; 2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-3&#34;&gt; 3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-4&#34;&gt; 4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-5&#34;&gt; 5&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-6&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-6&#34;&gt; 6&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-7&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-7&#34;&gt; 7&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-8&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-8&#34;&gt; 8&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-9&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-9&#34;&gt; 9&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-10&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-10&#34;&gt;10&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-11&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-11&#34;&gt;11&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-12&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-12&#34;&gt;12&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-13&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-13&#34;&gt;13&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-14&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-14&#34;&gt;14&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-15&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-15&#34;&gt;15&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-16&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-16&#34;&gt;16&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-17&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-17&#34;&gt;17&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-18&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-18&#34;&gt;18&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-19&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-19&#34;&gt;19&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-20&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-20&#34;&gt;20&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-21&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-21&#34;&gt;21&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-22&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-22&#34;&gt;22&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-23&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-23&#34;&gt;23&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-24&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-24&#34;&gt;24&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-25&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-25&#34;&gt;25&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-26&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-26&#34;&gt;26&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-27&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-27&#34;&gt;27&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;1. Create a new ClusterRole named deployment-clusterrole that only allows creating the following resource types&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Deployment, StatefulSet, DaemonSet;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;In the existing namespace app-team1, create a new ServiceAccount named cicd-token, limited to the namespace app-team1, and bind the new ClusterRole deployment-clusterrole to the new ServiceAccount.&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;2&lt;/span&gt;. Find the pod running with high CPU usage through the pod label name=cpu-loader, and write the name of the pod with the highest CPU usage into the file /opt/KUTR000401/KUTR00401.txt (already exists).&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;3&lt;/span&gt;. In the existing namespace my-app, create a new NetworkPolicy named allow-port-from-namespace;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;Ensure the new NetworkPolicy allows Pods in the namespace echo to connect to Pods in the namespace my-app on port 9000;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;Further ensure the new NetworkPolicy&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;does not allow access to Pods not listening on port 9000, and does not allow access from Pods not in the namespace echo.&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;4&lt;/span&gt;. Reconfigure the existing deployment front-end and add a port specification named http to expose the existing container nginx&amp;#39;s port 80/tcp;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;Create a new service named front-end-svc to expose the container port http;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;Configure this service to expose them via NodePort on the nodes where the Pods are located.&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;5. Create a new nginx Ingress resource with the following specifications&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;Name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;ping, Namespace&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;ing-internal, exposing the service hello on path /hello using service port 5678. You can check the availability of the service hello using the following command, which should return hello&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;curl -kL &amp;lt;INTERNAL_IP&amp;gt;/hello&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;6. Create a new PersistentVolumeClaim named pv-volume, Class&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;csi-hostpath-sc, Size&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;10Mi;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;Create a new Pod to mount the PersistentVolumeClaim as a volume&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;Name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;web-server, Image&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;nginx:1.16, Mount Path&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;/usr/share/nginx/html, and configure the new Pod to have ReadWriteOnce permissions on the volume. Finally, use kubectl edit or kubectl patch to expand the PersistentVolumeClaim size to 70Mi and record this change.&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;7&lt;/span&gt;. Add a sidecar container named sidecar to the existing Pod 11-factor-app using the busybox image;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;The new sidecar container must run the following command&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;/bin/sh -c tail -n+1 -f /var/log/11-factor-app.log;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;Use a Volume mounted at /var/log to make the log file 11-factor-app.log available to the sidecar container;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;Apart from adding the necessary volume mount, do not change the specifications of the existing containers.&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;8&lt;/span&gt;. The existing Kubernetes cluster is running version 1.30. Upgrade all Kubernetes control plane and node components on the master node to version 1.31. Ensure to drain the master node before the upgrade and uncordon it after the upgrade.&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;You can connect to the master node using the following command&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;ssh master01&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;You can gain higher privileges on the master node using the following command&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;sudo -i&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;Additionally, upgrade kubelet and kubectl on the master node. Do not upgrade worker nodes, etcd, container manager, CNI plugins, DNS services, or any other plugins.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;cka-exam-summary&#34;&gt;CKA Exam Summary&lt;/h2&gt;
+&lt;p&gt;Finally, here is a CKA certificate to wrap things up:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/cka-2024.png&#34; alt=&#34;CKA&#34;&gt;&lt;/p&gt;
+&lt;p&gt;Overall, the CKA certification exam is moderately difficult. I believe that practical Kubernetes skills are crucial, especially for DevOps engineers.&lt;/p&gt;
+&lt;p&gt;To achieve a high score, there are no shortcuts—just absorb the knowledge points listed above, practice a lot, and get hands-on experience.&lt;/p&gt;
+&lt;p&gt;Lastly, I want to say that the exam is just a formality. The goal is to prove your proficiency in k8s and ultimately apply these skills in your actual work.&lt;/p&gt;
+</description>
+      
+    </item>
+    
+  </channel>
+</rss>

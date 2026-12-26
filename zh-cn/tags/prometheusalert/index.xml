@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Prometheusalert on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Prometheusalert on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/prometheusalert/</link>
-    <description>Recent content in Prometheusalert on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Prometheusalert on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sat, 18 Sep 2021 17:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>利用Prometheusalert打造Prometheus告警消息聚合</title>
       <link>https://wanzi.dev/zh-cn/post/prometheus-prometheusalert-alertmanager/</link>
       <pubDate>Sat, 18 Sep 2021 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/prometheus-prometheusalert-alertmanager/</guid>
       
         <description>&lt;h2 id=&#34;部署prometheusalert&#34;&gt;部署prometheusalert&lt;/h2&gt;
@@ -113,7 +111,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_smarthost: &amp;#39;smtp.exmail.qq.com:465&amp;#39;                   # 邮箱smtp服务器代理
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_from: &amp;#39;devops_alert@xxx.com&amp;#39;                       # 发送邮箱名称
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_auth_username: &amp;#39;devops_alert@xxx.com&amp;#39;              # 邮箱名称
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_auth_password: &amp;#39;1DevSop#&amp;#39;                             # 授权密码
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_auth_password: &amp;#39;REDACTED&amp;#39;                             # 授权密码
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_require_tls: false                            # 不开启tls 默认开启
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    inhibit_rules:
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    - equal:
@@ -135,10 +133,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        receivers:
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    - name: default
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      email_configs:            # 邮箱配置
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - to: &amp;#34;xxxx@163.com&amp;#34;   # 接收警报的email配置
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - to: &amp;#34;user@example.com&amp;#34;   # 接收警报的email配置
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    - name: jf-k8s-node
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      webhook_configs:
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - url: &amp;#34;http://palert.con.sdi/prometheusalert?type=wx&amp;amp;tpl=jf-k8s-node&amp;amp;wxurl=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=0da1f944-9a4e-4221-8036-f322351f7bd8&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - url: &amp;#34;http://palert.con.sdi/prometheusalert?type=wx&amp;amp;tpl=jf-k8s-node&amp;amp;wxurl=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=REDACTED&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -250,7 +248,7 @@
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;当磁盘空间告警以后，实际效果如下：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2021/prometheusalert-1.png&#34; alt=&#34;terraform操作流程图&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;截图已隐藏，以保护敏感信息。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;至此，用prometheusalert接受Prometheus告警消息，转发给企业微信群机器人配置完毕。&lt;/p&gt;
 &lt;p&gt;另外，对于多集群多消息源，prometheusalert的强大就体现出来了。&lt;/p&gt;
 </description>

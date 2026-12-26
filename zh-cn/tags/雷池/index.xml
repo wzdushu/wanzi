@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>雷池 on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>雷池 on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/%E9%9B%B7%E6%B1%A0/</link>
-    <description>Recent content in 雷池 on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in 雷池 on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sun, 16 Jun 2024 16:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>开源Waf安全防护解决方案</title>
       <link>https://wanzi.dev/zh-cn/post/tools-safeline-waf/</link>
       <pubDate>Sun, 16 Jun 2024 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/tools-safeline-waf/</guid>
       
         <description>&lt;p&gt;最近网站加了CDN后，凌晨总是莫名其妙来一堆垃圾请求，有些是扫描、有些是大模型的UserAgent、有些是黑蜘蛛。&lt;/p&gt;
@@ -119,7 +117,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;SAFELINE_DIR&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;/opt/safeline
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;IMAGE_TAG&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;latest
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;MGT_PORT&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;9443&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;POSTGRES_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;Pgssf201Waf
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;POSTGRES_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;SUBNET_PREFIX&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;172.22.222
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;IMAGE_PREFIX&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;chaitin&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -206,26 +204,26 @@
 &lt;h2 id=&#34;3网站配置&#34;&gt;3、网站配置&lt;/h2&gt;
 &lt;h3 id=&#34;ssl证书配置&#34;&gt;SSL证书配置：&lt;/h3&gt;
 &lt;p&gt;支持自定义上传证书和申请免费证书两种。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1002.png&#34; alt=&#34;添加证书&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;截图已隐藏，以保护敏感信息。&lt;/em&gt;&lt;/p&gt;
 &lt;h3 id=&#34;添加站点&#34;&gt;添加站点：&lt;/h3&gt;
 &lt;p&gt;添加站点，另外这里默认已经开启人机验证、身份验证、动态防护;需要注意的是这里添加上游服务器时，回源比较模糊，比如回源端口配置、协议等&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1001.png&#34; alt=&#34;添加站点&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1001.png&#34; alt=&#34;添加站点&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;代理配置&#34;&gt;代理配置：&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1003.png&#34; alt=&#34;代理配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1003.png&#34; alt=&#34;代理配置&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;安全防护设置&#34;&gt;安全防护设置：&lt;/h3&gt;
 &lt;p&gt;这里主要配置频率限制(类似nginx limit)、自定义规则(根据http头信息设置规则)、语意分析(注入相关)等&lt;/p&gt;
 &lt;p&gt;限制访问频率: 底层逻辑和nginx下limit_req、limit_conn、limit_rate 差不多&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1004.png&#34; alt=&#34;频率限制&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1004.png&#34; alt=&#34;频率限制&#34;&gt;&lt;/p&gt;
 &lt;p&gt;自定义规则: 主要根据http头部信息做一些策略，和常用CDN的访问控制类似，但是这个功能更灵活.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1005.png&#34; alt=&#34;自定义规则1&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1007.png&#34; alt=&#34;自定义规则2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1005.png&#34; alt=&#34;自定义规则1&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1007.png&#34; alt=&#34;自定义规则2&#34;&gt;&lt;/p&gt;
 &lt;p&gt;语义分析: 主要是识别各种注入、机器人检测等&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1006.png&#34; alt=&#34;语义分析&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1006.png&#34; alt=&#34;语义分析&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;4总结&#34;&gt;4、总结&lt;/h2&gt;
 &lt;p&gt;通过两天测试，雷池基本满足我这个小破站的需求，但是它也有很多无法满足的地方。&lt;/p&gt;
 &lt;p&gt;比如：申请免费证书不支持泛域名、上游服务器回源协议模糊等&lt;/p&gt;
 &lt;p&gt;最后，放一张效果图.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1008.png&#34; alt=&#34;雷池后台首页&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1008.png&#34; alt=&#34;雷池后台首页&#34;&gt;&lt;/p&gt;
 &lt;p&gt;参考：
 &lt;a href=&#34;https://docs.waf-ce.chaitin.cn/zh/home&#34;&gt;https://docs.waf-ce.chaitin.cn/zh/home&lt;/a&gt;&lt;/p&gt;
 </description>

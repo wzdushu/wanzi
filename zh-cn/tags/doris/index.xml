@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Doris on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Doris on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/doris/</link>
-    <description>Recent content in Doris on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Doris on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sat, 28 Feb 2026 09:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Doris离线分析数仓集群实现资源隔离</title>
       <link>https://wanzi.dev/zh-cn/post/bigdata-doris-workload-group/</link>
       <pubDate>Sat, 28 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/bigdata-doris-workload-group/</guid>
       
         <description>&lt;h2 id=&#34;一背景&#34;&gt;一、背景&lt;/h2&gt;
@@ -27,7 +25,7 @@
 &lt;h2 id=&#34;二workload-group介绍&#34;&gt;二、Workload Group介绍：&lt;/h2&gt;
 &lt;p&gt;Workload Group是Apache Doris提供的进程内资源隔离机制，通过对 BE进程内的CPU、内存、IO资源进行细粒度划分，实现不同业务负载之间的资源隔离。&lt;/p&gt;
 &lt;p&gt;原理如下图所示：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
 &lt;p&gt;目前支持的隔离能力包括：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -518,7 +516,7 @@ doris_cgroup_cpu_path = /sys/fs/cgroup/cpu/doris
 # ========== CGroup v2 配置 ==========
 doris_cgroup_cpu_path = /sys/fs/cgroup/doris&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
 &lt;p&gt;验证：&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 
@@ -957,7 +955,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
       <title>Doris Manager统一部署与多集群管理</title>
       <link>https://wanzi.dev/zh-cn/post/bigdata-doris-manager-multi-cluster/</link>
       <pubDate>Thu, 12 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/bigdata-doris-manager-multi-cluster/</guid>
       
         <description>&lt;p&gt;随着业务拓展，产品形态多样化，需要部署多套离线和实时数仓集群，之前采用Ansible Playbook方式部署Doris Fe/BE也可以基本满足，但是对于Doris后续版本升级、扩容、可视化管理、初级运维上手就力不从心了，因此编写本文档，方便后续可以快速查阅。&lt;/p&gt;
@@ -1013,7 +1011,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h3 id=&#34;22-软件准备&#34;&gt;2.2 软件准备&lt;/h3&gt;
-&lt;p&gt;官方下载地址:https://selectdb.com/download/enterprise#manager&lt;/p&gt;
+&lt;p&gt;官方下载地址:https://selectdb.com/download/REDACTED&lt;/p&gt;
 &lt;p&gt;提前下载到公司软件仓库(需要从selectdb官网下载了)：&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;仓库地址&lt;/strong&gt;: &lt;code&gt;https://repo.test.com/bigdata/&lt;/code&gt;&lt;/p&gt;
 &lt;table&gt;
@@ -1032,7 +1030,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;apache-doris&lt;/td&gt;
-					&lt;td&gt;2.1.8.1-bin-x64&lt;/td&gt;
+					&lt;td&gt;192.0.2.10-bin-x64&lt;/td&gt;
 					&lt;td&gt;Apache Doris 社区版&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
@@ -1060,7 +1058,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 下载安装包（从公司仓库）&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/doris-manager-24.1.5-x64-bin.tar.gz
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/apache-doris-2.1.8.1-bin-x64.tar.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/apache-doris-192.0.2.10-bin-x64.tar.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1164,10 +1162,10 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 5. 获取磁盘 UUID&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;blkid /dev/vdb
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 输出示例: /dev/vdb: UUID=&amp;#34;e86ca90c-ca31-460d-b450-1fe914ebae70&amp;#34; TYPE=&amp;#34;ext4&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 输出示例: /dev/vdb: UUID=&amp;#34;REDACTED&amp;#34; TYPE=&amp;#34;ext4&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 6. 配置开机自动挂载（替换为实际UUID）&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;UUID=e86ca90c-ca31-460d-b450-1fe914ebae70 /data ext4 defaults,noatime 0 2&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; /etc/fstab
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;UUID=REDACTED /data ext4 defaults,noatime 0 2&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; /etc/fstab
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# noatime: 不更新访问时间，提升性能（尤其对大数据读写）&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 0: 不备份&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 2: 启动时检查文件系统&lt;/span&gt;
@@ -1409,7 +1407,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 4. 准备 Doris 安装包资源&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Manager 需要本地源文件用于后续集群部署&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p /opt/downloads/doris
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/apache-doris-2.1.8.1-bin-x64.tar.gz /opt/downloads/doris/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/apache-doris-192.0.2.10-bin-x64.tar.gz /opt/downloads/doris/
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/selectdb-doris-2.0.3-b4-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1670,7 +1668,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;访问 UI 界面&lt;/strong&gt;: 通过配置的域名或 IP 访问 Doris Manager&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/1.png&#34; alt=&#34;访问 Manager UI&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/1.png&#34; alt=&#34;访问 Manager UI&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;创建管理员账户&lt;/strong&gt;:&lt;/p&gt;
@@ -1679,17 +1677,17 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;&lt;strong&gt;服务配置&lt;/strong&gt;: 由于外网策略可能未开通，建议先&lt;strong&gt;关闭邮件告警&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;点击启动 &lt;code&gt;doris-manager&lt;/code&gt; 服务&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/2.png&#34; alt=&#34;创建管理员账户&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/2.png&#34; alt=&#34;创建管理员账户&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;进入管理控制台&lt;/strong&gt;: 安装成功后进入主界面&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/3.png&#34; alt=&#34;管理控制台&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/3.png&#34; alt=&#34;管理控制台&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;62-上传-doris-安装包&#34;&gt;6.2 上传 Doris 安装包&lt;/h3&gt;
 &lt;p&gt;在 Manager 界面上上传 Doris 安装包：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;apache-doris-2.1.8.1-bin-x64.tar.gz&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apache-doris-192.0.2.10-bin-x64.tar.gz&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;或使用命令行放置到指定目录&lt;/strong&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -1706,7 +1704,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 确保 Manager 能访问到的路径&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p /opt/downloads/doris
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp apache-doris-2.1.8.1-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp apache-doris-192.0.2.10-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1723,7 +1721,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;获取安装命令（通常为两行命令）&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/6.png&#34; alt=&#34;获取 Agent 安装命令&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/6.png&#34; alt=&#34;获取 Agent 安装命令&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;&lt;strong&gt;示例命令&lt;/strong&gt;:&lt;/p&gt;
@@ -1766,8 +1764,8 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/7.png&#34; alt=&#34;执行 Agent 安装&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/8.png&#34; alt=&#34;Agent 安装进度&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/7.png&#34; alt=&#34;执行 Agent 安装&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/8.png&#34; alt=&#34;Agent 安装进度&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;73-配置-agent-开机自启动&#34;&gt;7.3 配置 Agent 开机自启动&lt;/h3&gt;
 &lt;p&gt;创建 systemd 服务文件管理 Agent：&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -1890,7 +1888,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/9.png&#34; alt=&#34;创建数据目录&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/9.png&#34; alt=&#34;创建数据目录&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;75-在-manager-界面验证-agent&#34;&gt;7.5 在 Manager 界面验证 Agent&lt;/h3&gt;
 &lt;p&gt;在 Manager 界面的&amp;quot;Agent 管理&amp;quot;页面，应该能看到已安装的 Agent 节点，状态为&amp;quot;在线&amp;quot;。&lt;/p&gt;
 &lt;h2 id=&#34;八创建-doris-集群&#34;&gt;八、创建 Doris 集群&lt;/h2&gt;
@@ -1901,16 +1899,16 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;点击&amp;quot;新建集群&amp;quot;&lt;/strong&gt;: 开始创建新的 Doris 集群&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/4.png&#34; alt=&#34;新建集群&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/4.png&#34; alt=&#34;新建集群&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;填写集群配置&lt;/strong&gt;:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;集群名称&lt;/strong&gt;: 如 &lt;code&gt;prod-cluster&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;集群版本&lt;/strong&gt;: 选择 &lt;code&gt;apache-doris-2.1.8.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;集群版本&lt;/strong&gt;: 选择 &lt;code&gt;apache-doris-192.0.2.10&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;选择安装包&lt;/strong&gt;: 从已上传的安装包中选择&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/5.png&#34; alt=&#34;集群配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/5.png&#34; alt=&#34;集群配置&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;82-添加-fe-节点&#34;&gt;8.2 添加 FE 节点&lt;/h3&gt;
@@ -1958,13 +1956,13 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;端口占用检查&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;等待所有检测项通过后，点击&amp;quot;下一步&amp;quot;继续部署。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/12.png&#34; alt=&#34;环境检测&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/12.png&#34; alt=&#34;环境检测&#34;&gt;&lt;/p&gt;
 &lt;p&gt;如果有检测失败的项目，请按照提示修复后重新检测。&lt;/p&gt;
 &lt;h2 id=&#34;九集群部署与配置&#34;&gt;九、集群部署与配置&lt;/h2&gt;
 &lt;h3 id=&#34;91-系统初始化配置&#34;&gt;9.1 系统初始化配置&lt;/h3&gt;
 &lt;p&gt;在部署集群前，需要进行系统参数初始化配置：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/10.png&#34; alt=&#34;系统初始化配置&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/11.png&#34; alt=&#34;系统参数配置详情&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/10.png&#34; alt=&#34;系统初始化配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/11.png&#34; alt=&#34;系统参数配置详情&#34;&gt;&lt;/p&gt;
 &lt;p&gt;在所有节点上执行以下系统参数调整：&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;修改系统限制 (Limits)&lt;/strong&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -2048,7 +2046,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;开始部署&lt;/strong&gt;: 点击&amp;quot;部署集群&amp;quot;按钮&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/13.png&#34; alt=&#34;集群设置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/13.png&#34; alt=&#34;集群设置&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;监控部署进度&lt;/strong&gt;:&lt;/p&gt;
@@ -2064,16 +2062,16 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;所有组件状态显示为&amp;quot;运行中&amp;quot;&lt;/li&gt;
 &lt;li&gt;进入集群详情页查看集群概况&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/14.png&#34; alt=&#34;部署完成&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/14.png&#34; alt=&#34;部署完成&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;92-配置时区重要&#34;&gt;9.2 配置时区（重要）&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;业务场景&lt;/strong&gt;: 为满足不同国家业务需求，需要根据部署地区调整集群时区。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/15.png&#34; alt=&#34;修改FE时区配置&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/16.png&#34; alt=&#34;修改BE时区配置&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/17.png&#34; alt=&#34;修改BE时区配置2&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/18.png&#34; alt=&#34;保存并应用配置&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/19.png&#34; alt=&#34;配置修改完成&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/15.png&#34; alt=&#34;修改FE时区配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/16.png&#34; alt=&#34;修改BE时区配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/17.png&#34; alt=&#34;修改BE时区配置2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/18.png&#34; alt=&#34;保存并应用配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/19.png&#34; alt=&#34;配置修改完成&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;时区对照表&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -2666,7 +2664,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;&lt;a href=&#34;https://docs.selectdb.com/enterprise/management-guide/doris-manager-management/deploy-doris-manager/&#34;&gt;Doris Manager 部署指南&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;至此，Doris Manager 部署和 Doris 集群搭建已完成！&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/19.png&#34; alt=&#34;集群部署完成&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/19.png&#34; alt=&#34;集群部署完成&#34;&gt;&lt;/p&gt;
 </description>
       
     </item>

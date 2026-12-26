@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Safeline on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Safeline on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/safeline/</link>
-    <description>Recent content in Safeline on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Safeline on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sun, 16 Jun 2024 16:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Open Source WAF Security Protection Solution</title>
       <link>https://wanzi.dev/post/tools-safeline-waf/</link>
       <pubDate>Sun, 16 Jun 2024 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-safeline-waf/</guid>
       
         <description>&lt;p&gt;Recently, after adding a CDN to the website, there have been a lot of junk requests in the early morning, some are scans, some have large model UserAgents, and some are black spiders.&lt;/p&gt;
@@ -119,7 +117,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;SAFELINE_DIR&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;/opt/safeline
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;IMAGE_TAG&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;latest
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;MGT_PORT&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;9443&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;POSTGRES_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;Pgssf201Waf
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;POSTGRES_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;SUBNET_PREFIX&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;172.22.222
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;IMAGE_PREFIX&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;chaitin&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -206,26 +204,26 @@
 &lt;h2 id=&#34;3-website-configuration&#34;&gt;3. Website Configuration&lt;/h2&gt;
 &lt;h3 id=&#34;ssl-certificate-configuration&#34;&gt;SSL Certificate Configuration:&lt;/h3&gt;
 &lt;p&gt;Supports both custom uploading of certificates and applying for free certificates.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1002.png&#34; alt=&#34;Add Certificate&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h3 id=&#34;add-site&#34;&gt;Add Site:&lt;/h3&gt;
 &lt;p&gt;Add a site. By default, CAPTCHA, identity verification, and dynamic protection are already enabled. Note that when adding upstream servers, the origin configuration is somewhat vague, such as the origin port and protocol.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1001.png&#34; alt=&#34;Add Site&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1001.png&#34; alt=&#34;Add Site&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;proxy-configuration&#34;&gt;Proxy Configuration:&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1003.png&#34; alt=&#34;Proxy Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1003.png&#34; alt=&#34;Proxy Configuration&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;security-protection-settings&#34;&gt;Security Protection Settings:&lt;/h3&gt;
 &lt;p&gt;Here, you mainly configure rate limits (similar to Nginx limit), custom rules (based on HTTP header information), and semantic analysis (related to injections).&lt;/p&gt;
 &lt;p&gt;Rate Limiting: The underlying logic is similar to Nginx&amp;rsquo;s &lt;code&gt;limit_req&lt;/code&gt;, &lt;code&gt;limit_conn&lt;/code&gt;, and &lt;code&gt;limit_rate&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1004.png&#34; alt=&#34;Rate Limiting&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1004.png&#34; alt=&#34;Rate Limiting&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Custom Rules: Mainly based on HTTP header information to set policies, similar to common CDN access control, but this feature is more flexible.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1005.png&#34; alt=&#34;Custom Rule 1&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1007.png&#34; alt=&#34;Custom Rule 2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1005.png&#34; alt=&#34;Custom Rule 1&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1007.png&#34; alt=&#34;Custom Rule 2&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Semantic Analysis: Mainly for identifying various injections and bot detection.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1006.png&#34; alt=&#34;Semantic Analysis&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1006.png&#34; alt=&#34;Semantic Analysis&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;4-summary&#34;&gt;4. Summary&lt;/h2&gt;
 &lt;p&gt;After two days of testing, Leichi basically meets the needs of my small site, but it also has many areas where it falls short.&lt;/p&gt;
 &lt;p&gt;For example: Free certificate application does not support wildcard domains, and the origin server protocol is vague.&lt;/p&gt;
 &lt;p&gt;Finally, here is a screenshot of the Leichi backend homepage.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1008.png&#34; alt=&#34;Leichi Backend Homepage&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1008.png&#34; alt=&#34;Leichi Backend Homepage&#34;&gt;&lt;/p&gt;
 &lt;p&gt;References:
 &lt;a href=&#34;https://docs.waf-ce.chaitin.cn/zh/home&#34;&gt;https://docs.waf-ce.chaitin.cn/zh/home&lt;/a&gt;&lt;/p&gt;
 </description>

@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Posts on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Posts on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/post/</link>
-    <description>Recent content in Posts on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Posts on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Mon, 30 Mar 2026 22:10:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Developing Existing Projects with OpenSpec</title>
       <link>https://wanzi.dev/post/ai-sdd-openspec-develop/</link>
       <pubDate>Mon, 30 Mar 2026 22:10:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd-openspec-develop/</guid>
       
         <description>&lt;hr&gt;
@@ -171,7 +169,7 @@ The AI will scan your code files, understand the existing tech stack, directory 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Add the project&amp;#39;s tech stack, coding conventions, domain knowledge, etc., to the openspec/config.yaml file to facilitate more accurate project understanding by OpenSpec in the future.&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;./images/openspec-001.jpg&#34; alt=&#34;Adjusting project openspec main configuration file&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/openspec-001.jpg&#34; alt=&#34;Adjusting project openspec main configuration file&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;4-start-incremental-development&#34;&gt;4. Start Incremental Development&lt;/h2&gt;
 &lt;p&gt;After completing the above steps, you can proceed with development following the standard OpenSpec workflow:&lt;/p&gt;
 &lt;ol&gt;
@@ -193,8 +191,8 @@ The AI will scan your code files, understand the existing tech stack, directory 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;/opsx:new Add a text translation tool that calls a large model in the background. Use the minimax API interface by default, referencing https://platform.minimaxi.com/docs/guides/text-generation. It should also support calling glm models, referencing the API interface at https://docs.bigmodel.cn/cn/guide/develop/claude/introduction. The translation function should be similar to https://fanyi.baidu.com/mtpe-individual/transText#/&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;./images/openspec-002.jpg&#34; alt=&#34;Add feature 1&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;./images/openspec-003.jpg&#34; alt=&#34;Add feature 2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/openspec-002.jpg&#34; alt=&#34;Add feature 1&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;The final project directory structure is as follows:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 
@@ -539,7 +537,7 @@ Run &lt;code&gt;/opsx:apply&lt;/code&gt; (at this point the AI will generate the
       <title>Kaku Best Practices</title>
       <link>https://wanzi.dev/post/ai-kaku-about/</link>
       <pubDate>Sat, 21 Mar 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-kaku-about/</guid>
       
         <description>&lt;p&gt;Kaku is a terminal emulator for macOS featuring built-in AI assistant capabilities, integrating various AI tools such as Claude Code, Codex, Gemini CLI, Copilot CLI, and Kimi Code. This article details the installation, configuration, and best practices for Kaku, helping developers fully leverage the potential of AI-assisted programming.&lt;/p&gt;
@@ -1286,7 +1284,7 @@ Run &lt;code&gt;/opsx:apply&lt;/code&gt; (at this point the AI will generate the
       <title>Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster</title>
       <link>https://wanzi.dev/post/bigdata-doris-workload-group/</link>
       <pubDate>Sat, 28 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/bigdata-doris-workload-group/</guid>
       
         <description>&lt;h2 id=&#34;i-background&#34;&gt;I. Background&lt;/h2&gt;
@@ -1295,7 +1293,7 @@ Run &lt;code&gt;/opsx:apply&lt;/code&gt; (at this point the AI will generate the
 &lt;h2 id=&#34;ii-workload-group-introduction&#34;&gt;II. Workload Group Introduction&lt;/h2&gt;
 &lt;p&gt;Workload Group is an in-process resource isolation mechanism provided by Apache Doris that achieves resource isolation between different business loads through fine-grained division of CPU, memory, and IO resources within BE processes.&lt;/p&gt;
 &lt;p&gt;The principle is as shown in the diagram below:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Currently supported isolation capabilities include:&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -1786,7 +1784,7 @@ doris_cgroup_cpu_path = /sys/fs/cgroup/cpu/doris
 # ========== CGroup v2 Configuration ==========
 doris_cgroup_cpu_path = /sys/fs/cgroup/doris&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Verification:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 
@@ -2225,7 +2223,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
       <title>Choosing SDD Tools: OpenSpec or Spec-Kit</title>
       <link>https://wanzi.dev/post/ai-sdd-openspec-speckit/</link>
       <pubDate>Fri, 27 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd-openspec-speckit/</guid>
       
         <description>&lt;p&gt;In the previous article &amp;ldquo;What is SDD,&amp;rdquo; we explored the importance of Specification-Driven Development. This article provides an in-depth comparison of two mainstream SDD tools—OpenSpec and Spec-Kit—to help developers choose the right tool for their needs.&lt;/p&gt;
@@ -2802,7 +2800,7 @@ Constitution → Specify → Plan → Tasks → Implement&lt;/code&gt;&lt;/pre&g
       <title>What is SDD? Why is it needed in AI programming tools?</title>
       <link>https://wanzi.dev/post/ai-sdd/</link>
       <pubDate>Wed, 25 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd/</guid>
       
         <description>&lt;p&gt;With the rising popularity of AI programming tools, a crucial concept is reshaping how we collaborate with AI to write code—SDD (Specification-Driven Development). This article will delve into the core philosophy of SDD and why mainstream AI programming tools are choosing to support the SDD model.&lt;/p&gt;
@@ -2899,7 +2897,7 @@ Constitution → Specify → Plan → Tasks → Implement&lt;/code&gt;&lt;/pre&g
 
 ## Interface Specification
 - POST /api/v1/auth/login
-- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: string }
+- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: REDACTED }
 - Response: { &amp;#34;token&amp;#34;: string, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ## Error Handling
@@ -3287,11 +3285,11 @@ Constitution → Specify → Plan → Tasks → Implement&lt;/code&gt;&lt;/pre&g
 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;### Login Success Example
-Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;correct_password&amp;#34; }
-Output: { &amp;#34;token&amp;#34;: &amp;#34;eyJhbGciOiJIUzI1NiIs...&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
+Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
+Output: { &amp;#34;token&amp;#34;: &amp;#34;REDACTED&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ### Password Error Example
-Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;wrong_password&amp;#34; }
+Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
 Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &amp;#34;message&amp;#34;: &amp;#34;用户名或密码错误&amp;#34; }&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;3. Define Clear Acceptance Criteria&lt;/strong&gt;&lt;/p&gt;
@@ -3405,7 +3403,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
       <title>Doris Manager Unified Deployment and Multi-Cluster Management</title>
       <link>https://wanzi.dev/post/bigdata-doris-manager-multi-cluster/</link>
       <pubDate>Thu, 12 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/bigdata-doris-manager-multi-cluster/</guid>
       
         <description>&lt;p&gt;With business expansion and the diversification of product forms, there is a need to deploy multiple sets of offline and real-time data warehouse clusters. While the previous Ansible Playbook method for deploying Doris FE/BE was basically sufficient, it fell short for subsequent Doris version upgrades, scaling, visual management, and onboarding junior operations personnel. Therefore, this document was written to facilitate quick future reference.&lt;/p&gt;
@@ -3461,7 +3459,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h3 id=&#34;22-software-preparation&#34;&gt;2.2 Software Preparation&lt;/h3&gt;
-&lt;p&gt;Official download address: &lt;a href=&#34;https://selectdb.com/download/enterprise#manager&#34;&gt;https://selectdb.com/download/enterprise#manager&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Official download address: &lt;a href=&#34;https://selectdb.com/download/REDACTED&#34;&gt;https://selectdb.com/download/REDACTED&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Download to the company software repository in advance (needs to be downloaded from the selectdb official website):&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Repository Address&lt;/strong&gt;: &lt;code&gt;https://repo.test.com/bigdata/&lt;/code&gt;&lt;/p&gt;
 &lt;table&gt;
@@ -3480,7 +3478,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;apache-doris&lt;/td&gt;
-					&lt;td&gt;2.1.8.1-bin-x64&lt;/td&gt;
+					&lt;td&gt;192.0.2.10-bin-x64&lt;/td&gt;
 					&lt;td&gt;Apache Doris Community Edition&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
@@ -3508,7 +3506,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Download installation packages (from company repository)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/doris-manager-24.1.5-x64-bin.tar.gz
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/apache-doris-2.1.8.1-bin-x64.tar.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/apache-doris-192.0.2.10-bin-x64.tar.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -3612,10 +3610,10 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 5. Get disk UUID&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;blkid /dev/vdb
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Output example: /dev/vdb: UUID=&amp;#34;e86ca90c-ca31-460d-b450-1fe914ebae70&amp;#34; TYPE=&amp;#34;ext4&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Output example: /dev/vdb: UUID=&amp;#34;REDACTED&amp;#34; TYPE=&amp;#34;ext4&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 6. Configure automatic mount on boot (replace with actual UUID)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;UUID=e86ca90c-ca31-460d-b450-1fe914ebae70 /data ext4 defaults,noatime 0 2&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; /etc/fstab
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;UUID=REDACTED /data ext4 defaults,noatime 0 2&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; /etc/fstab
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# noatime: Do not update access time to improve performance (especially for big data read/write)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 0: Do not backup&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 2: Check file system on startup&lt;/span&gt;
@@ -3857,7 +3855,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 4. Prepare Doris installation package resources&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Manager needs local source files for subsequent cluster deployment&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p /opt/downloads/doris
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/apache-doris-2.1.8.1-bin-x64.tar.gz /opt/downloads/doris/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/apache-doris-192.0.2.10-bin-x64.tar.gz /opt/downloads/doris/
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/selectdb-doris-2.0.3-b4-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -4118,7 +4116,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Access UI Interface&lt;/strong&gt;: Access Doris Manager via the configured domain or IP.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/1.png&#34; alt=&#34;Access Manager UI&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/1.png&#34; alt=&#34;Access Manager UI&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Create Admin Account&lt;/strong&gt;:&lt;/p&gt;
@@ -4127,17 +4125,17 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;li&gt;&lt;strong&gt;Service Configuration&lt;/strong&gt;: Since external network policies may not be open, it is recommended to &lt;strong&gt;turn off email alerts&lt;/strong&gt; first.&lt;/li&gt;
 &lt;li&gt;Click to start the &lt;code&gt;doris-manager&lt;/code&gt; service.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/2.png&#34; alt=&#34;Create Admin Account&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/2.png&#34; alt=&#34;Create Admin Account&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Enter Management Console&lt;/strong&gt;: After successful installation, enter the main interface.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/3.png&#34; alt=&#34;Management Console&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/3.png&#34; alt=&#34;Management Console&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;62-upload-doris-installation-packages&#34;&gt;6.2 Upload Doris Installation Packages&lt;/h3&gt;
 &lt;p&gt;Upload the Doris installation package on the Manager interface:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;apache-doris-2.1.8.1-bin-x64.tar.gz&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apache-doris-192.0.2.10-bin-x64.tar.gz&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Or use the command line to place in the specified directory&lt;/strong&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -4154,7 +4152,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Ensure the path is accessible by Manager&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p /opt/downloads/doris
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp apache-doris-2.1.8.1-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp apache-doris-192.0.2.10-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -4171,7 +4169,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Get the installation command (usually two lines).&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/6.png&#34; alt=&#34;Get Agent Installation Command&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/6.png&#34; alt=&#34;Get Agent Installation Command&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;&lt;strong&gt;Example Command&lt;/strong&gt;:&lt;/p&gt;
@@ -4214,8 +4212,8 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/7.png&#34; alt=&#34;Execute Agent Installation&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/8.png&#34; alt=&#34;Agent Installation Progress&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/7.png&#34; alt=&#34;Execute Agent Installation&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/8.png&#34; alt=&#34;Agent Installation Progress&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;73-configure-agent-auto-start-on-boot&#34;&gt;7.3 Configure Agent Auto-start on Boot&lt;/h3&gt;
 &lt;p&gt;Create a systemd service file to manage Agent:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -4338,7 +4336,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/9.png&#34; alt=&#34;Create Data Directory&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/9.png&#34; alt=&#34;Create Data Directory&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;75-verify-agent-in-manager-interface&#34;&gt;7.5 Verify Agent in Manager Interface&lt;/h3&gt;
 &lt;p&gt;On the &amp;ldquo;Agent Management&amp;rdquo; page of the Manager interface, you should see the installed Agent nodes with a status of &amp;ldquo;Online&amp;rdquo;.&lt;/p&gt;
 &lt;h2 id=&#34;8-create-doris-cluster&#34;&gt;8. Create Doris Cluster&lt;/h2&gt;
@@ -4349,16 +4347,16 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Click &amp;ldquo;New Cluster&amp;rdquo;&lt;/strong&gt;: Start creating a new Doris cluster.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/4.png&#34; alt=&#34;New Cluster&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/4.png&#34; alt=&#34;New Cluster&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Fill in Cluster Configuration&lt;/strong&gt;:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Cluster Name&lt;/strong&gt;: e.g., &lt;code&gt;prod-cluster&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Cluster Version&lt;/strong&gt;: Select &lt;code&gt;apache-doris-2.1.8.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cluster Version&lt;/strong&gt;: Select &lt;code&gt;apache-doris-192.0.2.10&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Select Installation Package&lt;/strong&gt;: Choose from the uploaded packages.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/5.png&#34; alt=&#34;Cluster Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/5.png&#34; alt=&#34;Cluster Configuration&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;82-add-fe-nodes&#34;&gt;8.2 Add FE Nodes&lt;/h3&gt;
@@ -4406,13 +4404,13 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;li&gt;Port occupation checks&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Wait for all detection items to pass, then click &amp;ldquo;Next&amp;rdquo; to continue deployment.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/12.png&#34; alt=&#34;Environment Detection&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/12.png&#34; alt=&#34;Environment Detection&#34;&gt;&lt;/p&gt;
 &lt;p&gt;If there are failed detection items, please fix them according to the prompts and re-detect.&lt;/p&gt;
 &lt;h2 id=&#34;9-cluster-deployment-and-configuration&#34;&gt;9. Cluster Deployment and Configuration&lt;/h2&gt;
 &lt;h3 id=&#34;91-system-initialization-configuration&#34;&gt;9.1 System Initialization Configuration&lt;/h3&gt;
 &lt;p&gt;Before deploying the cluster, system parameter initialization configuration is required:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/10.png&#34; alt=&#34;System Initialization Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/11.png&#34; alt=&#34;System Parameter Configuration Details&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/10.png&#34; alt=&#34;System Initialization Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/11.png&#34; alt=&#34;System Parameter Configuration Details&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Execute the following system parameter adjustments on all nodes:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Modify System Limits (Limits)&lt;/strong&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -4496,7 +4494,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Start Deployment&lt;/strong&gt;: Click the &amp;ldquo;Deploy Cluster&amp;rdquo; button.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/13.png&#34; alt=&#34;Cluster Settings&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/13.png&#34; alt=&#34;Cluster Settings&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Monitor Deployment Progress&lt;/strong&gt;:&lt;/p&gt;
@@ -4512,16 +4510,16 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
 &lt;li&gt;All component statuses show as &amp;ldquo;Running&amp;rdquo;.&lt;/li&gt;
 &lt;li&gt;Enter the cluster details page to view the cluster overview.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/14.png&#34; alt=&#34;Deployment Complete&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/14.png&#34; alt=&#34;Deployment Complete&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;92-configure-timezone-important&#34;&gt;9.2 Configure Timezone (Important)&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Business Scenario&lt;/strong&gt;: To meet the business needs of different countries, the cluster timezone needs to be adjusted according to the deployment region.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/15.png&#34; alt=&#34;Modify FE Timezone Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/16.png&#34; alt=&#34;Modify BE Timezone Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/17.png&#34; alt=&#34;Modify BE Timezone Configuration 2&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/18.png&#34; alt=&#34;Save and Apply Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/19.png&#34; alt=&#34;Configuration Modification Complete&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/15.png&#34; alt=&#34;Modify FE Timezone Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/16.png&#34; alt=&#34;Modify BE Timezone Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/17.png&#34; alt=&#34;Modify BE Timezone Configuration 2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/18.png&#34; alt=&#34;Save and Apply Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/19.png&#34; alt=&#34;Configuration Modification Complete&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Timezone Mapping Table&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -5114,7 +5112,7 @@ Configure alert rules in the Manager interface:&lt;/p&gt;
 &lt;li&gt;&lt;a href=&#34;https://docs.selectdb.com/enterprise/management-guide/doris-manager-management/deploy-doris-manager/&#34;&gt;Doris Manager Deployment Guide&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;At this point, the deployment of Doris Manager and the setup of the Doris cluster are complete!&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/19.png&#34; alt=&#34;Cluster Deployment Complete&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/19.png&#34; alt=&#34;Cluster Deployment Complete&#34;&gt;&lt;/p&gt;
 </description>
       
     </item>
@@ -5123,7 +5121,7 @@ Configure alert rules in the Manager interface:&lt;/p&gt;
       <title>Best Practices for Using Claude Code</title>
       <link>https://wanzi.dev/post/ai-claude-code-about/</link>
       <pubDate>Thu, 05 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-claude-code-about/</guid>
       
         <description>&lt;p&gt;Claude Code is the official AI coding tool launched by Anthropic. It can read codebases, edit files, run commands, and integrate with development tools. It excels in complex reasoning and code understanding, making it one of the most powerful AI coding tools available today.&lt;/p&gt;
@@ -5949,7 +5947,7 @@ Glob pattern: &amp;#34;**/*.py&amp;#34;&lt;/code&gt;&lt;/pre&gt;
       <title>OpenCode Best Practices: Chinese Large Model Programming Assistant</title>
       <link>https://wanzi.dev/post/ai-opencode-about/</link>
       <pubDate>Thu, 15 Jan 2026 21:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-opencode-about/</guid>
       
         <description>&lt;h2 id=&#34;opencode-overview&#34;&gt;OpenCode Overview&lt;/h2&gt;
@@ -7109,7 +7107,7 @@ def process_user(user):
       <title>Building an Enterprise Logging Platform with OpenObserve and Fluent Bit</title>
       <link>https://wanzi.dev/post/devops-logging-openobserve-fluentbit/</link>
       <pubDate>Wed, 12 Nov 2025 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/devops-logging-openobserve-fluentbit/</guid>
       
         <description>&lt;h2 id=&#34;platform-architecture&#34;&gt;Platform Architecture&lt;/h2&gt;
@@ -8142,7 +8140,7 @@ def process_user(user):
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Json_date_format    iso8601
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_User           ops@test.com
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         ROPe50N4BJjovJiT 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         REDACTED 
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        compress            gzip
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Retry_Limit         False       # Infinite retry until successful
@@ -8161,7 +8159,7 @@ def process_user(user):
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Json_date_key       _timestamp
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Json_date_format    iso8601
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_User           devops@test.com
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         ROPe50N4BJjovJiT
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        compress            gzip
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Retry_Limit         False
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;
@@ -8893,7 +8891,7 @@ def process_user(user):
 &lt;p&gt;Add a message assistant to the WeChat Work group to get the push message Webhook address, then add it in OpenObserve UI Settings &amp;ndash;&amp;gt; Address &amp;ndash;&amp;gt; Add Address.&lt;/p&gt;
 &lt;h4 id=&#34;alert-rule-configuration&#34;&gt;Alert Rule Configuration&lt;/h4&gt;
 &lt;p&gt;This needs to be determined based on internal R&amp;amp;D team communication, business log matching rules. Daily alerts should only match ERROR level logs. For core orders and risk control processes, phone alerts are recommended:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2025/o2-003.png&#34; alt=&#34;openobserve alert&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2025/o2-003.png&#34; alt=&#34;openobserve alert&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;openobserve-open-source-edition-risks-and-considerations&#34;&gt;OpenObserve Open Source Edition Risks and Considerations&lt;/h2&gt;
 &lt;h3 id=&#34;rbac-permission-control&#34;&gt;RBAC Permission Control&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Open Source Edition Limitations&lt;/strong&gt;:&lt;/p&gt;
@@ -9115,7 +9113,7 @@ def process_user(user):
       <title>Kustomize Private Deployment of Multi-Scenario, Multi-Environment Container Services</title>
       <link>https://wanzi.dev/post/cicd-kustomize-about/</link>
       <pubDate>Sat, 25 Oct 2025 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-kustomize-about/</guid>
       
         <description>&lt;p&gt;I have been using Helm or native kubectl YAML combined with CI and ArgoCD to deploy applications for a long time. Recently, while deploying private services for a major financial client, I found the client&amp;rsquo;s environment to be quite complex, involving multiple countries and multiple sets of environments, such as Test, UAT, and Prod—about thirty environments in total. Modifying values and YAML files every time was exhausting. This time, I plan to use Kustomize to refactor our existing application deployment.&lt;/p&gt;
@@ -10029,9 +10027,9 @@ def process_user(user):
 &lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-13-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-13-3&#34;&gt;3&lt;/a&gt;
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;DB_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;prod_secure_password_123
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;API_KEY&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;prod_api_key_xyz
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;REDIS_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;prod_redis_pass&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;DB_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;API_KEY&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;REDIS_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -10186,8 +10184,8 @@ def process_user(user):
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;- &lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;my-app-secret&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;type&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Opaque&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;literals&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- DB_PASSWORD=prod123&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- API_KEY=xyz789&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- DB_PASSWORD=REDACTED&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- API_KEY=REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -10255,7 +10253,7 @@ def process_user(user):
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;my-app-secret&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;type&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Opaque&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;stringData&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;DB_PASSWORD&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;prod123&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;DB_PASSWORD&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -11138,7 +11136,7 @@ def process_user(user):
       <title>In-depth Comparison of Enterprise Private Cloud Platforms: ZStack vs TStack</title>
       <link>https://wanzi.dev/post/tools-zstack-tstack/</link>
       <pubDate>Sat, 14 Jun 2025 11:00:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-zstack-tstack/</guid>
       
         <description>&lt;p&gt;Comparison between ZStack and TStack (Tencent Cloud Private Cloud)&lt;/p&gt;
@@ -11377,7 +11375,7 @@ def process_user(user):
       <title>Several Ways for Azure AKS Clusters to Access Blob Storage</title>
       <link>https://wanzi.dev/post/devops-azure-blob-connection/</link>
       <pubDate>Fri, 30 May 2025 21:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/devops-azure-blob-connection/</guid>
       
         <description>&lt;p&gt;When working with Azure, Blob Storage is frequently used. This article documents several common approaches for accessing Blob Storage from applications running in production environments:&lt;/p&gt;
@@ -11490,9 +11488,9 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;from&lt;/span&gt; &lt;span style=&#34;color:#0e84b5;font-weight:bold&#34;&gt;azure.storage.blob&lt;/span&gt; &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;import&lt;/span&gt; BlobServiceClient
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Entra ID App Configuration&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;TENANT_ID &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;3c4e99f3-4831-4352-ae86-4d8f59512865&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;CLIENT_ID &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;3357a2b1-9895-484d-8754-42c162f2c9eb&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;CLIENT_SECRET &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;DoB8Q~4Gwl6sdzV_ocfUvXA3BtHYJLgrimwwMcj1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;TENANT_ID &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;CLIENT_ID &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;REDACTED &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Storage Account &amp;amp; File Info&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;ACCOUNT_NAME &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;mdblob001&amp;#34;&lt;/span&gt;
@@ -11504,7 +11502,7 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;credential &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; ClientSecretCredential(
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    tenant_id&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;TENANT_ID,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    client_id&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;CLIENT_ID,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    client_secret&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;CLIENT_SECRET
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    client_secret&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Create Blob Service Client&lt;/span&gt;
@@ -11582,8 +11580,8 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;az aks show --resource-group &lt;span style=&#34;color:#007020&#34;&gt;test&lt;/span&gt; -n md-test-southafrica --query &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;identity&amp;#34;&lt;/span&gt;  &lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# View the system-assigned managed identity&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#666&#34;&gt;{&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;delegatedResources&amp;#34;&lt;/span&gt;: null,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;37e6bf32-b18d-4e3a-9f97-b86d0c9dc2cf&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;tenantId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;3c4e99f3-4831-4352-ae86-4d8f59512865&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;tenantId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;SystemAssigned&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;userAssignedIdentities&amp;#34;&lt;/span&gt;: null
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#666&#34;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
@@ -11655,48 +11653,48 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Get the storage account ID&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;STORAGE_ACCOUNT_ID&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;$(&lt;/span&gt;az storage account show -n mdblob001 -g &lt;span style=&#34;color:#007020&#34;&gt;test&lt;/span&gt; --query id -o tsv&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#bb60d5&#34;&gt;$STORAGE_ACCOUNT_ID&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;/subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Assign the role&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;AKS_PRINCIPAL_ID&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;$(&lt;/span&gt;az aks show --resource-group &lt;span style=&#34;color:#007020&#34;&gt;test&lt;/span&gt; --name md-test-southafrica --query &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;identity.principalId&amp;#34;&lt;/span&gt; --output tsv&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;AKS Principal ID: &lt;/span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;$AKS_PRINCIPAL_ID&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;AKS Principal ID: 37e6bf32-b18d-4e3a-9f97-b86d0c9dc2cf
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;AKS Principal ID: REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;az role assignment create &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --assignee &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;37e6bf32-b18d-4e3a-9f97-b86d0c9dc2cf&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --assignee &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --role &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;Storage Blob Data Contributor&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --scope &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --scope &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Grant permissions to the AKS system-assigned managed identity&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#666&#34;&gt;{&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;condition&amp;#34;&lt;/span&gt;: null,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;conditionVersion&amp;#34;&lt;/span&gt;: null,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;createdBy&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;dc8278a7-78d6-4f6e-971c-8974d0ac4e2f&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;createdBy&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;createdOn&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;2025-02-19T04:31:42.582306+00:00&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;delegatedManagedIdentityResourceId&amp;#34;&lt;/span&gt;: null,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;description&amp;#34;&lt;/span&gt;: null,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001/providers/Microsoft.Authorization/roleAssignments/81f9e7d1-b83c-4c4b-aab0-047fc4fb525f&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;81f9e7d1-b83c-4c4b-aab0-047fc4fb525f&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;37e6bf32-b18d-4e3a-9f97-b86d0c9dc2cf&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalName&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;ad674b19-a3b1-47ed-9463-128289ae5e34&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001/providers/Microsoft.Authorization/roleAssignments/REDACTED&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalName&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalType&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;ServicePrincipal&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;resourceGroup&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;Test&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;roleDefinitionId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;roleDefinitionId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/providers/Microsoft.Authorization/roleDefinitions/REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;roleDefinitionName&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;Storage Blob Data Contributor&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;scope&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;scope&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;Microsoft.Authorization/roleAssignments&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;updatedBy&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;dc8278a7-78d6-4f6e-971c-8974d0ac4e2f&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;updatedBy&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;updatedOn&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;2025-02-19T04:31:42.582306+00:00&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#666&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;az role assignment list &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --scope &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --scope &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --output table
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# List role assignments under the storage account&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Principal                             Role                           Scope
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;--------------------------------------------------------------------------------
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;ad674b19-a3b1-47ed-9463-128289ae5e34  Storage Blob Data Contributor  /subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;REDACTED  Storage Blob Data Contributor  /subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -11729,7 +11727,7 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;credential &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; DefaultAzureCredential()
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;blob_service_client &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; BlobServiceClient(
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    account_url&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;https://mdblob001.blob.core.windows.net&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    account_url&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;https://service.example.com&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    credential&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;credential
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
@@ -11774,15 +11772,15 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;az group create -n rg-aks-wi -l &lt;span style=&#34;color:#007020&#34;&gt;test&lt;/span&gt;  &lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Create a resource group; skip if it already exists&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;az identity create --name MD-Blob-Identity --resource-group &lt;span style=&#34;color:#007020&#34;&gt;test&lt;/span&gt;  &lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Create a user-assigned managed identity&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#666&#34;&gt;{&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;clientId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;7d9b65f6-959d-4a74-ab3f-67d16adc8c37&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourcegroups/test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/MD-Blob-Identity&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;clientId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/resourcegroups/test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/MD-Blob-Identity&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;location&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;southafricanorth&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;MD-Blob-Identity&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;bdd58864-063f-451d-b352-2dded3582b36&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;principalId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;resourceGroup&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;test&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;systemData&amp;#34;&lt;/span&gt;: null,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;tags&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#666&#34;&gt;{}&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;tenantId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;3c4e99f3-4831-4352-ae86-4d8f59512865&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;tenantId&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;REDACTED&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;Microsoft.ManagedIdentity/userAssignedIdentities&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#666&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
@@ -11811,7 +11809,7 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;STORAGE_ACCOUNT_ID&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;$(&lt;/span&gt;az storage account show -n mdblob001 -g &lt;span style=&#34;color:#007020&#34;&gt;test&lt;/span&gt; --query id -o tsv&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#bb60d5&#34;&gt;$STORAGE_ACCOUNT_ID&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;/subscriptions/REDACTED/resourceGroups/Test/providers/Microsoft.Storage/storageAccounts/mdblob001
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;az role assignment create &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --role &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;Storage Blob Data Contributor&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  --assignee &lt;span style=&#34;color:#bb60d5&#34;&gt;$USER_ASSIGNED_PRINCIPAL_ID&lt;/span&gt; &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
@@ -11888,8 +11886,8 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;audiences&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#666&#34;&gt;[&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;api://AzureADTokenExchange&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#666&#34;&gt;]&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/cdab1cd0-0556-41bc-8905-33ce907e818a/resourcegroups/test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/MD-Blob-Identity/federatedIdentityCredentials/my-fed-cred&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;issuer&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;https://oidc.prod-aks.azure.com/3c4e99f3-4831-4352-ae86-4d8f59512865/&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/subscriptions/REDACTED/resourcegroups/test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/MD-Blob-Identity/federatedIdentityCredentials/my-fed-cred&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;issuer&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;https://oidc.prod-aks.azure.com/REDACTED/&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;name&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;my-fed-cred&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;resourceGroup&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;test&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;subject&amp;#34;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;system:serviceaccount:demo:md-blob-sa&amp;#34;&lt;/span&gt;,
@@ -12003,7 +12001,7 @@ Client Secret (expires after a set period—manual renewal required)&lt;/code&gt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;import&lt;/span&gt; &lt;span style=&#34;color:#0e84b5;font-weight:bold&#34;&gt;os&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;account &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;mdblob001&amp;#39;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;url &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;f&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;https://mdblob001.blob.core.windows.net&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;url &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;f&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;https://service.example.com&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;client &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; BlobServiceClient(account_url&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;url, credential&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;DefaultAzureCredential())
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;print&lt;/span&gt;(&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;Containers:&amp;#39;&lt;/span&gt;, [c&lt;span style=&#34;color:#666&#34;&gt;.&lt;/span&gt;name &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;for&lt;/span&gt; c &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;in&lt;/span&gt; client&lt;span style=&#34;color:#666&#34;&gt;.&lt;/span&gt;list_containers()])
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;&lt;/span&gt;
@@ -12032,7 +12030,7 @@ kubectl logs blob-client # The application can successfully list the Blob Storag
       <title>Self-hosted Enterprise-grade VPN Network with Headscale</title>
       <link>https://wanzi.dev/post/linux-headscale-tailscale-vpn/</link>
       <pubDate>Sat, 11 Jan 2025 10:00:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/linux-headscale-tailscale-vpn/</guid>
       
         <description>&lt;h2 id=&#34;project-background&#34;&gt;Project Background&lt;/h2&gt;
@@ -12188,7 +12186,7 @@ kubectl logs blob-client # The application can successfully list the Blob Storag
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Server URL&lt;/span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;server_url&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;https://headscale.wnote.com:443&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;server_url&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;https://service.example.com:443&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Listen address&lt;/span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;listen_addr&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;0.0.0.0&lt;/span&gt;:&lt;span style=&#34;color:#40a070&#34;&gt;8080&lt;/span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
@@ -12561,7 +12559,7 @@ tailscale debug derp headscale # Test connectivity with a specific DERP server&l
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-nginx&#34; data-lang=&#34;nginx&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;server&lt;/span&gt; {
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;listen&lt;/span&gt; &lt;span style=&#34;color:#40a070&#34;&gt;443&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;ssl&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;http2&lt;/span&gt;;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;server_name&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;headscale.wnote.com&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;server_name&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;service.example.com&lt;/span&gt;;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;ssl_certificate&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;/etc/ssl/certs/headscale.crt&lt;/span&gt;;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;ssl_certificate_key&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;/etc/ssl/private/headscale.key&lt;/span&gt;;
@@ -12690,7 +12688,7 @@ tailscale debug derp headscale # Test connectivity with a specific DERP server&l
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo headscale apikeys create -e 8760h -o api-key.txt
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Client registration (replace YOUR_AUTH_KEY)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tailscale up --login-server&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;https://headscale.wnote.com &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tailscale up --login-server&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;https://service.example.com &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                  --auth-key&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;YOUR_AUTH_KEY &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                  --advertise-routes&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;10.0.0.0/24,192.168.1.0/24 &lt;span style=&#34;color:#4070a0;font-weight:bold&#34;&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                  --advertise-exit-node
@@ -12703,7 +12701,7 @@ tailscale debug derp headscale # Test connectivity with a specific DERP server&l
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo headscale namespaces create default
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 3. Execute registration on client and get URL&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tailscale up --login-server&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;https://headscale.wnote.com
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo tailscale up --login-server&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;https://service.example.com
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 4. Approve registration on server&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;sudo headscale nodes register -u user@example.com -n &amp;lt;NodeName&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
@@ -13073,7 +13071,7 @@ If official DERP is completely disabled (urls: []) and there is only one self-ho
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Certificate Requirements&lt;/strong&gt;
-Embedded DERP relies on Headscale&amp;rsquo;s HTTPS service, so your domain &lt;code&gt;headscale.wnote.com&lt;/code&gt; must have a valid SSL certificate.&lt;/p&gt;
+Embedded DERP relies on Headscale&amp;rsquo;s HTTPS service, so your domain &lt;code&gt;service.example.com&lt;/code&gt; must have a valid SSL certificate.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h2 id=&#34;troubleshooting&#34;&gt;Troubleshooting&lt;/h2&gt;
@@ -13200,7 +13198,7 @@ Embedded DERP relies on Headscale&amp;rsquo;s HTTPS service, so your domain &lt;
       <title>Building an Enterprise-Grade VPN Network with WireGuard</title>
       <link>https://wanzi.dev/post/tools-wireguard-about/</link>
       <pubDate>Fri, 10 Jan 2025 14:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-wireguard-about/</guid>
       
         <description>&lt;h2 id=&#34;introduction-to-wireguard&#34;&gt;Introduction to WireGuard&lt;/h2&gt;
@@ -13353,7 +13351,7 @@ sudo firewall-cmd --reload
   -e WG_HOST=your.domain.com \
   -e WG_PORT=51820 \
   -e WG_DEFAULT_ADDRESS=10.100.0.x \
-  -e PASSWORD=your_admin_password \
+  -e PASSWORD=REDACTED \
   -v ～/.wg-easy:/etc/wireguard \
   -p 51821:51821 \
   -p 51820:51820/udp \
@@ -13405,7 +13403,7 @@ sudo firewall-cmd --reload
       <title>Getting Started with Github Actions</title>
       <link>https://wanzi.dev/post/cicd-github-actions/</link>
       <pubDate>Fri, 01 Nov 2024 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-github-actions/</guid>
       
         <description>&lt;h2 id=&#34;what-is-github-action&#34;&gt;What is Github Action?&lt;/h2&gt;
@@ -13446,7 +13444,7 @@ sudo firewall-cmd --reload
 &lt;/ul&gt;
 &lt;h2 id=&#34;github-actions-components&#34;&gt;Github Actions Components&lt;/h2&gt;
 &lt;h3 id=&#34;1-workflow&#34;&gt;1. workflow&lt;/h3&gt;
-&lt;p&gt;From the literal meaning, we can see that workflow is a kind of work flow, and here it is mainly used to configure the CICD automation process of github actions. It is usually defined using yaml files. After the definition is completed, the workflow can be triggered automatically or manually.&lt;/p&gt;
+&lt;p&gt;From the literal meaning, we can see that workflow is a kind of work flow, and here it is mainly used to configure the CICD automation process of github actions. It is usually defined using yaml REDACTED After the definition is completed, the workflow can be triggered automatically or manually.&lt;/p&gt;
 &lt;p&gt;The working directory of workflow is generally under the .github/workflow directory of the repository. A repository can have multiple workflows, and each workflow can perform a different set of tasks. The tasks here are also commonly referred to as job tasks. For example:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -13631,7 +13629,7 @@ sudo firewall-cmd --reload
 &lt;/div&gt;
 &lt;p&gt;In this example, job1 must be successfully completed before job2 starts, and job3 waits for job1 and job2 to complete.&lt;/p&gt;
 &lt;h3 id=&#34;4-actions&#34;&gt;4. Actions&lt;/h3&gt;
-&lt;p&gt;Action is a custom application on Github that is used to perform complex but often repeated tasks. Using actions helps reduce the amount of repetitive code you write in your workflow files.&lt;/p&gt;
+&lt;p&gt;Action is a custom application on Github that is used to perform complex but often repeated tasks. Using actions helps reduce the amount of repetitive code you write in your workflow REDACTED&lt;/p&gt;
 &lt;p&gt;Actions can pull your Git repository from GitHub, set up the correct toolchain for your build environment, or set up authentication for your cloud provider.&lt;/p&gt;
 &lt;p&gt;Generally defined by the keyword uses, such as using the official: actions/checkout@v4&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -14926,14 +14924,14 @@ The specific steps include: Checking out code, use AccessKey to log in to ACR, b
       <title>Deploy static files to a cloud server via SSH using GitHub Actions</title>
       <link>https://wanzi.dev/post/cicd-github-actions-ssh/</link>
       <pubDate>Wed, 30 Oct 2024 21:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-github-actions-ssh/</guid>
       
         <description>&lt;p&gt;Previously, we used GitHub Actions to configure automated deployment for Hugo. Today, I&amp;rsquo;ll mainly document how to set up deployment to Tencent Cloud via SSH using GitHub Actions.&lt;/p&gt;
-&lt;p&gt;Since wnote.com uses DNS-based intelligent routing—serving GitHub Pages for overseas users and a containerized environment on a Tencent Cloud host for users in mainland China—it&amp;rsquo;s necessary to integrate GitHub Actions with Tencent Cloud.&lt;/p&gt;
+&lt;p&gt;Since wanzi.dev uses DNS-based intelligent routing—serving GitHub Pages for overseas users and a containerized environment on a Tencent Cloud host for users in mainland China—it&amp;rsquo;s necessary to integrate GitHub Actions with Tencent Cloud.&lt;/p&gt;
 &lt;p&gt;Configuring Secrets
 Here, we primarily configure the SSH-related credentials for Tencent Cloud:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/github-action-ssh.png&#34; alt=&#34;github-action secrets&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;We configure the following secrets:&lt;/p&gt;
 &lt;h2 id=&#34;adding-tencent-cloud-deployment-to-the-workflow-configuration-file&#34;&gt;Adding Tencent Cloud Deployment to the Workflow Configuration File&lt;/h2&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -15090,7 +15088,7 @@ Here, we primarily configure the SSH-related credentials for Tencent Cloud:&lt;/
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;        &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;run&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;|&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;          hugo \
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;            --minify \
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;            --baseURL &amp;#34;https://wnote.com/&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;            --baseURL &amp;#34;https://wanzi.dev/&amp;#34;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;            #--baseURL &amp;#34;${{ steps.pages.outputs.base_url }}/&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- &lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Upload artifact&lt;span style=&#34;color:#bbb&#34;&gt;
@@ -15105,7 +15103,7 @@ Here, we primarily configure the SSH-related credentials for Tencent Cloud:&lt;/
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;          &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;external_repository&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;wzdushu/wzdushu.github.io&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;          &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;publish_dir&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;./public&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;          &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;publish_branch&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;master&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;          &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;cname&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;wnote.com&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;          &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;cname&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;wanzi.dev&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;          &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;commit_message&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;${{ github.event.head_commit.message }}&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- &lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Deploy to Tencent Cloud&lt;span style=&#34;color:#bbb&#34;&gt;
@@ -15130,7 +15128,7 @@ Here, we primarily configure the SSH-related credentials for Tencent Cloud:&lt;/
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/cicd-github-deploy-tencent.png&#34; alt=&#34;github-action secrets&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/cicd-github-deploy-tencent.png&#34; alt=&#34;github-action secrets&#34;&gt;&lt;/p&gt;
 &lt;p&gt;At this point, the GitHub Actions workflow for deploying to Tencent Cloud via SSH is complete.&lt;/p&gt;
 </description>
       
@@ -15140,7 +15138,7 @@ Here, we primarily configure the SSH-related credentials for Tencent Cloud:&lt;/
       <title>Github Actions automatically deploys hugo to Github Pages</title>
       <link>https://wanzi.dev/post/cicd-github-actions-hugo/</link>
       <pubDate>Thu, 17 Oct 2024 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-github-actions-hugo/</guid>
       
         <description>&lt;h2 id=&#34;preface&#34;&gt;Preface&lt;/h2&gt;
@@ -15187,7 +15185,7 @@ Here, we primarily configure the SSH-related credentials for Tencent Cloud:&lt;/
 &lt;p&gt;Public repository wzdushu/wzdushu.github.io configures Deploy keys and sets the content of gh-pages-wzdushu.pub.&lt;/p&gt;
 &lt;p&gt;Create a secret in a private repository, specify the name: ACTIONS_DEPLOY_KEY
 The content is gh-pages-wzdushu&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/git-001.png&#34; alt=&#34;github-actions-deploy-key&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&#34;github-actions-configuration&#34;&gt;Github Actions configuration&lt;/h2&gt;
 &lt;p&gt;Create a workflow in a private repository, my path here is: .github/workflows/cicd.yml, edit this file as follows:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -15214,7 +15212,7 @@ id-token: write
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued. # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete. concurrency: group: &amp;#34;pages&amp;#34; cancel-in-progress: false # Default to bash defaults: run: shell: bash jobs: # Build job and Deploy hugo to pages build-deploy: runs-on: ubuntu-latest env: HUGO_VERSION: 0.121.0 steps: - name: Install Hugo CLI run: | wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \ &amp;amp;&amp;amp; sudo dpkg -i ${{ runner.temp }}/hugo.deb - name: Install Dart Sass run: sudo snap install dart-sass - name: Checkout uses: actions/checkout@v4 with: submodules: recursive - name: Build with Hugo env: HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache HUGO_ENVIRONMENT: production run: | hugo \ --minify \ --baseURL &amp;#34;${{ steps.pages.outputs .base_url }}/&amp;#34; - name: Upload artifact uses: actions/upload-pages-artifact@v2 with: path: ./public - name: Deploy to GitHub Pages uses: peaceiris/actions-gh-pages@v4 with: deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }} external_repository: wzdushu/wzdushu.github.io
 publish_dir: ./public
 publish_branch: master
-cname: wnote.com
+cname: wanzi.dev
 commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;on There are three triggering methods here:&lt;/p&gt;
@@ -15228,7 +15226,7 @@ commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;For other configurations, please refer to the official documentation of github actions, and will not be explained one by one.&lt;/p&gt;
 &lt;h2 id=&#34;execute-deployment&#34;&gt;Execute deployment&lt;/h2&gt;
 &lt;p&gt;Later, we happily submitted the article to Github as usual, triggered GitHub Actions to generate static files and pushed them to GitHub Pages, and spent the rest of the time drinking a cup of coffee and waiting for it to finish its work.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/git-002.png&#34; alt=&#34;github-action-cicd&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/git-002.png&#34; alt=&#34;github-action-cicd&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Summary: The function of Github actions to automatically deploy is not limited to deploying static pages today. For actual projects and production environments, applications are often deployed to k8s clusters or some other PAAS platforms, such as Alibaba Cloud ACK, AWS&amp;rsquo;s EKS, Azure
 &amp;rsquo;s AKS, etc. Of course, Github Actions also has other functions similar to Jenkins or Gitlab CI.&lt;/p&gt;
 </description>
@@ -15239,7 +15237,7 @@ commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
       <title>One Week to CKA: Experience Sharing</title>
       <link>https://wanzi.dev/post/kubernetes-cka-2024/</link>
       <pubDate>Mon, 19 Aug 2024 10:10:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/kubernetes-cka-2024/</guid>
       
         <description>&lt;p&gt;I&amp;rsquo;ve long wanted to obtain a cloud-native &amp;amp; k8s related certification, and the sooner the better. Due to work, I kept postponing it until this year, and I watched its price increase twice (which is a bit painful to mention).&lt;/p&gt;
@@ -15413,7 +15411,7 @@ For individuals, obtaining a CKA certification is an important indicator of thei
 &lt;/div&gt;
 &lt;h2 id=&#34;cka-exam-summary&#34;&gt;CKA Exam Summary&lt;/h2&gt;
 &lt;p&gt;Finally, here is a CKA certificate to wrap things up:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/cka-2024.png&#34; alt=&#34;CKA&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Overall, the CKA certification exam is moderately difficult. I believe that practical Kubernetes skills are crucial, especially for DevOps engineers.&lt;/p&gt;
 &lt;p&gt;To achieve a high score, there are no shortcuts—just absorb the knowledge points listed above, practice a lot, and get hands-on experience.&lt;/p&gt;
 &lt;p&gt;Lastly, I want to say that the exam is just a formality. The goal is to prove your proficiency in k8s and ultimately apply these skills in your actual work.&lt;/p&gt;
@@ -15425,7 +15423,7 @@ For individuals, obtaining a CKA certification is an important indicator of thei
       <title>Open Source WAF Security Protection Solution</title>
       <link>https://wanzi.dev/post/tools-safeline-waf/</link>
       <pubDate>Sun, 16 Jun 2024 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-safeline-waf/</guid>
       
         <description>&lt;p&gt;Recently, after adding a CDN to the website, there have been a lot of junk requests in the early morning, some are scans, some have large model UserAgents, and some are black spiders.&lt;/p&gt;
@@ -15526,7 +15524,7 @@ For individuals, obtaining a CKA certification is an important indicator of thei
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;SAFELINE_DIR&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;/opt/safeline
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;IMAGE_TAG&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;latest
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;MGT_PORT&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;9443&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;POSTGRES_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;Pgssf201Waf
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;POSTGRES_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;SUBNET_PREFIX&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;172.22.222
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;IMAGE_PREFIX&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;chaitin&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -15613,26 +15611,26 @@ For individuals, obtaining a CKA certification is an important indicator of thei
 &lt;h2 id=&#34;3-website-configuration&#34;&gt;3. Website Configuration&lt;/h2&gt;
 &lt;h3 id=&#34;ssl-certificate-configuration&#34;&gt;SSL Certificate Configuration:&lt;/h3&gt;
 &lt;p&gt;Supports both custom uploading of certificates and applying for free certificates.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1002.png&#34; alt=&#34;Add Certificate&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h3 id=&#34;add-site&#34;&gt;Add Site:&lt;/h3&gt;
 &lt;p&gt;Add a site. By default, CAPTCHA, identity verification, and dynamic protection are already enabled. Note that when adding upstream servers, the origin configuration is somewhat vague, such as the origin port and protocol.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1001.png&#34; alt=&#34;Add Site&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1001.png&#34; alt=&#34;Add Site&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;proxy-configuration&#34;&gt;Proxy Configuration:&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1003.png&#34; alt=&#34;Proxy Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1003.png&#34; alt=&#34;Proxy Configuration&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;security-protection-settings&#34;&gt;Security Protection Settings:&lt;/h3&gt;
 &lt;p&gt;Here, you mainly configure rate limits (similar to Nginx limit), custom rules (based on HTTP header information), and semantic analysis (related to injections).&lt;/p&gt;
 &lt;p&gt;Rate Limiting: The underlying logic is similar to Nginx&amp;rsquo;s &lt;code&gt;limit_req&lt;/code&gt;, &lt;code&gt;limit_conn&lt;/code&gt;, and &lt;code&gt;limit_rate&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1004.png&#34; alt=&#34;Rate Limiting&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1004.png&#34; alt=&#34;Rate Limiting&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Custom Rules: Mainly based on HTTP header information to set policies, similar to common CDN access control, but this feature is more flexible.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1005.png&#34; alt=&#34;Custom Rule 1&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1007.png&#34; alt=&#34;Custom Rule 2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1005.png&#34; alt=&#34;Custom Rule 1&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1007.png&#34; alt=&#34;Custom Rule 2&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Semantic Analysis: Mainly for identifying various injections and bot detection.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1006.png&#34; alt=&#34;Semantic Analysis&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1006.png&#34; alt=&#34;Semantic Analysis&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;4-summary&#34;&gt;4. Summary&lt;/h2&gt;
 &lt;p&gt;After two days of testing, Leichi basically meets the needs of my small site, but it also has many areas where it falls short.&lt;/p&gt;
 &lt;p&gt;For example: Free certificate application does not support wildcard domains, and the origin server protocol is vague.&lt;/p&gt;
 &lt;p&gt;Finally, here is a screenshot of the Leichi backend homepage.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/safeline1008.png&#34; alt=&#34;Leichi Backend Homepage&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/safeline1008.png&#34; alt=&#34;Leichi Backend Homepage&#34;&gt;&lt;/p&gt;
 &lt;p&gt;References:
 &lt;a href=&#34;https://docs.waf-ce.chaitin.cn/zh/home&#34;&gt;https://docs.waf-ce.chaitin.cn/zh/home&lt;/a&gt;&lt;/p&gt;
 </description>
@@ -15643,7 +15641,7 @@ For individuals, obtaining a CKA certification is an important indicator of thei
       <title>Using ollama and open-webui to Play with Open-Source Large Models</title>
       <link>https://wanzi.dev/post/ai-ollama-open-webui/</link>
       <pubDate>Tue, 30 Apr 2024 18:10:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-ollama-open-webui/</guid>
       
         <description>&lt;p&gt;I have been using large models for over a year now, starting from the initial ChatGPT 3.5/4 to the current domestic and open-source models, which are becoming increasingly powerful, such as Llama and SD. Today, I will introduce two tools that I have been using for a long time: Ollama and Open-WebUI.&lt;/p&gt;
@@ -16154,7 +16152,6 @@ For individuals, obtaining a CKA certification is an important indicator of thei
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Access &lt;a href=&#34;https://xxx.xxx.xxx.xxx:8080/&#34;&gt;https://xxx.xxx.xxx.xxx:8080/&lt;/a&gt; and register a management account to start using it.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/model001.png&#34; alt=&#34;model001.png&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;summary&#34;&gt;Summary&lt;/h2&gt;
 &lt;p&gt;The combination of Ollama and Open-WebUI brings many advantages. First, through an intuitive UI, even non-technical users can easily set up and train deep learning platforms and models. Second, Open-WebUI provides Ollama with rich features such as data visualization and model performance monitoring, making it easier for users to understand the training status and performance of the models. Finally, the open-source nature of Ollama and Open-WebUI allows users to customize and extend them according to their needs.&lt;/p&gt;
 </description>

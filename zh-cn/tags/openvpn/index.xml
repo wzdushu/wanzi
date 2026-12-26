@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Openvpn on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Openvpn on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/openvpn/</link>
-    <description>Recent content in Openvpn on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Openvpn on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Fri, 10 Jan 2025 14:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>WireGuard构建企业级VPN网络</title>
       <link>https://wanzi.dev/zh-cn/post/tools-wireguard-about/</link>
       <pubDate>Fri, 10 Jan 2025 14:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/tools-wireguard-about/</guid>
       
         <description>&lt;h2 id=&#34;wireguard介绍&#34;&gt;WireGuard介绍&lt;/h2&gt;
@@ -171,7 +169,7 @@ sudo firewall-cmd --reload
   -e WG_HOST=your.domain.com \
   -e WG_PORT=51820 \
   -e WG_DEFAULT_ADDRESS=10.100.0.x \
-  -e PASSWORD=your_admin_password \
+  -e PASSWORD=REDACTED \
   -v ～/.wg-easy:/etc/wireguard \
   -p 51821:51821 \
   -p 51820:51820/udp \

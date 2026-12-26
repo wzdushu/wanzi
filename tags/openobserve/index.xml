@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Openobserve on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Openobserve on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/openobserve/</link>
-    <description>Recent content in Openobserve on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Openobserve on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Wed, 12 Nov 2025 09:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Building an Enterprise Logging Platform with OpenObserve and Fluent Bit</title>
       <link>https://wanzi.dev/post/devops-logging-openobserve-fluentbit/</link>
       <pubDate>Wed, 12 Nov 2025 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/devops-logging-openobserve-fluentbit/</guid>
       
         <description>&lt;h2 id=&#34;platform-architecture&#34;&gt;Platform Architecture&lt;/h2&gt;
@@ -1051,7 +1049,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Json_date_format    iso8601
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_User           ops@test.com
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         ROPe50N4BJjovJiT 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         REDACTED 
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        compress            gzip
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Retry_Limit         False       # Infinite retry until successful
@@ -1070,7 +1068,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Json_date_key       _timestamp
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Json_date_format    iso8601
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_User           devops@test.com
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         ROPe50N4BJjovJiT
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        HTTP_Passwd         REDACTED
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        compress            gzip
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;        Retry_Limit         False
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;
@@ -1802,7 +1800,7 @@
 &lt;p&gt;Add a message assistant to the WeChat Work group to get the push message Webhook address, then add it in OpenObserve UI Settings &amp;ndash;&amp;gt; Address &amp;ndash;&amp;gt; Add Address.&lt;/p&gt;
 &lt;h4 id=&#34;alert-rule-configuration&#34;&gt;Alert Rule Configuration&lt;/h4&gt;
 &lt;p&gt;This needs to be determined based on internal R&amp;amp;D team communication, business log matching rules. Daily alerts should only match ERROR level logs. For core orders and risk control processes, phone alerts are recommended:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2025/o2-003.png&#34; alt=&#34;openobserve alert&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2025/o2-003.png&#34; alt=&#34;openobserve alert&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;openobserve-open-source-edition-risks-and-considerations&#34;&gt;OpenObserve Open Source Edition Risks and Considerations&lt;/h2&gt;
 &lt;h3 id=&#34;rbac-permission-control&#34;&gt;RBAC Permission Control&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Open Source Edition Limitations&lt;/strong&gt;:&lt;/p&gt;

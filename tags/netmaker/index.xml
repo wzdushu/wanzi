@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Netmaker on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Netmaker on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/netmaker/</link>
-    <description>Recent content in Netmaker on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Netmaker on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Fri, 10 Jan 2025 14:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Building an Enterprise-Grade VPN Network with WireGuard</title>
       <link>https://wanzi.dev/post/tools-wireguard-about/</link>
       <pubDate>Fri, 10 Jan 2025 14:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-wireguard-about/</guid>
       
         <description>&lt;h2 id=&#34;introduction-to-wireguard&#34;&gt;Introduction to WireGuard&lt;/h2&gt;
@@ -171,7 +169,7 @@ sudo firewall-cmd --reload
   -e WG_HOST=your.domain.com \
   -e WG_PORT=51820 \
   -e WG_DEFAULT_ADDRESS=10.100.0.x \
-  -e PASSWORD=your_admin_password \
+  -e PASSWORD=REDACTED \
   -v ～/.wg-easy:/etc/wireguard \
   -p 51821:51821 \
   -p 51820:51820/udp \

@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Helm on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Helm on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/helm/</link>
-    <description>Recent content in Helm on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Helm on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Wed, 22 Mar 2023 18:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Customize Jenkins Agent Integration with Docker and kubectl Tools</title>
       <link>https://wanzi.dev/post/cicd-jenkins-agent-docker-kubectl-helm/</link>
       <pubDate>Wed, 22 Mar 2023 18:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-jenkins-agent-docker-kubectl-helm/</guid>
       
         <description>&lt;p&gt;Since the official Jenkins agent image does not include the tools we need—such as Helm, kubectl, curl, and ArgoCD—during Jenkins builds, we must integrate these tools ourselves.&lt;/p&gt;

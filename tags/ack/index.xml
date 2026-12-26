@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Ack on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Ack on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/ack/</link>
-    <description>Recent content in Ack on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Ack on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Fri, 01 Nov 2024 17:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Getting Started with Github Actions</title>
       <link>https://wanzi.dev/post/cicd-github-actions/</link>
       <pubDate>Fri, 01 Nov 2024 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-github-actions/</guid>
       
         <description>&lt;h2 id=&#34;what-is-github-action&#34;&gt;What is Github Action?&lt;/h2&gt;
@@ -59,7 +57,7 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;github-actions-components&#34;&gt;Github Actions Components&lt;/h2&gt;
 &lt;h3 id=&#34;1-workflow&#34;&gt;1. workflow&lt;/h3&gt;
-&lt;p&gt;From the literal meaning, we can see that workflow is a kind of work flow, and here it is mainly used to configure the CICD automation process of github actions. It is usually defined using yaml files. After the definition is completed, the workflow can be triggered automatically or manually.&lt;/p&gt;
+&lt;p&gt;From the literal meaning, we can see that workflow is a kind of work flow, and here it is mainly used to configure the CICD automation process of github actions. It is usually defined using yaml REDACTED After the definition is completed, the workflow can be triggered automatically or manually.&lt;/p&gt;
 &lt;p&gt;The working directory of workflow is generally under the .github/workflow directory of the repository. A repository can have multiple workflows, and each workflow can perform a different set of tasks. The tasks here are also commonly referred to as job tasks. For example:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -244,7 +242,7 @@
 &lt;/div&gt;
 &lt;p&gt;In this example, job1 must be successfully completed before job2 starts, and job3 waits for job1 and job2 to complete.&lt;/p&gt;
 &lt;h3 id=&#34;4-actions&#34;&gt;4. Actions&lt;/h3&gt;
-&lt;p&gt;Action is a custom application on Github that is used to perform complex but often repeated tasks. Using actions helps reduce the amount of repetitive code you write in your workflow files.&lt;/p&gt;
+&lt;p&gt;Action is a custom application on Github that is used to perform complex but often repeated tasks. Using actions helps reduce the amount of repetitive code you write in your workflow REDACTED&lt;/p&gt;
 &lt;p&gt;Actions can pull your Git repository from GitHub, set up the correct toolchain for your build environment, or set up authentication for your cloud provider.&lt;/p&gt;
 &lt;p&gt;Generally defined by the keyword uses, such as using the official: actions/checkout@v4&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;

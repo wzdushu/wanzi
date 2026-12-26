@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Hugo on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Hugo on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/hugo/</link>
-    <description>Recent content in Hugo on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Hugo on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Thu, 17 Oct 2024 17:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Github Actions自动化部署hugo到Github Pages</title>
       <link>https://wanzi.dev/zh-cn/post/cicd-github-actions-hugo/</link>
       <pubDate>Thu, 17 Oct 2024 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/cicd-github-actions-hugo/</guid>
       
         <description>&lt;h2 id=&#34;前言&#34;&gt;前言&lt;/h2&gt;
@@ -67,7 +65,7 @@
 &lt;p&gt;公有仓库wzdushu/wzdushu.github.io配置Deploy keys设置gh-pages-wzdushu.pub内容。&lt;/p&gt;
 &lt;p&gt;私有仓库创建secret,指定名称为：ACTIONS_DEPLOY_KEY
 内容为gh-pages-wzdushu&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/git-001.png&#34; alt=&#34;github-actions-deploy-key&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;截图已隐藏，以保护敏感信息。&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&#34;github-actions配置&#34;&gt;Github Actions配置&lt;/h2&gt;
 &lt;p&gt;私有仓库创建workflow，我这里路径为：.github/workflows/cicd.yml，编辑这个文件内容如下：&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -143,7 +141,7 @@ jobs:
           external_repository: wzdushu/wzdushu.github.io
           publish_dir: ./public
           publish_branch: master
-          cname: wnote.com
+          cname: wanzi.dev
           commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;on 这里有三种触发方式：&lt;/p&gt;
@@ -157,7 +155,7 @@ jobs:
 &lt;p&gt;其他配置可以参考github actions官方文档，不再一一说明。&lt;/p&gt;
 &lt;h2 id=&#34;执行部署&#34;&gt;执行部署&lt;/h2&gt;
 &lt;p&gt;后面，我们就开心的像往常一样，写完文章提交到Github上，通过触发GitHub Actions 执行生成静态文件推送到GitHub Pages，剩下的时间就喝一杯咖啡让等它干完活了。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/git-002.png&#34; alt=&#34;github-action-cicd&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/git-002.png&#34; alt=&#34;github-action-cicd&#34;&gt;&lt;/p&gt;
 &lt;p&gt;总结：对于Github actions自动化部署的功能，不仅仅局限于今天用来部署静态页面，对于实际项目和生产环境中，往往会将应用部署到k8s集群或者一些其他PAAS平台，比如阿里云ACK、AWS的EKS、Azure
 的AKS等等，当然类似Jenkins或者Gitlab CI的其他功能，Github Actions也是一点不少。&lt;/p&gt;
 </description>
@@ -168,7 +166,7 @@ jobs:
       <title>Hugo&#43;Github搭建个人博客</title>
       <link>https://wanzi.dev/zh-cn/post/tools-hugo-github-blog/</link>
       <pubDate>Tue, 10 Mar 2020 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/tools-hugo-github-blog/</guid>
       
         <description>&lt;h1 id=&#34;hugo介绍&#34;&gt;Hugo介绍&lt;/h1&gt;
@@ -314,14 +312,14 @@ jobs:
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;cd&lt;/span&gt; wanzi/public
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git init 
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git remote add origin https://github.com/iwz2099/wanzi
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;wnote.com&amp;#34;&lt;/span&gt; &amp;gt; CNAME
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;wanzi.dev&amp;#34;&lt;/span&gt; &amp;gt; CNAME
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git  add -A
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git commit -m &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;initialization&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git push -u origin master&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;如果使用个人域名,只需要在github仓库下创建CNAME文件写入自己的域名即可，这样访问wnote.com就可以访问自己博客了。&lt;/p&gt;
+&lt;p&gt;如果使用个人域名,只需要在github仓库下创建CNAME文件写入自己的域名即可，这样访问wanzi.dev就可以访问自己博客了。&lt;/p&gt;
 </description>
       
     </item>

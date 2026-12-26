@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Claude Code on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Claude Code on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/claude-code/</link>
-    <description>Recent content in Claude Code on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Claude Code on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Wed, 25 Feb 2026 10:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>What is SDD? Why is it needed in AI programming tools?</title>
       <link>https://wanzi.dev/post/ai-sdd/</link>
       <pubDate>Wed, 25 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd/</guid>
       
         <description>&lt;p&gt;With the rising popularity of AI programming tools, a crucial concept is reshaping how we collaborate with AI to write code—SDD (Specification-Driven Development). This article will delve into the core philosophy of SDD and why mainstream AI programming tools are choosing to support the SDD model.&lt;/p&gt;
@@ -115,7 +113,7 @@
 
 ## Interface Specification
 - POST /api/v1/auth/login
-- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: string }
+- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: REDACTED }
 - Response: { &amp;#34;token&amp;#34;: string, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ## Error Handling
@@ -503,11 +501,11 @@
 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;### Login Success Example
-Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;correct_password&amp;#34; }
-Output: { &amp;#34;token&amp;#34;: &amp;#34;eyJhbGciOiJIUzI1NiIs...&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
+Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
+Output: { &amp;#34;token&amp;#34;: &amp;#34;REDACTED&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ### Password Error Example
-Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;wrong_password&amp;#34; }
+Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
 Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &amp;#34;message&amp;#34;: &amp;#34;用户名或密码错误&amp;#34; }&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;3. Define Clear Acceptance Criteria&lt;/strong&gt;&lt;/p&gt;
@@ -621,7 +619,7 @@ Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &a
       <title>Best Practices for Using Claude Code</title>
       <link>https://wanzi.dev/post/ai-claude-code-about/</link>
       <pubDate>Thu, 05 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-claude-code-about/</guid>
       
         <description>&lt;p&gt;Claude Code is the official AI coding tool launched by Anthropic. It can read codebases, edit files, run commands, and integrate with development tools. It excels in complex reasoning and code understanding, making it one of the most powerful AI coding tools available today.&lt;/p&gt;

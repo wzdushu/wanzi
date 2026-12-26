@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Argocd on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Argocd on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/argocd/</link>
-    <description>Recent content in Argocd on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Argocd on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sat, 25 Oct 2025 10:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Kustomize Private Deployment of Multi-Scenario, Multi-Environment Container Services</title>
       <link>https://wanzi.dev/post/cicd-kustomize-about/</link>
       <pubDate>Sat, 25 Oct 2025 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-kustomize-about/</guid>
       
         <description>&lt;p&gt;I have been using Helm or native kubectl YAML combined with CI and ArgoCD to deploy applications for a long time. Recently, while deploying private services for a major financial client, I found the client&amp;rsquo;s environment to be quite complex, involving multiple countries and multiple sets of environments, such as Test, UAT, and Prod—about thirty environments in total. Modifying values and YAML files every time was exhausting. This time, I plan to use Kustomize to refactor our existing application deployment.&lt;/p&gt;
@@ -932,9 +930,9 @@
 &lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-13-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-13-3&#34;&gt;3&lt;/a&gt;
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;DB_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;prod_secure_password_123
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;API_KEY&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;prod_api_key_xyz
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;REDIS_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;prod_redis_pass&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;DB_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;API_KEY&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bb60d5&#34;&gt;REDIS_PASSWORD&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1089,8 +1087,8 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;- &lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;my-app-secret&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;type&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Opaque&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;literals&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- DB_PASSWORD=prod123&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- API_KEY=xyz789&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- DB_PASSWORD=REDACTED&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;- API_KEY=REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1158,7 +1156,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;name&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;my-app-secret&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;type&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;Opaque&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;stringData&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;DB_PASSWORD&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;prod123&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;  &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;DB_PASSWORD&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -2041,7 +2039,7 @@
       <title>Automated Application Deployment with ArgoCD and Jenkins Pipeline</title>
       <link>https://wanzi.dev/post/cicd-argocd-jenkins-pipeline/</link>
       <pubDate>Wed, 29 Jul 2020 15:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-argocd-jenkins-pipeline/</guid>
       
         <description>&lt;h2 id=&#34;create-helm-repository&#34;&gt;Create Helm Repository&lt;/h2&gt;
@@ -2062,7 +2060,7 @@
 &lt;/div&gt;
 &lt;p&gt;For actual deployments, you&amp;rsquo;ll need to customize the Helm template according to your business requirements. Here, we directly use an internal custom generic template for rapid deployment. Alternatively, you can refer to Bitnami&amp;rsquo;s maintained Helm charts: &lt;a href=&#34;https://github.com/bitnami/charts/tree/master/bitnami&#34;&gt;https://github.com/bitnami/charts/tree/master/bitnami&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&#34;jenkins-credential-configuration-argocd-token&#34;&gt;Jenkins Credential Configuration: ArgoCD Token&lt;/h2&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-001.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&#34;configure-jenkins-pipeline&#34;&gt;Configure Jenkins Pipeline&lt;/h2&gt;
 &lt;p&gt;We’ll use the &lt;code&gt;gotest&lt;/code&gt; project (&lt;a href=&#34;https://code.test.cn/hqliang/gotest&#34;&gt;https://code.test.cn/hqliang/gotest&lt;/a&gt;) as an example.&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -2159,7 +2157,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;        &lt;/span&gt;stage(&amp;#39;Docker_Build&amp;#39;) {&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;            &lt;/span&gt;steps {&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;                &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;withCredentials([[$class&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;UsernamePasswordMultiBinding&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;                    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;credentialsId&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;12ff2942-972c-4df3-8d2d-2cfcb25e00de&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#bbb&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;                    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;credentialsId&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;REDACTED&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;                    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;usernameVariable&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;DOCKER_HUB_USER&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;                    &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;passwordVariable&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;DOCKER_HUB_PASSWORD&amp;#39;&lt;/span&gt;]]) {&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;                    &lt;/span&gt;sh &amp;#39;&amp;#39;&amp;#39;&lt;span style=&#34;color:#bbb&#34;&gt;
@@ -2203,25 +2201,25 @@
 &lt;/div&gt;
 &lt;h2 id=&#34;configure-gitlab-webhook-to-trigger-jenkins&#34;&gt;Configure GitLab Webhook to Trigger Jenkins&lt;/h2&gt;
 &lt;h3 id=&#34;jenkins-configuration-trigger-build&#34;&gt;Jenkins Configuration: Trigger Build&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-002.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h3 id=&#34;gitlab-webhook-configuration&#34;&gt;GitLab Webhook Configuration&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-003.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h3 id=&#34;push-tag-to-remote-branch&#34;&gt;Push Tag to Remote Branch&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-004.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h3 id=&#34;jenkins-pipeline-build&#34;&gt;Jenkins Pipeline Build&lt;/h3&gt;
 &lt;p&gt;Check the Jenkins pipeline build result:&lt;/p&gt;
 &lt;p&gt;Docker automatically builds and pushes the image to Harbor:
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-005.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Create Argo application and sync deployment to Kubernetes cluster:
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-006.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Finally, check the sync status — indicating successful deployment to the Kubernetes cluster:
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-007.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;View the application workflow graph in ArgoCD’s dashboard — all components are running normally:
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-008.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Use &lt;code&gt;kubectl&lt;/code&gt; to verify the created resources:
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-009.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Finally, validate if the service is accessible: visit &lt;a href=&#34;http://gotest.test.cn/df&#34;&gt;http://gotest.test.cn/df&lt;/a&gt; to check container disk space.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-jenkins-010.png&#34; alt=&#34;argocd and jenkins&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&#34;summary--optimization&#34;&gt;Summary &amp;amp; Optimization&lt;/h2&gt;
 &lt;p&gt;Whether using Jenkins pipelines or GitLab CI, we can better integrate ArgoCD to achieve one-click deployment of applications.&lt;/p&gt;
 </description>
@@ -2232,7 +2230,7 @@
       <title>When deploying a Deployment in Argo CD, you encounter the error: `no space left on device`.</title>
       <link>https://wanzi.dev/post/kubernetes-error-no-space-left-on-device/</link>
       <pubDate>Mon, 18 May 2020 10:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/kubernetes-error-no-space-left-on-device/</guid>
       
         <description>&lt;h1 id=&#34;failure-phenomenon&#34;&gt;Failure Phenomenon&lt;/h1&gt;
@@ -2324,7 +2322,7 @@
       <title>Add multiple clusters to ArgoCD</title>
       <link>https://wanzi.dev/post/cicd-argocd-add-clusters/</link>
       <pubDate>Tue, 05 May 2020 15:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-argocd-add-clusters/</guid>
       
         <description>&lt;h2 id=&#34;generate-argo-cd-management-user-token&#34;&gt;Generate Argo CD Management User Token&lt;/h2&gt;
@@ -2447,7 +2445,7 @@ After generation, record the token information, which looks like this:&lt;/p&gt;
       <title>ArgoCD Installation and Deployment</title>
       <link>https://wanzi.dev/post/cicd-argocd-install-in-k8s/</link>
       <pubDate>Fri, 01 May 2020 15:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-argocd-install-in-k8s/</guid>
       
         <description>&lt;h2 id=&#34;installation-and-deployment&#34;&gt;Installation and Deployment&lt;/h2&gt;
@@ -2704,9 +2702,9 @@ After generation, record the token information, which looks like this:&lt;/p&gt;
 &lt;p&gt;The application is now created but still &lt;code&gt;OutOfSync&lt;/code&gt;. Manually sync to start deployment.
 &lt;img src=&#34;https://wanzi.dev/images/2020/argocd-install-009.png&#34; alt=&#34;argocd&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Wait for the application to be fully deployed.
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-install-010.png&#34; alt=&#34;argocd&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Check the application in the Kubernetes cluster.
-&lt;img src=&#34;https://wanzi.dev/images/2020/argocd-install-011.png&#34; alt=&#34;argocd&#34;&gt;&lt;/p&gt;
+&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 </description>
       
     </item>

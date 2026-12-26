@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Markdown on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Markdown on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/markdown/</link>
-    <description>Recent content in Markdown on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Markdown on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Thu, 06 Oct 2022 21:38:52 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>A Recommended Markdown Tool for Writing Books — Possibly a GitBook Alternative</title>
       <link>https://wanzi.dev/post/tools-mdbook-write-books/</link>
       <pubDate>Thu, 06 Oct 2022 21:38:52 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-mdbook-write-books/</guid>
       
         <description>&lt;h2 id=&#34;introduction-to-mdbook&#34;&gt;Introduction to mdBook&lt;/h2&gt;
@@ -129,12 +127,12 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;   Compiling libc v0.2.137
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;   Compiling mdbook v0.4.21
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    Finished release &lt;span style=&#34;color:#666&#34;&gt;[&lt;/span&gt;optimized&lt;span style=&#34;color:#666&#34;&gt;]&lt;/span&gt; target&lt;span style=&#34;color:#666&#34;&gt;(&lt;/span&gt;s&lt;span style=&#34;color:#666&#34;&gt;)&lt;/span&gt; in 1m 12s
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  Installing /Users/wanzi/.cargo/bin/mdbook
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  Installing /Users/example/.cargo/bin/mdbook
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;   Installed package &lt;span style=&#34;color:#4070a0&#34;&gt;`&lt;/span&gt;mdbook v0.4.21&lt;span style=&#34;color:#4070a0&#34;&gt;`&lt;/span&gt; &lt;span style=&#34;color:#666&#34;&gt;(&lt;/span&gt;executable &lt;span style=&#34;color:#4070a0&#34;&gt;`&lt;/span&gt;mdbook&lt;span style=&#34;color:#4070a0&#34;&gt;`&lt;/span&gt;&lt;span style=&#34;color:#666&#34;&gt;)&lt;/span&gt; &lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Indicates successful installation&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# mdbook --version&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mdbook v0.4.21
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# tree -L 2 ~/.cargo&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;/Users/wanzi/.cargo
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;/Users/example/.cargo
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;├── bin
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;│   ├── cargo
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;│   ├── cargo-clippy
@@ -257,7 +255,7 @@
 &lt;li&gt;&lt;code&gt;book.toml&lt;/code&gt;: Configuration file describing how to build the eBook, written in TOML format&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;SUMMARY.md&lt;/code&gt;: Located at &lt;code&gt;src/SUMMARY.md&lt;/code&gt;, this file lists all chapters in the book. You must add each chapter here before it can be viewed.&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;src&lt;/code&gt;: Contains the source files for the book. Each chapter has its own Markdown file.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;book&lt;/code&gt;: Stores the generated HTML files. After running &lt;code&gt;mdbook build&lt;/code&gt;, static files for the eBook are generated here, ready to be hosted on services like GitHub Pages.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;book&lt;/code&gt;: Stores the generated HTML REDACTED After running &lt;code&gt;mdbook build&lt;/code&gt;, static files for the eBook are generated here, ready to be hosted on services like GitHub Pages.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Now, to write a DevOps eBook, simply define your structure, then write each chapter one by one.&lt;/p&gt;
 &lt;p&gt;For example, here’s my &lt;code&gt;devops-manual/SUMMARY.md&lt;/code&gt;:&lt;/p&gt;

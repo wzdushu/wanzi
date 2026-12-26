@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Prometheus on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Prometheus on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/prometheus/</link>
-    <description>Recent content in Prometheus on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Prometheus on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sat, 18 Sep 2021 17:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Aggregating Prometheus Alert Messages Using Prometheus Alertmanager</title>
       <link>https://wanzi.dev/post/prometheus-prometheusalert-alertmanager/</link>
       <pubDate>Sat, 18 Sep 2021 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/prometheus-prometheusalert-alertmanager/</guid>
       
         <description>&lt;h2 id=&#34;deploy-prometheusalert&#34;&gt;Deploy PrometheusAlert&lt;/h2&gt;
@@ -112,7 +110,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_smarthost: &amp;#39;smtp.exmail.qq.com:465&amp;#39;                   # SMTP server proxy
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_from: &amp;#39;devops_alert@xxx.com&amp;#39;                       # Sender email address
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_auth_username: &amp;#39;devops_alert@xxx.com&amp;#39;              # Email username
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_auth_password: &amp;#39;1DevSop#&amp;#39;                             # Authorization password
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_auth_password: &amp;#39;REDACTED&amp;#39;                             # Authorization password
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      smtp_require_tls: false                            # TLS disabled (default is enabled)
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    inhibit_rules:
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    - equal:
@@ -134,10 +132,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    receivers:
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    - name: default
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      email_configs:            # Email configuration
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - to: &amp;#34;xxxx@163.com&amp;#34;   # Recipient email for alerts
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - to: &amp;#34;user@example.com&amp;#34;   # Recipient email for alerts
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;    - name: jf-k8s-node
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      webhook_configs:
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - url: &amp;#34;http://palert.con.sdi/prometheusalert?type=wx&amp;amp;tpl=jf-k8s-node&amp;amp;wxurl=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=0da1f944-9a4e-4221-8036-f322351f7bd8&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#4070a0;font-style:italic&#34;&gt;      - url: &amp;#34;http://palert.con.sdi/prometheusalert?type=wx&amp;amp;tpl=jf-k8s-node&amp;amp;wxurl=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=REDACTED&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -249,7 +247,7 @@
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;After triggering a disk space alert, the actual result appears as follows:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2021/prometheusalert-1.png&#34; alt=&#34;terraform operation flowchart&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;With this setup, PrometheusAlert has successfully received Prometheus alert messages and forwarded them to the WeChat Work group robot.&lt;/p&gt;
 &lt;p&gt;Additionally, for multi-cluster and multiple alert sources, the power of PrometheusAlert truly shines.&lt;/p&gt;
 </description>

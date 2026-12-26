@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Doris on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Doris on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/doris/</link>
-    <description>Recent content in Doris on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Doris on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sat, 28 Feb 2026 09:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Implementing Resource Isolation in Doris Offline Analysis Data Warehouse Cluster</title>
       <link>https://wanzi.dev/post/bigdata-doris-workload-group/</link>
       <pubDate>Sat, 28 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/bigdata-doris-workload-group/</guid>
       
         <description>&lt;h2 id=&#34;i-background&#34;&gt;I. Background&lt;/h2&gt;
@@ -27,7 +25,7 @@
 &lt;h2 id=&#34;ii-workload-group-introduction&#34;&gt;II. Workload Group Introduction&lt;/h2&gt;
 &lt;p&gt;Workload Group is an in-process resource isolation mechanism provided by Apache Doris that achieves resource isolation between different business loads through fine-grained division of CPU, memory, and IO resources within BE processes.&lt;/p&gt;
 &lt;p&gt;The principle is as shown in the diagram below:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Currently supported isolation capabilities include:&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -518,7 +516,7 @@ doris_cgroup_cpu_path = /sys/fs/cgroup/cpu/doris
 # ========== CGroup v2 Configuration ==========
 doris_cgroup_cpu_path = /sys/fs/cgroup/doris&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Verification:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 
@@ -957,7 +955,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
       <title>Doris Manager Unified Deployment and Multi-Cluster Management</title>
       <link>https://wanzi.dev/post/bigdata-doris-manager-multi-cluster/</link>
       <pubDate>Thu, 12 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/bigdata-doris-manager-multi-cluster/</guid>
       
         <description>&lt;p&gt;With business expansion and the diversification of product forms, there is a need to deploy multiple sets of offline and real-time data warehouse clusters. While the previous Ansible Playbook method for deploying Doris FE/BE was basically sufficient, it fell short for subsequent Doris version upgrades, scaling, visual management, and onboarding junior operations personnel. Therefore, this document was written to facilitate quick future reference.&lt;/p&gt;
@@ -1013,7 +1011,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h3 id=&#34;22-software-preparation&#34;&gt;2.2 Software Preparation&lt;/h3&gt;
-&lt;p&gt;Official download address: &lt;a href=&#34;https://selectdb.com/download/enterprise#manager&#34;&gt;https://selectdb.com/download/enterprise#manager&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Official download address: &lt;a href=&#34;https://selectdb.com/download/REDACTED&#34;&gt;https://selectdb.com/download/REDACTED&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Download to the company software repository in advance (needs to be downloaded from the selectdb official website):&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Repository Address&lt;/strong&gt;: &lt;code&gt;https://repo.test.com/bigdata/&lt;/code&gt;&lt;/p&gt;
 &lt;table&gt;
@@ -1032,7 +1030,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;apache-doris&lt;/td&gt;
-					&lt;td&gt;2.1.8.1-bin-x64&lt;/td&gt;
+					&lt;td&gt;192.0.2.10-bin-x64&lt;/td&gt;
 					&lt;td&gt;Apache Doris Community Edition&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
@@ -1060,7 +1058,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Download installation packages (from company repository)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/doris-manager-24.1.5-x64-bin.tar.gz
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/apache-doris-2.1.8.1-bin-x64.tar.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;wget https://repo.test.com/bigdata/apache-doris-192.0.2.10-bin-x64.tar.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1164,10 +1162,10 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 5. Get disk UUID&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;blkid /dev/vdb
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Output example: /dev/vdb: UUID=&amp;#34;e86ca90c-ca31-460d-b450-1fe914ebae70&amp;#34; TYPE=&amp;#34;ext4&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Output example: /dev/vdb: UUID=&amp;#34;REDACTED&amp;#34; TYPE=&amp;#34;ext4&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 6. Configure automatic mount on boot (replace with actual UUID)&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;UUID=e86ca90c-ca31-460d-b450-1fe914ebae70 /data ext4 defaults,noatime 0 2&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; /etc/fstab
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;UUID=REDACTED /data ext4 defaults,noatime 0 2&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; /etc/fstab
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# noatime: Do not update access time to improve performance (especially for big data read/write)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 0: Do not backup&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 2: Check file system on startup&lt;/span&gt;
@@ -1409,7 +1407,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# 4. Prepare Doris installation package resources&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Manager needs local source files for subsequent cluster deployment&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p /opt/downloads/doris
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/apache-doris-2.1.8.1-bin-x64.tar.gz /opt/downloads/doris/
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/apache-doris-192.0.2.10-bin-x64.tar.gz /opt/downloads/doris/
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp /opt/downloads/doris_manager/selectdb-doris-2.0.3-b4-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1670,7 +1668,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Access UI Interface&lt;/strong&gt;: Access Doris Manager via the configured domain or IP.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/1.png&#34; alt=&#34;Access Manager UI&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/1.png&#34; alt=&#34;Access Manager UI&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Create Admin Account&lt;/strong&gt;:&lt;/p&gt;
@@ -1679,17 +1677,17 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;&lt;strong&gt;Service Configuration&lt;/strong&gt;: Since external network policies may not be open, it is recommended to &lt;strong&gt;turn off email alerts&lt;/strong&gt; first.&lt;/li&gt;
 &lt;li&gt;Click to start the &lt;code&gt;doris-manager&lt;/code&gt; service.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/2.png&#34; alt=&#34;Create Admin Account&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/2.png&#34; alt=&#34;Create Admin Account&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Enter Management Console&lt;/strong&gt;: After successful installation, enter the main interface.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/3.png&#34; alt=&#34;Management Console&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/3.png&#34; alt=&#34;Management Console&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;62-upload-doris-installation-packages&#34;&gt;6.2 Upload Doris Installation Packages&lt;/h3&gt;
 &lt;p&gt;Upload the Doris installation package on the Manager interface:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;apache-doris-2.1.8.1-bin-x64.tar.gz&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apache-doris-192.0.2.10-bin-x64.tar.gz&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Or use the command line to place in the specified directory&lt;/strong&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -1706,7 +1704,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# Ensure the path is accessible by Manager&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;mkdir -p /opt/downloads/doris
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp apache-doris-2.1.8.1-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;cp apache-doris-192.0.2.10-bin-x64.tar.gz /opt/downloads/doris/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -1723,7 +1721,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Get the installation command (usually two lines).&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/6.png&#34; alt=&#34;Get Agent Installation Command&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/6.png&#34; alt=&#34;Get Agent Installation Command&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;&lt;strong&gt;Example Command&lt;/strong&gt;:&lt;/p&gt;
@@ -1766,8 +1764,8 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/7.png&#34; alt=&#34;Execute Agent Installation&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/8.png&#34; alt=&#34;Agent Installation Progress&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/7.png&#34; alt=&#34;Execute Agent Installation&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/8.png&#34; alt=&#34;Agent Installation Progress&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;73-configure-agent-auto-start-on-boot&#34;&gt;7.3 Configure Agent Auto-start on Boot&lt;/h3&gt;
 &lt;p&gt;Create a systemd service file to manage Agent:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -1890,7 +1888,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/9.png&#34; alt=&#34;Create Data Directory&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/9.png&#34; alt=&#34;Create Data Directory&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;75-verify-agent-in-manager-interface&#34;&gt;7.5 Verify Agent in Manager Interface&lt;/h3&gt;
 &lt;p&gt;On the &amp;ldquo;Agent Management&amp;rdquo; page of the Manager interface, you should see the installed Agent nodes with a status of &amp;ldquo;Online&amp;rdquo;.&lt;/p&gt;
 &lt;h2 id=&#34;8-create-doris-cluster&#34;&gt;8. Create Doris Cluster&lt;/h2&gt;
@@ -1901,16 +1899,16 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Click &amp;ldquo;New Cluster&amp;rdquo;&lt;/strong&gt;: Start creating a new Doris cluster.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/4.png&#34; alt=&#34;New Cluster&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/4.png&#34; alt=&#34;New Cluster&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Fill in Cluster Configuration&lt;/strong&gt;:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Cluster Name&lt;/strong&gt;: e.g., &lt;code&gt;prod-cluster&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Cluster Version&lt;/strong&gt;: Select &lt;code&gt;apache-doris-2.1.8.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cluster Version&lt;/strong&gt;: Select &lt;code&gt;apache-doris-192.0.2.10&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Select Installation Package&lt;/strong&gt;: Choose from the uploaded packages.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/5.png&#34; alt=&#34;Cluster Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/5.png&#34; alt=&#34;Cluster Configuration&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;82-add-fe-nodes&#34;&gt;8.2 Add FE Nodes&lt;/h3&gt;
@@ -1958,13 +1956,13 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;Port occupation checks&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Wait for all detection items to pass, then click &amp;ldquo;Next&amp;rdquo; to continue deployment.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/12.png&#34; alt=&#34;Environment Detection&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/12.png&#34; alt=&#34;Environment Detection&#34;&gt;&lt;/p&gt;
 &lt;p&gt;If there are failed detection items, please fix them according to the prompts and re-detect.&lt;/p&gt;
 &lt;h2 id=&#34;9-cluster-deployment-and-configuration&#34;&gt;9. Cluster Deployment and Configuration&lt;/h2&gt;
 &lt;h3 id=&#34;91-system-initialization-configuration&#34;&gt;9.1 System Initialization Configuration&lt;/h3&gt;
 &lt;p&gt;Before deploying the cluster, system parameter initialization configuration is required:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/10.png&#34; alt=&#34;System Initialization Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/11.png&#34; alt=&#34;System Parameter Configuration Details&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/10.png&#34; alt=&#34;System Initialization Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/11.png&#34; alt=&#34;System Parameter Configuration Details&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Execute the following system parameter adjustments on all nodes:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Modify System Limits (Limits)&lt;/strong&gt;:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -2048,7 +2046,7 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Start Deployment&lt;/strong&gt;: Click the &amp;ldquo;Deploy Cluster&amp;rdquo; button.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/13.png&#34; alt=&#34;Cluster Settings&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/13.png&#34; alt=&#34;Cluster Settings&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Monitor Deployment Progress&lt;/strong&gt;:&lt;/p&gt;
@@ -2064,16 +2062,16 @@ ADMIN SET FRONTEND CONFIG (&amp;#34;enable_cpu_hard_limit&amp;#34; = &amp;#34;fa
 &lt;li&gt;All component statuses show as &amp;ldquo;Running&amp;rdquo;.&lt;/li&gt;
 &lt;li&gt;Enter the cluster details page to view the cluster overview.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/14.png&#34; alt=&#34;Deployment Complete&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/14.png&#34; alt=&#34;Deployment Complete&#34;&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 id=&#34;92-configure-timezone-important&#34;&gt;9.2 Configure Timezone (Important)&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Business Scenario&lt;/strong&gt;: To meet the business needs of different countries, the cluster timezone needs to be adjusted according to the deployment region.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/15.png&#34; alt=&#34;Modify FE Timezone Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/16.png&#34; alt=&#34;Modify BE Timezone Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/17.png&#34; alt=&#34;Modify BE Timezone Configuration 2&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/18.png&#34; alt=&#34;Save and Apply Configuration&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/19.png&#34; alt=&#34;Configuration Modification Complete&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/15.png&#34; alt=&#34;Modify FE Timezone Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/16.png&#34; alt=&#34;Modify BE Timezone Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/17.png&#34; alt=&#34;Modify BE Timezone Configuration 2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/18.png&#34; alt=&#34;Save and Apply Configuration&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/19.png&#34; alt=&#34;Configuration Modification Complete&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Timezone Mapping Table&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -2666,7 +2664,7 @@ Configure alert rules in the Manager interface:&lt;/p&gt;
 &lt;li&gt;&lt;a href=&#34;https://docs.selectdb.com/enterprise/management-guide/doris-manager-management/deploy-doris-manager/&#34;&gt;Doris Manager Deployment Guide&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;At this point, the deployment of Doris Manager and the setup of the Doris cluster are complete!&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/19.png&#34; alt=&#34;Cluster Deployment Complete&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/19.png&#34; alt=&#34;Cluster Deployment Complete&#34;&gt;&lt;/p&gt;
 </description>
       
     </item>

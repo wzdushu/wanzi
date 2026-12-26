@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>SDD on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>SDD on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/sdd/</link>
-    <description>Recent content in SDD on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in SDD on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Mon, 30 Mar 2026 22:10:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Developing Existing Projects with OpenSpec</title>
       <link>https://wanzi.dev/post/ai-sdd-openspec-develop/</link>
       <pubDate>Mon, 30 Mar 2026 22:10:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd-openspec-develop/</guid>
       
         <description>&lt;hr&gt;
@@ -171,7 +169,7 @@ The AI will scan your code files, understand the existing tech stack, directory 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;Add the project&amp;#39;s tech stack, coding conventions, domain knowledge, etc., to the openspec/config.yaml file to facilitate more accurate project understanding by OpenSpec in the future.&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;./images/openspec-001.jpg&#34; alt=&#34;Adjusting project openspec main configuration file&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/openspec-001.jpg&#34; alt=&#34;Adjusting project openspec main configuration file&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;4-start-incremental-development&#34;&gt;4. Start Incremental Development&lt;/h2&gt;
 &lt;p&gt;After completing the above steps, you can proceed with development following the standard OpenSpec workflow:&lt;/p&gt;
 &lt;ol&gt;
@@ -193,8 +191,8 @@ The AI will scan your code files, understand the existing tech stack, directory 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;/opsx:new Add a text translation tool that calls a large model in the background. Use the minimax API interface by default, referencing https://platform.minimaxi.com/docs/guides/text-generation. It should also support calling glm models, referencing the API interface at https://docs.bigmodel.cn/cn/guide/develop/claude/introduction. The translation function should be similar to https://fanyi.baidu.com/mtpe-individual/transText#/&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;./images/openspec-002.jpg&#34; alt=&#34;Add feature 1&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;./images/openspec-003.jpg&#34; alt=&#34;Add feature 2&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/openspec-002.jpg&#34; alt=&#34;Add feature 1&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;The final project directory structure is as follows:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 
@@ -539,7 +537,7 @@ Run &lt;code&gt;/opsx:apply&lt;/code&gt; (at this point the AI will generate the
       <title>Choosing SDD Tools: OpenSpec or Spec-Kit</title>
       <link>https://wanzi.dev/post/ai-sdd-openspec-speckit/</link>
       <pubDate>Fri, 27 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd-openspec-speckit/</guid>
       
         <description>&lt;p&gt;In the previous article &amp;ldquo;What is SDD,&amp;rdquo; we explored the importance of Specification-Driven Development. This article provides an in-depth comparison of two mainstream SDD tools—OpenSpec and Spec-Kit—to help developers choose the right tool for their needs.&lt;/p&gt;
@@ -1116,7 +1114,7 @@ Constitution → Specify → Plan → Tasks → Implement&lt;/code&gt;&lt;/pre&g
       <title>What is SDD? Why is it needed in AI programming tools?</title>
       <link>https://wanzi.dev/post/ai-sdd/</link>
       <pubDate>Wed, 25 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/ai-sdd/</guid>
       
         <description>&lt;p&gt;With the rising popularity of AI programming tools, a crucial concept is reshaping how we collaborate with AI to write code—SDD (Specification-Driven Development). This article will delve into the core philosophy of SDD and why mainstream AI programming tools are choosing to support the SDD model.&lt;/p&gt;
@@ -1213,7 +1211,7 @@ Constitution → Specify → Plan → Tasks → Implement&lt;/code&gt;&lt;/pre&g
 
 ## Interface Specification
 - POST /api/v1/auth/login
-- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: string }
+- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: REDACTED }
 - Response: { &amp;#34;token&amp;#34;: string, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ## Error Handling
@@ -1601,11 +1599,11 @@ Constitution → Specify → Plan → Tasks → Implement&lt;/code&gt;&lt;/pre&g
 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;### Login Success Example
-Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;correct_password&amp;#34; }
-Output: { &amp;#34;token&amp;#34;: &amp;#34;eyJhbGciOiJIUzI1NiIs...&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
+Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
+Output: { &amp;#34;token&amp;#34;: &amp;#34;REDACTED&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ### Password Error Example
-Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;wrong_password&amp;#34; }
+Input: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
 Output: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &amp;#34;message&amp;#34;: &amp;#34;用户名或密码错误&amp;#34; }&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;3. Define Clear Acceptance Criteria&lt;/strong&gt;&lt;/p&gt;

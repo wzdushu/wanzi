@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Hugo on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Hugo on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/hugo/</link>
-    <description>Recent content in Hugo on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Hugo on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Thu, 17 Oct 2024 17:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Github Actions automatically deploys hugo to Github Pages</title>
       <link>https://wanzi.dev/post/cicd-github-actions-hugo/</link>
       <pubDate>Thu, 17 Oct 2024 17:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/cicd-github-actions-hugo/</guid>
       
         <description>&lt;h2 id=&#34;preface&#34;&gt;Preface&lt;/h2&gt;
@@ -65,7 +63,7 @@
 &lt;p&gt;Public repository wzdushu/wzdushu.github.io configures Deploy keys and sets the content of gh-pages-wzdushu.pub.&lt;/p&gt;
 &lt;p&gt;Create a secret in a private repository, specify the name: ACTIONS_DEPLOY_KEY
 The content is gh-pages-wzdushu&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/git-001.png&#34; alt=&#34;github-actions-deploy-key&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Screenshot omitted for privacy.&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&#34;github-actions-configuration&#34;&gt;Github Actions configuration&lt;/h2&gt;
 &lt;p&gt;Create a workflow in a private repository, my path here is: .github/workflows/cicd.yml, edit this file as follows:&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
@@ -92,7 +90,7 @@ id-token: write
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued. # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete. concurrency: group: &amp;#34;pages&amp;#34; cancel-in-progress: false # Default to bash defaults: run: shell: bash jobs: # Build job and Deploy hugo to pages build-deploy: runs-on: ubuntu-latest env: HUGO_VERSION: 0.121.0 steps: - name: Install Hugo CLI run: | wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \ &amp;amp;&amp;amp; sudo dpkg -i ${{ runner.temp }}/hugo.deb - name: Install Dart Sass run: sudo snap install dart-sass - name: Checkout uses: actions/checkout@v4 with: submodules: recursive - name: Build with Hugo env: HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache HUGO_ENVIRONMENT: production run: | hugo \ --minify \ --baseURL &amp;#34;${{ steps.pages.outputs .base_url }}/&amp;#34; - name: Upload artifact uses: actions/upload-pages-artifact@v2 with: path: ./public - name: Deploy to GitHub Pages uses: peaceiris/actions-gh-pages@v4 with: deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }} external_repository: wzdushu/wzdushu.github.io
 publish_dir: ./public
 publish_branch: master
-cname: wnote.com
+cname: wanzi.dev
 commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;on There are three triggering methods here:&lt;/p&gt;
@@ -106,7 +104,7 @@ commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;For other configurations, please refer to the official documentation of github actions, and will not be explained one by one.&lt;/p&gt;
 &lt;h2 id=&#34;execute-deployment&#34;&gt;Execute deployment&lt;/h2&gt;
 &lt;p&gt;Later, we happily submitted the article to Github as usual, triggered GitHub Actions to generate static files and pushed them to GitHub Pages, and spent the rest of the time drinking a cup of coffee and waiting for it to finish its work.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2024/git-002.png&#34; alt=&#34;github-action-cicd&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2024/git-002.png&#34; alt=&#34;github-action-cicd&#34;&gt;&lt;/p&gt;
 &lt;p&gt;Summary: The function of Github actions to automatically deploy is not limited to deploying static pages today. For actual projects and production environments, applications are often deployed to k8s clusters or some other PAAS platforms, such as Alibaba Cloud ACK, AWS&amp;rsquo;s EKS, Azure
 &amp;rsquo;s AKS, etc. Of course, Github Actions also has other functions similar to Jenkins or Gitlab CI.&lt;/p&gt;
 </description>
@@ -117,7 +115,7 @@ commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
       <title>Build a Personal Blog with Hugo &#43; GitHub</title>
       <link>https://wanzi.dev/post/tools-hugo-github-blog/</link>
       <pubDate>Tue, 10 Mar 2020 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-hugo-github-blog/</guid>
       
         <description>&lt;h1 id=&#34;introduction-to-hugo&#34;&gt;Introduction to Hugo&lt;/h1&gt;
@@ -263,14 +261,14 @@ commit_message: ${{ github.event.head_commit.message }}&lt;/code&gt;&lt;/pre&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;cd&lt;/span&gt; wanzi/public
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git init 
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git remote add origin https://github.com/iwz2099/wanzi
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;wnote.com&amp;#34;&lt;/span&gt; &amp;gt; CNAME
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;wanzi.dev&amp;#34;&lt;/span&gt; &amp;gt; CNAME
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git add -A
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git commit -m &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;initialization&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git push -u origin master&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;If you&amp;rsquo;re using a custom domain, simply create a &lt;code&gt;CNAME&lt;/code&gt; file in your GitHub repository and add your domain name (e.g., &lt;code&gt;wnote.com&lt;/code&gt;). This will allow visitors to access your blog via your custom domain.&lt;/p&gt;
+&lt;p&gt;If you&amp;rsquo;re using a custom domain, simply create a &lt;code&gt;CNAME&lt;/code&gt; file in your GitHub repository and add your domain name (e.g., &lt;code&gt;wanzi.dev&lt;/code&gt;). This will allow visitors to access your blog via your custom domain.&lt;/p&gt;
 </description>
       
     </item>

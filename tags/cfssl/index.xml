@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Cfssl on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Cfssl on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/cfssl/</link>
-    <description>Recent content in Cfssl on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Cfssl on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Tue, 31 Dec 2019 10:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Add a user to a Kubernetes cluster</title>
       <link>https://wanzi.dev/post/kubernetes-add-user/</link>
       <pubDate>Tue, 31 Dec 2019 10:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/kubernetes-add-user/</guid>
       
         <description>&lt;p&gt;Previously, an Kubernetes cluster environment was set up using Ansible. The current requirement is to add a user for daily management, restricted to a specific namespace. Below are the steps:&lt;/p&gt;
@@ -26,9 +24,9 @@
 &lt;blockquote&gt;
 &lt;p&gt;In Kubernetes, there are two types of users: ServiceAccounts and regular users (User). ServiceAccounts are managed by Kubernetes, while regular users are typically managed externally. Kubernetes does not store user lists—meaning user creation, modification, or deletion must be handled externally, without interacting with the Kubernetes API. Although Kubernetes does not manage users directly, it can recognize the identity of users making API requests. In fact, every API request to Kubernetes must be associated with an identity (either a User or a ServiceAccount), allowing us to assign permissions within the cluster to specific users.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;When Kubernetes receives API requests from users, it commonly uses one of three authentication methods: client certificates, static token files, or static password files. Here, we focus only on certificate-based authentication.&lt;/p&gt;
+&lt;p&gt;When Kubernetes receives API requests from users, it commonly uses one of three authentication methods: client certificates, static token files, or static password REDACTED Here, we focus only on certificate-based authentication.&lt;/p&gt;
 &lt;h1 id=&#34;generate-user-certificate&#34;&gt;Generate User Certificate&lt;/h1&gt;
-&lt;p&gt;Prepare a Certificate Signing Request (CSR) file, which will be signed by the Kubernetes CA. The default path for the Kubernetes API server&amp;rsquo;s CA is &lt;code&gt;/etc/kubernetes/pki/&lt;/code&gt;. This process generates &lt;code&gt;cicd-admin-key.pem&lt;/code&gt; (private key) and &lt;code&gt;cicd-admin.pem&lt;/code&gt; (certificate). For details on generating CSR files, refer to: &lt;a href=&#34;https://wnote.com/post/linux-openssl-issue-private-certificate/&#34;&gt;https://wnote.com/post/linux-openssl-issue-private-certificate/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Prepare a Certificate Signing Request (CSR) file, which will be signed by the Kubernetes CA. The default path for the Kubernetes API server&amp;rsquo;s CA is &lt;code&gt;/etc/kubernetes/pki/&lt;/code&gt;. This process generates &lt;code&gt;cicd-admin-key.pem&lt;/code&gt; (private key) and &lt;code&gt;cicd-admin.pem&lt;/code&gt; (certificate). For details on generating CSR files, refer to: &lt;a href=&#34;https://wanzi.dev/post/linux-openssl-issue-private-certificate/&#34;&gt;https://wanzi.dev/post/linux-openssl-issue-private-certificate/&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;The username passed in the CSR file is &lt;code&gt;cicd-admin&lt;/code&gt;.&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 

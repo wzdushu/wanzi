@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Claude Code on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Claude Code on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/claude-code/</link>
-    <description>Recent content in Claude Code on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Claude Code on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Wed, 25 Feb 2026 10:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>什么是SDD？为什么AI编程工具里需要用到它</title>
       <link>https://wanzi.dev/zh-cn/post/ai-sdd/</link>
       <pubDate>Wed, 25 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/ai-sdd/</guid>
       
         <description>&lt;p&gt;在AI编程工具日益普及的今天，一个重要的概念正在改变我们与AI协作编写代码的方式——SDD（Specification-Driven Development，规范驱动开发）。本文将深入解析SDD的核心理念，以及为什么主流AI编程工具都选择支持SDD模式。&lt;/p&gt;
@@ -115,7 +113,7 @@
 
 ## 接口规范
 - POST /api/v1/auth/login
-- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: string }
+- Request: { &amp;#34;username&amp;#34;: string, &amp;#34;password&amp;#34;: REDACTED }
 - Response: { &amp;#34;token&amp;#34;: string, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ## 错误处理
@@ -503,11 +501,11 @@
 
   
   &lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;### 登录成功示例
-输入: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;correct_password&amp;#34; }
-输出: { &amp;#34;token&amp;#34;: &amp;#34;eyJhbGciOiJIUzI1NiIs...&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
+输入: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
+输出: { &amp;#34;token&amp;#34;: &amp;#34;REDACTED&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400 }
 
 ### 密码错误示例
-输入: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;wrong_password&amp;#34; }
+输入: { &amp;#34;username&amp;#34;: &amp;#34;user@example.com&amp;#34;, &amp;#34;password&amp;#34;: &amp;#34;REDACTED&amp;#34; }
 输出: 401 { &amp;#34;error&amp;#34;: &amp;#34;INVALID_CREDENTIALS&amp;#34;, &amp;#34;message&amp;#34;: &amp;#34;用户名或密码错误&amp;#34; }&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;3. 定义清晰的验收标准&lt;/strong&gt;&lt;/p&gt;
@@ -621,7 +619,7 @@
       <title>Claude Code使用最佳实践</title>
       <link>https://wanzi.dev/zh-cn/post/ai-claude-code-about/</link>
       <pubDate>Thu, 05 Feb 2026 10:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/ai-claude-code-about/</guid>
       
         <description>&lt;p&gt;Claude Code是Anthropic公司推出的官方AI编程工具，可以读取代码库、编辑文件、运行命令，并与开发工具集成。它在复杂推理和代码理解方面表现优异，是当前最强大的AI编程工具之一。&lt;/p&gt;

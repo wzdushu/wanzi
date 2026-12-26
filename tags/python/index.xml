@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Python on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Python on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/python/</link>
-    <description>Recent content in Python on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Python on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sun, 10 Mar 2024 10:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Generate a Sitemap with a Python Script</title>
       <link>https://wanzi.dev/post/devops-python-generate-sitemap/</link>
       <pubDate>Sun, 10 Mar 2024 10:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/devops-python-generate-sitemap/</guid>
       
         <description>&lt;p&gt;Recently, I was helping a friend with a CMS cluster and found that the CMS did not have a sitemap feature. Since Python 3 was already installed on the server, I decided to temporarily generate a sitemap using a script. Here is a record of it.&lt;/p&gt;
@@ -128,7 +126,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;config &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; {
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;host&amp;#39;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;10.80.0.3&amp;#39;&lt;/span&gt;, &lt;span style=&#34;color:#60a0b0;font-style:italic&#34;&gt;# For example: &amp;#39;192.168.1.100&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;user&amp;#39;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;wnote_r&amp;#39;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;password&amp;#39;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;Wnote#Pss2024&amp;#39;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;password&amp;#39;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;REDACTED&amp;#39;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;database&amp;#39;&lt;/span&gt;: &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;wnote&amp;#39;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;raise_on_warnings&amp;#39;&lt;/span&gt;: &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;True&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
@@ -232,7 +230,7 @@
       <title>A Powerful Tool for Operating Baidu Cloud on Linux</title>
       <link>https://wanzi.dev/post/tools-bypy-baiduyunpan/</link>
       <pubDate>Mon, 04 Dec 2023 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-bypy-baiduyunpan/</guid>
       
         <description>&lt;p&gt;Recently, I was performing a private deployment of our company&amp;rsquo;s SAAS product at the customer site. Since the customer&amp;rsquo;s network cannot access the internet, data can only be transferred through a Linux jump server. In addition to the k8s offline deployment program and images, there are also several hundred GB of pre-cut video data, which can only be transferred via Baidu Netdisk. I wondered if it was possible to synchronize Baidu Netdisk data via the command line. A quick Google search revealed that it is indeed possible. Below, I will briefly introduce the use of bypy.&lt;/p&gt;
@@ -303,7 +301,7 @@ $ bypy -ddd # Display more HTTP communication information&lt;/code&gt;&lt;/pre&g
       <title>Python Coding Standards</title>
       <link>https://wanzi.dev/post/devops-python-coding-standards/</link>
       <pubDate>Sat, 20 Jan 2018 10:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/devops-python-coding-standards/</guid>
       
         <description>&lt;h1 id=&#34;encoding-declaration&#34;&gt;Encoding Declaration&lt;/h1&gt;

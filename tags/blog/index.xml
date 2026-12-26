@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Blog on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</title>
+    <title>Blog on Wanzi · DevOps &amp; Indie Development</title>
     <link>https://wanzi.dev/tags/blog/</link>
-    <description>Recent content in Blog on Wanzi&#39;s Blog – Notes on life, tech, and DevOps.</description>
+    <description>Recent content in Blog on Wanzi · DevOps &amp; Indie Development</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Tue, 10 Mar 2020 16:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Build a Personal Blog with Hugo &#43; GitHub</title>
       <link>https://wanzi.dev/post/tools-hugo-github-blog/</link>
       <pubDate>Tue, 10 Mar 2020 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/post/tools-hugo-github-blog/</guid>
       
         <description>&lt;h1 id=&#34;introduction-to-hugo&#34;&gt;Introduction to Hugo&lt;/h1&gt;
@@ -164,14 +162,14 @@
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;cd&lt;/span&gt; wanzi/public
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git init 
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git remote add origin https://github.com/iwz2099/wanzi
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;wnote.com&amp;#34;&lt;/span&gt; &amp;gt; CNAME
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;wanzi.dev&amp;#34;&lt;/span&gt; &amp;gt; CNAME
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git add -A
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git commit -m &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;initialization&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;git push -u origin master&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;If you&amp;rsquo;re using a custom domain, simply create a &lt;code&gt;CNAME&lt;/code&gt; file in your GitHub repository and add your domain name (e.g., &lt;code&gt;wnote.com&lt;/code&gt;). This will allow visitors to access your blog via your custom domain.&lt;/p&gt;
+&lt;p&gt;If you&amp;rsquo;re using a custom domain, simply create a &lt;code&gt;CNAME&lt;/code&gt; file in your GitHub repository and add your domain name (e.g., &lt;code&gt;wanzi.dev&lt;/code&gt;). This will allow visitors to access your blog via your custom domain.&lt;/p&gt;
 </description>
       
     </item>

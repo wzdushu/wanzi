@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Jenkins on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Jenkins on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/jenkins/</link>
-    <description>Recent content in Jenkins on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Jenkins on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Wed, 22 Mar 2023 18:22:42 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>自定义Jenkins Agent集成docker和kubectl工具</title>
       <link>https://wanzi.dev/zh-cn/post/cicd-jenkins-agent-docker-kubectl-helm/</link>
       <pubDate>Wed, 22 Mar 2023 18:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/cicd-jenkins-agent-docker-kubectl-helm/</guid>
       
         <description>&lt;p&gt;由于我们Jenkins构建的时候，官方提供的jenkins-agent没有我们使用的工具，比如helm，kubectl，curl，argocd等，因此，我们需要集成进来。&lt;/p&gt;
@@ -89,7 +87,7 @@ jenkins/inbound-agent 镜像：原名称为 jenkins/jnlp-slave ，从 4.3-2 开�
       <title>Jenkins Workspace和Maven仓库本地持久化存储</title>
       <link>https://wanzi.dev/zh-cn/post/cicd-jenkins-localstorage-workspace-maven/</link>
       <pubDate>Wed, 22 Mar 2023 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/cicd-jenkins-localstorage-workspace-maven/</guid>
       
         <description>&lt;h2 id=&#34;创建本地存储&#34;&gt;创建本地存储&lt;/h2&gt;
@@ -308,7 +306,7 @@ jenkins/inbound-agent 镜像：原名称为 jenkins/jnlp-slave ，从 4.3-2 开�
       <title>kubernetes环境下部署Jenkins</title>
       <link>https://wanzi.dev/zh-cn/post/cicd-jenkins-in-kubernetes/</link>
       <pubDate>Thu, 16 Mar 2023 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/cicd-jenkins-in-kubernetes/</guid>
       
         <description>&lt;h2 id=&#34;一安装部署jenkins&#34;&gt;一、安装部署Jenkins&lt;/h2&gt;
@@ -714,7 +712,7 @@ jenkins/inbound-agent 镜像：原名称为 jenkins/jnlp-slave ，从 4.3-2 开�
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;kubectl &lt;span style=&#34;color:#007020&#34;&gt;exec&lt;/span&gt; -it jenkins-d995d6d4-srfr8 -n kube-ops -- cat /var/jenkins_home/secrets/initialAdminPassword
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a571eb7a8ac54256ae638bb4a61fd31b&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;REDACTED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -772,7 +770,7 @@ jenkins/inbound-agent 镜像：原名称为 jenkins/jnlp-slave ，从 4.3-2 开�
 &lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2023/jenkins-202303010.png&#34; alt=&#34;jenkins-202303010.png&#34;&gt;&lt;/p&gt;
 &lt;h3 id=&#34;4执行一个构建任务&#34;&gt;4、执行一个构建任务&lt;/h3&gt;
 &lt;p&gt;执行完成以后，我们查看任务构建历史记录发现，这个过程中会自动创建一个slave的pod，同时完成任务以后，该Pod也会自动销毁。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2023/jenkins-202303011.jpg&#34; alt=&#34;jenkins-202303011.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;截图已隐藏，以保护敏感信息。&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id=&#34;四总结&#34;&gt;四、总结：&lt;/h2&gt;
 &lt;p&gt;对于持续构建与发布是日常研发体系中必不可少的一步，目前大部分公司采用 Jenkins 集群搭建CICD环境，传统的Jenkins Slave 一主多从方式会存在一些痛点，比如：&lt;/p&gt;
 &lt;ul&gt;
@@ -802,7 +800,7 @@ Jenkins 集群的简单示意图：&lt;/p&gt;
       <title>基于Docker-compose搭建jenkins</title>
       <link>https://wanzi.dev/zh-cn/post/cicd-jenkins-install/</link>
       <pubDate>Mon, 11 Nov 2019 16:22:42 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/cicd-jenkins-install/</guid>
       
         <description>&lt;h2 id=&#34;docker-compose配置&#34;&gt;docker-compose配置&lt;/h2&gt;
@@ -860,7 +858,7 @@ Jenkins 集群的简单示意图：&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;   &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;extnetwork&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;      &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;ipam&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;         &lt;/span&gt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;config&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;         &lt;/span&gt;- &lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;subnet&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;172.255.0.0&lt;/span&gt;/16&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#bbb&#34;&gt;         &lt;/span&gt;- &lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;subnet&lt;/span&gt;:&lt;span style=&#34;color:#bbb&#34;&gt; &lt;/span&gt;&lt;span style=&#34;color:#40a070&#34;&gt;192.0.2.10&lt;/span&gt;/16&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;

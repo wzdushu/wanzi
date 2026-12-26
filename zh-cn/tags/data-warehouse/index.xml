@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Data-Warehouse on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</title>
+    <title>Data-Warehouse on 丸子有记 · DevOps 与独立开发</title>
     <link>https://wanzi.dev/zh-cn/tags/data-warehouse/</link>
-    <description>Recent content in Data-Warehouse on 丸子有记, 记录生活、分享技术，专注于运维架构、运维开发(devops)。</description>
+    <description>Recent content in Data-Warehouse on 丸子有记 · DevOps 与独立开发</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <managingEditor>wzdushu@gmail.com (wanzi)</managingEditor>
-    <webMaster>wzdushu@gmail.com (wanzi)</webMaster>
     <copyright>丸子有记</copyright>
     <lastBuildDate>Sat, 28 Feb 2026 09:30:00 +0800</lastBuildDate>
     
@@ -18,7 +16,7 @@
       <title>Doris离线分析数仓集群实现资源隔离</title>
       <link>https://wanzi.dev/zh-cn/post/bigdata-doris-workload-group/</link>
       <pubDate>Sat, 28 Feb 2026 09:30:00 +0800</pubDate>
-      <author>wzdushu@gmail.com (wanzi)</author>
+      
       <guid>https://wanzi.dev/zh-cn/post/bigdata-doris-workload-group/</guid>
       
         <description>&lt;h2 id=&#34;一背景&#34;&gt;一、背景&lt;/h2&gt;
@@ -27,7 +25,7 @@
 &lt;h2 id=&#34;二workload-group介绍&#34;&gt;二、Workload Group介绍：&lt;/h2&gt;
 &lt;p&gt;Workload Group是Apache Doris提供的进程内资源隔离机制，通过对 BE进程内的CPU、内存、IO资源进行细粒度划分，实现不同业务负载之间的资源隔离。&lt;/p&gt;
 &lt;p&gt;原理如下图所示：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/workload_group.png&#34; alt=&#34;workload_group&#34;&gt;&lt;/p&gt;
 &lt;p&gt;目前支持的隔离能力包括：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -518,7 +516,7 @@ doris_cgroup_cpu_path = /sys/fs/cgroup/cpu/doris
 # ========== CGroup v2 配置 ==========
 doris_cgroup_cpu_path = /sys/fs/cgroup/doris&lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;https://wnote.com/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://wanzi.dev/images/2026/02/dorirs_cgroups.png&#34; alt=&#34;doris be增加Cgroup配置&#34;&gt;&lt;/p&gt;
 &lt;p&gt;验证：&lt;/p&gt;
 &lt;div class=&#34;highlight-container&#34;&gt;
 

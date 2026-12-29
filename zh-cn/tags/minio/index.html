@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+  #MinIO · 丸子有记 · DevOps 与独立开发
+</title>
+  
+
+  
+  
+  
+  <link rel="alternate" hreflang="zh-cn" href="https://wanzi.dev/zh-cn/tags/minio/" />
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.166.0" />
+
+
+<link rel="canonical" href="https://wanzi.dev/zh-cn/tags/minio/" />
+
+<link href="/zh-cn/tags/minio/index.xml" rel="alternate" type="application/rss+xml" title="丸子有记 · DevOps 与独立开发" />
+
+
+
+<meta name="author" content="wanzi" />
+<meta name="description" content="丸子的 DevOps 与独立开发笔记，记录 AWS 和 Azure 云管理实践，分享对 AI 产品、独立站、开源项目和 SEO 的思考。" />
+
+
+
+
+  
+
+
+
+
+<meta name="keywords" content="丸子有记, DevOps, AWS, Azure, 云管理, 独立开发, AI 产品, 独立站, 开源项目, SEO" />
+
+
+<meta property="og:url" content="https://wanzi.dev/zh-cn/tags/minio/">
+	<meta property="og:site_name" content="丸子有记 · DevOps 与独立开发">
+	<meta property="og:title" content="MinIO">
+	<meta property="og:description" content="丸子的 DevOps 与独立开发笔记，记录 AWS 和 Azure 云管理实践，分享对 AI 产品、独立站、开源项目和 SEO 的思考。">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="website">
+
+	<meta itemprop="name" content="MinIO">
+	<meta itemprop="description" content="丸子的 DevOps 与独立开发笔记，记录 AWS 和 Azure 云管理实践，分享对 AI 产品、独立站、开源项目和 SEO 的思考。">
+	<meta itemprop="datePublished" content="2026-12-29T20:48:00+08:00">
+	<meta itemprop="dateModified" content="2026-12-29T20:48:00+08:00">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="MinIO">
+	<meta name="twitter:description" content="丸子的 DevOps 与独立开发笔记，记录 AWS 和 Azure 云管理实践，分享对 AI 产品、独立站、开源项目和 SEO 的思考。">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+
+
+
+
+<link rel="stylesheet" href="/css/wanzi.min.4c8639717e424bdb27ce7a3689d2d135a60df5dd037d3712b202adc214551e98.css" integrity="sha256-TIY5cX5CS9snzno2idLRNaYN9d0DfTcSsgKtwhRVHpg=" media="screen"
+  crossorigin="anonymous">
+
+
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="/zh-cn/" aria-label="丸子有记">
+  <svg viewBox="0 0 104 44" width="100" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 16Q14 4 13 11C12 19 5 39 11 36S30 10 29 13C13 62 41 18 42 8C43 3 37 13 39 20Q41 24 47 21M53 20C49 13 37 30 42 31Q46 32 53 20Q46 39 62 19L58 29C74 11 69 19 67 25S69 30 75 24M74 20L85 17L74 30Q80 27 87 29M93 17Q82 37 99 24"/>
+    <path d="M34 39Q54 33 85 35" stroke-width="1.5"/>
+    <circle cx="96" cy="10" r="2.6" stroke="none" fill="var(--accent)"/>
+  </svg>
+</a>
+<nav class="wide-nav" aria-label="菜单">
+  
+  
+
+  
+    
+    <a href="/zh-cn/post/" >文章</a>
+  
+
+  
+    
+    <a href="/zh-cn/tags/" >标签</a>
+  
+
+  
+    
+    <a href="/zh-cn/categories/" >专题</a>
+  
+
+  
+    
+    <a href="/zh-cn/about/" >关于</a>
+  
+
+
+</nav>
+<div class="site-tools">
+  
+    
+      <a href="/" lang="en" hreflang="en" title="English">EN</a>
+    
+  
+  <button type="button" class="theme-toggle" aria-label="切换明暗模式">
+    
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  </button>
+</div>
+
+    <div class="mobile-header">
+  <button type="button" id="menu-toggle" aria-controls="mobile-menu" aria-haspopup="dialog" aria-label="菜单">
+    
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+  </button>
+  <dialog id="mobile-menu" aria-label="菜单">
+    <form method="dialog">
+      <button type="submit" aria-label="关闭菜单" autofocus>×</button>
+    </form>
+    <nav aria-label="菜单">
+      <a href="/zh-cn/">丸子有记</a>
+      
+  
+
+  
+    
+    <a href="/zh-cn/post/" >文章</a>
+  
+
+  
+    
+    <a href="/zh-cn/tags/" >标签</a>
+  
+
+  
+    
+    <a href="/zh-cn/categories/" >专题</a>
+  
+
+  
+    
+    <a href="/zh-cn/about/" >关于</a>
+  
+
+
+    </nav>
+  </dialog>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    
+
+
+<div class="notebook">
+  <div class="list-heading">
+    <h1>#MinIO</h1>
+    <span>1 篇文章</span>
+  </div>
+  
+  
+    <h2 class="year">2026</h2>
+    <ul class="writing-list">
+  
+    <li><a href="/zh-cn/post/devops-object-storage-guide/">
+      <span>同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南</span>
+      <time datetime="2026-12-29">2026.12.29</time>
+    </a></li>
+  
+</ul>
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="colophon">
+  <span>© 2018–2026 丸子有记</span>
+  <a href="/zh-cn/">Wanzi</a>
+  <a href="/zh-cn/index.xml">RSS</a>
+  <span><a href="https://www.foreverblog.cn/">Forever Blog</a></span>
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.33b3b99842c256a452cd35401b15239cb302bca77db5c95f27b76d844fced5dc.js" integrity="sha256-M7O5mELCVqRSzTVAGxUjnLMCvKd9tclfJ7dthE/O1dw=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

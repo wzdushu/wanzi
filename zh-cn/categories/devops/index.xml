@@ -7,10 +7,1026 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
     <copyright>丸子有记</copyright>
-    <lastBuildDate>Wed, 12 Nov 2025 09:30:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 20:48:00 +0800</lastBuildDate>
     
         <atom:link href="https://wanzi.dev/zh-cn/categories/devops/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南</title>
+      <link>https://wanzi.dev/zh-cn/post/devops-object-storage-guide/</link>
+      <pubDate>Tue, 29 Dec 2026 20:48:00 +0800</pubDate>
+      
+      <guid>https://wanzi.dev/zh-cn/post/devops-object-storage-guide/</guid>
+      
+        <description>&lt;p&gt;如果你正在做一款 AI 产品、独立 SaaS、图片社区，或者视频生成工具，有一个很容易被忽略的成本黑洞：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;对象存储（Object Storage）。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;大多数创业者选型的时候，第一反应是：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AWS S3 最成熟，直接用。&lt;/li&gt;
+&lt;li&gt;Cloudflare R2 免费流量，闭眼选。&lt;/li&gt;
+&lt;li&gt;MinIO 开源免费，自己部署。&lt;/li&gt;
+&lt;li&gt;项目已经在 Vercel 或 Railway 上，顺手用它们的存储。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;但当你的产品真正开始增长，你会发现：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;存储文件本身可能是整张账单里最便宜的部分。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;真正贵的是用户每一次查看图片、下载文件、播放视频，以及你的 AI 服务反复读取数据。&lt;/p&gt;
+&lt;p&gt;今天深入对比 7 个方案：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Amazon S3&lt;/li&gt;
+&lt;li&gt;Cloudflare R2&lt;/li&gt;
+&lt;li&gt;Tigris&lt;/li&gt;
+&lt;li&gt;Vercel Blob&lt;/li&gt;
+&lt;li&gt;Railway Buckets&lt;/li&gt;
+&lt;li&gt;MinIO&lt;/li&gt;
+&lt;li&gt;JuiceFS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;从价格、架构、开发体验、运维成本和未来扩展性，聊聊创业者到底应该怎么选。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;一先算一笔让你重新思考架构的账&#34;&gt;一、先算一笔让你重新思考架构的账&lt;/h2&gt;
+&lt;p&gt;假设你做了一款 AI 图片生成产品。&lt;/p&gt;
+&lt;p&gt;目前有：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;10,000 名月活用户&lt;/li&gt;
+&lt;li&gt;1TB 图片存储&lt;/li&gt;
+&lt;li&gt;每月 10TB 下载流量&lt;/li&gt;
+&lt;li&gt;每月 100 万次写入&lt;/li&gt;
+&lt;li&gt;每月 1,000 万次读取&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这并不是一个特别大的产品。&lt;/p&gt;
+&lt;p&gt;但不同的存储方案，账单可能完全不同。&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;产品&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;存储成本&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;出网成本&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;请求成本&lt;/th&gt;
+					&lt;th style=&#34;text-align: right&#34;&gt;月度合计&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;AWS S3&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$23&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$891&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$9&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;$923&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Cloudflare R2&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$14.85&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;$14.85&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Tigris&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$19.90&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$9.90&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;$29.80&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Railway Buckets&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$15&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$0&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;$15&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Vercel Blob&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$23&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;$500&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;另计&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;&lt;strong&gt;$523+&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;MinIO&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;自备磁盘&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;取决于服务器&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;自行承担&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;不固定&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;JuiceFS&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;底层存储费用&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;取决于架构&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;另计&lt;/td&gt;
+					&lt;td style=&#34;text-align: right&#34;&gt;不固定&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;计算口径：按 1TB≈1,000GB、标准热存储、直接公网下载估算；AWS 以美国东部常见价格为例，假设共享的 100GB 免费出网额度尚未使用。R2、Tigris 均计入免费存储和请求额度。Vercel 按示例地区按量价格估算，未计套餐抵扣、CDN 请求及回源费用。未包含应用服务器、额外 CDN、税费及平台最低消费。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;价格核对时间：2026 年 12 月 29 日。Cloudflare 已宣布 R2 Standard 将从 $0.015 调整至 $0.0185/GB/月，新订阅于 2027 年 1 月 1 日起生效，现有按量订阅于 2027 年 3 月 15 日起调整。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;同样的业务规模，每个月可能相差 &lt;strong&gt;$900&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;一年就是超过 $10,000。&lt;/p&gt;
+&lt;p&gt;对于一家刚起步的 Bootstrap 公司，这笔钱可能比整个数据库、服务器和监控系统加起来还贵。&lt;/p&gt;
+&lt;p&gt;而最值得关注的是，这个差距会随着用户增长继续放大。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;二搞懂对象存储的商业模式&#34;&gt;二、搞懂对象存储的商业模式&lt;/h2&gt;
+&lt;p&gt;在比较产品之前，你需要先理解四种费用。&lt;/p&gt;
+&lt;h3 id=&#34;1-storage存储费用&#34;&gt;1. Storage：存储费用&lt;/h3&gt;
+&lt;p&gt;你的文件放在那里，每个月需要付多少钱。&lt;/p&gt;
+&lt;p&gt;这是所有人都会关注的指标，也是最容易误导你的指标。&lt;/p&gt;
+&lt;h3 id=&#34;2-egress出网流量费用&#34;&gt;2. Egress：出网流量费用&lt;/h3&gt;
+&lt;p&gt;用户每下载一次文件，你需要付多少钱。&lt;/p&gt;
+&lt;p&gt;对于图片、视频、AI 生成内容和文件分享产品，这是最容易失控的部分。&lt;/p&gt;
+&lt;h3 id=&#34;3-api-requests请求费用&#34;&gt;3. API Requests：请求费用&lt;/h3&gt;
+&lt;p&gt;每一次上传、读取、列举文件、查询元数据，都可能产生费用。&lt;/p&gt;
+&lt;p&gt;如果你的业务包含海量小文件，这部分甚至可能超过存储费用。&lt;/p&gt;
+&lt;h3 id=&#34;4-retrieval数据取回费用&#34;&gt;4. Retrieval：数据取回费用&lt;/h3&gt;
+&lt;p&gt;某些低频存储和归档存储虽然单价很低，但读取时需要额外付费，还可能存在最低存储期限。&lt;/p&gt;
+&lt;p&gt;所以，真正应该比较的是：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;总成本 = 存储 + 出网 + API 请求 + 数据取回 + 运维 + 工程成本。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;而不是官网首页那个最便宜的数字。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;三aws-s3行业标准但不一定是创业公司的最优解&#34;&gt;三、AWS S3：行业标准，但不一定是创业公司的最优解&lt;/h2&gt;
+&lt;p&gt;官网：&lt;a href=&#34;https://aws.amazon.com/s3/&#34;&gt;aws.amazon.com/s3&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;AWS S3 几乎定义了现代对象存储的 API 标准。&lt;/p&gt;
+&lt;p&gt;今天我们说某个产品支持 S3，其实很多时候是在说它兼容 AWS 的接口。&lt;/p&gt;
+&lt;h3 id=&#34;价格&#34;&gt;价格&lt;/h3&gt;
+&lt;p&gt;以美国东部 S3 Standard 为例：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;存储：$0.023/GB/月&lt;/li&gt;
+&lt;li&gt;公网出网：首档约 $0.09/GB&lt;/li&gt;
+&lt;li&gt;100 万次 PUT：$5&lt;/li&gt;
+&lt;li&gt;100 万次 GET：$0.40&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优点&#34;&gt;优点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 生态系统无可匹敌&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Lambda、CloudFront、IAM、Athena、Glue、SageMaker 等服务可以直接与 S3 集成。&lt;/p&gt;
+&lt;p&gt;如果你的基础设施已经全部建立在 AWS 上，S3 的价值远远不止存储。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 完整的数据生命周期管理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;从热数据到长期归档：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;S3 Standard&lt;/li&gt;
+&lt;li&gt;Intelligent-Tiering&lt;/li&gt;
+&lt;li&gt;Standard-IA&lt;/li&gt;
+&lt;li&gt;Glacier Instant Retrieval&lt;/li&gt;
+&lt;li&gt;Glacier Flexible Retrieval&lt;/li&gt;
+&lt;li&gt;Glacier Deep Archive&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;你可以根据数据的冷热程度，自动降低长期存储成本。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 企业级安全和治理&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;包括版本控制、Object Lock、跨区域复制、精细权限管理及审计能力。&lt;/p&gt;
+&lt;p&gt;对于金融、医疗、企业 SaaS，这些可能比价格重要得多。&lt;/p&gt;
+&lt;h3 id=&#34;缺点&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 公网出网费用昂贵&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果你做的是一个面向消费者的内容分发产品，用户越活跃，账单越高。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 定价体系复杂&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;跨区域复制、KMS 请求、数据取回、网络传输，都可能产生额外费用。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 容易形成生态锁定&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;单纯迁移文件并不难。&lt;/p&gt;
+&lt;p&gt;真正难迁移的是围绕 S3 构建的一整套 IAM、事件通知、数据处理和权限体系。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;适合：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;已经深度使用 AWS 的团队&lt;/li&gt;
+&lt;li&gt;企业级 SaaS&lt;/li&gt;
+&lt;li&gt;数据仓库、数据湖&lt;/li&gt;
+&lt;li&gt;长期数据归档&lt;/li&gt;
+&lt;li&gt;有严格合规要求的业务&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;但如果你只是做一个图片生成网站，我不会默认推荐 S3。&lt;/p&gt;
+&lt;p&gt;一个重要的例外是：&lt;strong&gt;如果你的计算服务就在 AWS 同一区域，S3 到同区域 AWS 服务的数据传输通常免费。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这时候，S3 的成本竞争力会完全不同。使用 CloudFront 分发也应单独计算，而不是直接套用公网出网价格。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;四cloudflare-r2大多数独立开发者应该优先考虑的方案&#34;&gt;四、Cloudflare R2：大多数独立开发者应该优先考虑的方案&lt;/h2&gt;
+&lt;p&gt;官网：&lt;a href=&#34;https://www.cloudflare.com/developer-platform/products/r2/&#34;&gt;cloudflare.com/r2&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;R2 最有杀伤力的地方只有两个字：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;免出网。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;它直接改变了对象存储的成本模型。&lt;/p&gt;
+&lt;h3 id=&#34;价格-1&#34;&gt;价格&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;标准存储：$0.015/GB/月，已宣布调整至 $0.0185&lt;/li&gt;
+&lt;li&gt;出网流量：$0&lt;/li&gt;
+&lt;li&gt;100 万次 Class A 操作：$4.50&lt;/li&gt;
+&lt;li&gt;100 万次 Class B 操作：$0.36&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;每月还有：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;10GB 免费存储&lt;/li&gt;
+&lt;li&gt;100 万次免费 Class A 操作&lt;/li&gt;
+&lt;li&gt;1,000 万次免费 Class B 操作&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;优点-1&#34;&gt;优点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 用户增长不再直接推高出网账单&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;无论用户下载的是一张图片，还是一个大型安装包，R2 都不收取按 GB 计算的出网费用。&lt;/p&gt;
+&lt;p&gt;这对于内容型产品非常重要。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 与 Cloudflare 生态深度集成&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;你可以组合使用：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;R2：文件存储&lt;/li&gt;
+&lt;li&gt;Workers：鉴权和业务逻辑&lt;/li&gt;
+&lt;li&gt;CDN：缓存和分发&lt;/li&gt;
+&lt;li&gt;WAF：安全防护&lt;/li&gt;
+&lt;li&gt;自定义域名：资源访问&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;对于小团队，这套架构非常有吸引力。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ S3 API 兼容&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;大部分基础操作可以继续使用 AWS SDK。&lt;/p&gt;
+&lt;p&gt;迁移已有上传下载逻辑的成本通常不高。&lt;/p&gt;
+&lt;h3 id=&#34;缺点-1&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 免费流量不代表免费请求&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;假设每个月有 10 亿次实际到达 R2 的 Class B 请求。&lt;/p&gt;
+&lt;p&gt;扣除免费额度后，读取费用依然约为：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;$356.40/月。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果你的产品是地图瓦片、海量缩略图、小文件服务，缓存策略非常重要。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 并不是完整的 AWS S3&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;部分 API 和高级功能存在差异，例如 AWS S3 的桶版本控制接口。&lt;/p&gt;
+&lt;p&gt;如果你依赖高级 S3 功能，迁移前必须逐项验证。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 全球网络不等于所有文件都在全球复制&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;R2 可以利用 Cloudflare 的边缘网络进行缓存，但缓存命中和首次回源是两种不同的体验。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议-1&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;如果你正在开发：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AI 图片生成产品&lt;/li&gt;
+&lt;li&gt;图床&lt;/li&gt;
+&lt;li&gt;文件分享工具&lt;/li&gt;
+&lt;li&gt;数字商品下载&lt;/li&gt;
+&lt;li&gt;用户生成内容平台&lt;/li&gt;
+&lt;li&gt;独立开发者 SaaS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;R2 是我最先评估的方案。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;尤其是已经使用 Cloudflare DNS、Workers 和 CDN 的项目。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;五tigris比很多人想象中更值得关注的产品&#34;&gt;五、Tigris：比很多人想象中更值得关注的产品&lt;/h2&gt;
+&lt;p&gt;官网：&lt;a href=&#34;https://www.tigrisdata.com/&#34;&gt;tigrisdata.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;如果说 R2 最大的卖点是免费出网，那么 Tigris 更有意思的地方是：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;它试图让对象存储本身具备全球分布能力。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;传统对象存储通常要求你先选择一个 Region。&lt;/p&gt;
+&lt;p&gt;例如，你把数据放在美国东部，那么亚洲用户第一次访问这些数据时，可能需要跨越半个地球。&lt;/p&gt;
+&lt;p&gt;Tigris 的 Global 模式会根据访问模式动态分布数据。&lt;/p&gt;
+&lt;h3 id=&#34;价格-2&#34;&gt;价格&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;标准存储：$0.02/GB/月&lt;/li&gt;
+&lt;li&gt;出网流量：$0&lt;/li&gt;
+&lt;li&gt;100 万次 Class A 请求：$5&lt;/li&gt;
+&lt;li&gt;100 万次 Class B 请求：$0.50&lt;/li&gt;
+&lt;li&gt;免费存储：5GB&lt;/li&gt;
+&lt;li&gt;每月免费请求：1 万次 Class A、10 万次 Class B&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;同时提供低频和归档存储。&lt;/p&gt;
+&lt;h3 id=&#34;优点-2&#34;&gt;优点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 面向全球用户的存储架构&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;不需要像传统架构那样，从第一天就手动规划多个区域的复制策略。&lt;/p&gt;
+&lt;p&gt;对于用户分布在世界各地的产品，非常有价值。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 免费出网&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;尤其适合跨云计算、分布式 AI 推理和全球文件访问。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 支持 Bucket Forking&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这是一个非常值得 AI 开发者关注的功能。&lt;/p&gt;
+&lt;p&gt;你可以基于已有 Bucket 创建分支，用于：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;创建测试环境&lt;/li&gt;
+&lt;li&gt;创建数据集实验分支&lt;/li&gt;
+&lt;li&gt;AI 模型训练实验&lt;/li&gt;
+&lt;li&gt;开发环境数据隔离&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;它让对象存储具备了一些类似 Git 分支的使用体验。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;④ 支持多种数据分布策略&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Global&lt;/li&gt;
+&lt;li&gt;Single-region&lt;/li&gt;
+&lt;li&gt;Multi-region&lt;/li&gt;
+&lt;li&gt;Dual-region&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;可以根据业务需求，在访问延迟、数据位置与一致性之间做选择。&lt;/p&gt;
+&lt;h3 id=&#34;缺点-2&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 不同模式的一致性保证不同&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Global 模式在同区域内提供强一致性，但跨区域读取可能短暂读到旧数据。&lt;/p&gt;
+&lt;p&gt;如果业务要求全球用户立即看到最新版本，需要考虑 Multi-region 或 Single-region 等模式。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 生态和市场验证不如 AWS&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;遇到复杂问题时，相关案例、第三方集成和社区资料相对较少。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 按请求计费不一定最便宜&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;对于海量小对象，仍然要认真计算 API 成本。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议-2&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;如果你正在做：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;全球化 AI 产品&lt;/li&gt;
+&lt;li&gt;多区域应用&lt;/li&gt;
+&lt;li&gt;全球用户上传和下载&lt;/li&gt;
+&lt;li&gt;跨云 GPU 计算&lt;/li&gt;
+&lt;li&gt;AI 数据集管理&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;我会认真对比 Tigris 和 R2。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;R2 更像是为低成本内容分发而生，Tigris 更值得那些希望简化全球数据分布的团队研究。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;六vercel-blob你买的其实是开发时间&#34;&gt;六、Vercel Blob：你买的其实是开发时间&lt;/h2&gt;
+&lt;p&gt;官网：&lt;a href=&#34;https://vercel.com/docs/vercel-blob&#34;&gt;vercel.com/docs/vercel-blob&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;如果你的技术栈是 Next.js + Vercel，Vercel Blob 可能是开发体验最舒服的选择之一。&lt;/p&gt;
+&lt;p&gt;上传一个文件可以简单到：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-4&#34;&gt;4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-0-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-0-5&#34;&gt;5&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-typescript&#34; data-lang=&#34;typescript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;import&lt;/span&gt; { put } &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;from&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;@vercel/blob&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;const&lt;/span&gt; blob &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;await&lt;/span&gt; put(&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;avatar.png&amp;#39;&lt;/span&gt;, file, {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  access&lt;span style=&#34;color:#666&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#39;public&amp;#39;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;});&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;不需要先研究复杂的 Bucket Policy、IAM 和 Endpoint 配置。&lt;/p&gt;
+&lt;h3 id=&#34;价格-3&#34;&gt;价格&lt;/h3&gt;
+&lt;p&gt;以常见地区按量价格为例：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;存储：$0.023/GB/月&lt;/li&gt;
+&lt;li&gt;数据传输：$0.05/GB&lt;/li&gt;
+&lt;li&gt;100 万次简单操作：$0.40&lt;/li&gt;
+&lt;li&gt;100 万次高级操作：$5&lt;/li&gt;
+&lt;li&gt;CDN 请求和部分回源费用另计&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;实际价格与地区、套餐和抵扣额度有关。&lt;/p&gt;
+&lt;h3 id=&#34;优点-3&#34;&gt;优点&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;与 Next.js 和 Vercel 深度集成&lt;/li&gt;
+&lt;li&gt;SDK 简单易用&lt;/li&gt;
+&lt;li&gt;支持客户端直接上传&lt;/li&gt;
+&lt;li&gt;支持公开及私有文件&lt;/li&gt;
+&lt;li&gt;自带 CDN 分发能力&lt;/li&gt;
+&lt;li&gt;减少基础设施配置工作&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;对于一个周末需要完成的 MVP，这些体验可能比每个月节省 $10 更重要。&lt;/p&gt;
+&lt;h3 id=&#34;缺点-3&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 数据传输成本并不低&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;当你的产品开始产生大量图片和视频访问时，成本会明显上升。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 不应该把它当成另一个标准 S3 Endpoint&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Vercel Blob 主要通过自己的 SDK 和 API 提供能力。&lt;/p&gt;
+&lt;p&gt;如果业务逻辑大量依赖其专有接口，未来迁移需要额外改造。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 大文件和私有文件需要特别关注计费路径&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;根据官方文档，超过 512MB 的 Blob 不会命中缓存。&lt;/p&gt;
+&lt;p&gt;私有文件如果通过 Function 代理给用户，还可能产生额外的函数响应传输费用。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议-3&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;适合：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;快速验证产品&lt;/li&gt;
+&lt;li&gt;用户头像&lt;/li&gt;
+&lt;li&gt;表单附件&lt;/li&gt;
+&lt;li&gt;小型 CMS&lt;/li&gt;
+&lt;li&gt;内部管理系统&lt;/li&gt;
+&lt;li&gt;流量较小的 SaaS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;如果你的产品核心就是大量图片或视频分发，我会从第一天考虑 R2 或 Tigris。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vercel Blob 的核心优势是降低开发成本，而不是降低大规模存储成本。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;七railway-buckets一个被低估的选择&#34;&gt;七、Railway Buckets：一个被低估的选择&lt;/h2&gt;
+&lt;p&gt;官网：&lt;a href=&#34;https://docs.railway.com/storage-buckets&#34;&gt;docs.railway.com/storage-buckets&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;很多人使用 Railway 部署应用和数据库，却忽略了它已经提供原生的 S3 兼容对象存储。&lt;/p&gt;
+&lt;p&gt;而且它的计费模型非常有竞争力。&lt;/p&gt;
+&lt;h3 id=&#34;价格-4&#34;&gt;价格&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;存储：$0.015/GB/月&lt;/li&gt;
+&lt;li&gt;Bucket 出网：免费&lt;/li&gt;
+&lt;li&gt;S3 API 操作：免费&lt;/li&gt;
+&lt;li&gt;数据取回：免费&lt;/li&gt;
+&lt;li&gt;无最低存储期限&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;仅从对象存储的价格来看，非常激进。&lt;/p&gt;
+&lt;h3 id=&#34;优点-4&#34;&gt;优点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 不收取 API 请求费用&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这是它和 R2、Tigris 最大的区别之一。&lt;/p&gt;
+&lt;p&gt;假设你的业务每个月产生 10 亿次对象读取：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;R2：约 $356&lt;/li&gt;
+&lt;li&gt;Tigris：约 $500&lt;/li&gt;
+&lt;li&gt;Railway Buckets：$0&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这里仅比较 API 请求费用，不包含其他服务成本。&lt;/p&gt;
+&lt;p&gt;对于海量小文件场景，这个差异非常明显。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 与 Railway 项目集成简单&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;应用、数据库、对象存储可以在同一个项目内管理，减少创业初期的基础设施复杂度。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 支持 S3 SDK&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;不需要完全依赖 Railway 专属 SDK。&lt;/p&gt;
+&lt;h3 id=&#34;缺点-4&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 目前仅支持私有 Bucket&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果要公开分发文件，需要通过预签名 URL，或者由后端代理。&lt;/p&gt;
+&lt;p&gt;这意味着它不如 R2 那样适合直接构建公开静态资源域名。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② Bucket 免费出网，不代表整个应用免费出网&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这是一个非常容易踩的坑。&lt;/p&gt;
+&lt;p&gt;假设你的架构是：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-1-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-1-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-1-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-1-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-1-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-1-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-1-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-1-4&#34;&gt;4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-1-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-1-5&#34;&gt;5&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Railway Bucket
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;       ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Railway 后端服务
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;       ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     用户&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;Bucket 本身没有出网费用。&lt;/p&gt;
+&lt;p&gt;但是后端服务将文件发送给用户时，会产生 Service Egress。&lt;/p&gt;
+&lt;p&gt;按照 $0.05/GB 计算，10TB 流量就是：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;$500。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;更合理的架构是：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-2-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-2-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-2-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-2-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-2-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-2-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;用户 → 后端鉴权 → 获取预签名 URL
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                         ↓
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;用户 ←────── 直接从 Bucket 下载&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;同样是 Railway，同样是 10TB 下载。&lt;/p&gt;
+&lt;p&gt;仅仅改变文件传输路径，就可能省下 $500。&lt;/p&gt;
+&lt;p&gt;此外，从 Railway 服务上传文件到 Bucket，也可能产生服务端出网费用。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 产品能力相对基础&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;目前只有标准存储层，Hobby 套餐还有 1TB 的合计容量限制。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议-4&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;如果你的后端已经部署在 Railway，并且业务主要是：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;私有用户文件&lt;/li&gt;
+&lt;li&gt;SaaS 附件&lt;/li&gt;
+&lt;li&gt;文档管理&lt;/li&gt;
+&lt;li&gt;高频小文件读写&lt;/li&gt;
+&lt;li&gt;需要鉴权的文件下载&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Railway Buckets 非常值得考虑。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;尤其是高请求量、低单文件体积的业务，它可能是这几个托管方案中最便宜的一个。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;八minio开源免费可能是最昂贵的选择&#34;&gt;八、MinIO：开源免费，可能是最昂贵的选择&lt;/h2&gt;
+&lt;p&gt;GitHub：&lt;a href=&#34;https://github.com/minio/minio&#34;&gt;github.com/minio/minio&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;很多技术创业者看到 AWS 的存储账单后，第一反应是：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;为什么不买一台大硬盘服务器，然后自己部署 MinIO？&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;这个想法完全合理。&lt;/p&gt;
+&lt;p&gt;但你需要知道自己究竟在承担什么。&lt;/p&gt;
+&lt;h3 id=&#34;首先一个非常重要的变化&#34;&gt;首先，一个非常重要的变化&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;MinIO 原开源 GitHub 仓库已于 2026 年 4 月 25 日归档，不再维护。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;目前官方指向 AIStor Free 和 AIStor Enterprise 等替代产品。&lt;/p&gt;
+&lt;p&gt;这意味着，今天选择 MinIO，已经不能完全参考过去那些开源部署教程。&lt;/p&gt;
+&lt;p&gt;需要重新评估维护状态、安全更新、AGPLv3 许可证义务以及商业支持。&lt;/p&gt;
+&lt;h3 id=&#34;优点-5&#34;&gt;优点&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;数据完全由自己控制&lt;/li&gt;
+&lt;li&gt;S3 API 兼容&lt;/li&gt;
+&lt;li&gt;可以使用自有服务器和磁盘&lt;/li&gt;
+&lt;li&gt;局域网内可以获得很高的吞吐量&lt;/li&gt;
+&lt;li&gt;适合私有化部署&lt;/li&gt;
+&lt;li&gt;大规模稳定负载下可能拥有成本优势&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;缺点-5&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;自己部署意味着你需要负责：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;硬盘故障&lt;/li&gt;
+&lt;li&gt;数据冗余&lt;/li&gt;
+&lt;li&gt;网络故障&lt;/li&gt;
+&lt;li&gt;异地灾备&lt;/li&gt;
+&lt;li&gt;安全更新&lt;/li&gt;
+&lt;li&gt;容量扩展&lt;/li&gt;
+&lt;li&gt;数据恢复&lt;/li&gt;
+&lt;li&gt;监控告警&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;买了 10TB 硬盘，不代表你拥有了 10TB 可靠的生产存储。&lt;/p&gt;
+&lt;p&gt;冗余、备份和容灾都需要额外容量。&lt;/p&gt;
+&lt;p&gt;而且，&lt;strong&gt;数据冗余不等于数据备份。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;一次错误删除、错误脚本或者凭证泄露，仍然可能让你失去全部数据。&lt;/p&gt;
+&lt;h3 id=&#34;算一笔创业者经常忽略的账&#34;&gt;算一笔创业者经常忽略的账&lt;/h3&gt;
+&lt;p&gt;假设：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;托管对象存储：$150/月&lt;/li&gt;
+&lt;li&gt;自建服务器：$60/月&lt;/li&gt;
+&lt;li&gt;每月节省：$90&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;但如果你每个月需要花 3 小时维护存储系统，按每小时 $50 的工程时间计算：&lt;/p&gt;
+&lt;p&gt;你的真实成本已经变成了 $210。&lt;/p&gt;
+&lt;p&gt;还没有计算事故风险。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议-5&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;适合：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;已经拥有服务器和运维团队&lt;/li&gt;
+&lt;li&gt;企业私有化部署&lt;/li&gt;
+&lt;li&gt;内网 AI 训练集群&lt;/li&gt;
+&lt;li&gt;大规模、长期稳定的数据存储&lt;/li&gt;
+&lt;li&gt;有特殊数据主权需求的业务&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;不推荐早期个人开发者为了节省几十美元，就把自己变成存储系统管理员。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;对于创业者来说，最贵的资源通常不是磁盘，而是自己的时间。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;九juicefs它不是-s3-的竞争对手而是-s3-的另一种使用方式&#34;&gt;九、JuiceFS：它不是 S3 的竞争对手，而是 S3 的另一种使用方式&lt;/h2&gt;
+&lt;p&gt;官网：&lt;a href=&#34;https://juicefs.com/&#34;&gt;juicefs.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;JuiceFS 经常被放在对象存储的对比列表里。&lt;/p&gt;
+&lt;p&gt;但严格来说，它和前面的产品并不在同一个层级。&lt;/p&gt;
+&lt;p&gt;JuiceFS 是一个分布式文件系统。&lt;/p&gt;
+&lt;p&gt;它可以将底层的对象存储，转换为应用程序熟悉的文件系统。&lt;/p&gt;
+&lt;h3 id=&#34;普通对象存储的使用方式&#34;&gt;普通对象存储的使用方式&lt;/h3&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-3-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-3-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-3-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-3-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-3-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-3-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-3-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-3-4&#34;&gt;4&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;s3&lt;span style=&#34;color:#666&#34;&gt;.&lt;/span&gt;get_object(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    Bucket&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;datasets&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    Key&lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;images/001.jpg&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;使用-juicefs&#34;&gt;使用 JuiceFS&lt;/h3&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-4-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-4-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-4-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-4-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;with&lt;/span&gt; &lt;span style=&#34;color:#007020&#34;&gt;open&lt;/span&gt;(&lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;/mnt/datasets/images/001.jpg&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#4070a0&#34;&gt;&amp;#34;rb&amp;#34;&lt;/span&gt;) &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;as&lt;/span&gt; f:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    data &lt;span style=&#34;color:#666&#34;&gt;=&lt;/span&gt; f&lt;span style=&#34;color:#666&#34;&gt;.&lt;/span&gt;read()&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;你的应用不需要关心底层存储在哪里。&lt;/p&gt;
+&lt;p&gt;它看起来就像一个本地硬盘。&lt;/p&gt;
+&lt;h3 id=&#34;juicefs-的架构&#34;&gt;JuiceFS 的架构&lt;/h3&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-4&#34;&gt;4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-5&#34;&gt;5&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-6&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-6&#34;&gt;6&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-7&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-7&#34;&gt;7&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-8&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-8&#34;&gt;8&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-5-9&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-5-9&#34;&gt;9&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;       应用 / AI 训练任务
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;               │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        POSIX 文件系统
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;               │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            JuiceFS
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;           /       \
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          /         \
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;     元数据服务     对象存储
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    Redis/MySQL    S3/R2/MinIO&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id=&#34;优点-6&#34;&gt;优点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① POSIX 兼容&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;大量传统软件、Python 库、机器学习框架都可以直接使用，无需重写对象存储访问逻辑。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;② 多台服务器共享文件系统&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;多个训练节点、容器或者服务器可以挂载同一个文件系统。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 本地缓存&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;对于反复读取相同数据集的 AI 训练任务，本地 SSD 缓存可以显著减少重复远程读取。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;④ 存储和计算解耦&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;计算节点可以按需创建和销毁，数据依然保留在远端对象存储中。&lt;/p&gt;
+&lt;h3 id=&#34;缺点-6&#34;&gt;缺点&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;① 它并没有消除底层存储费用&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;你依然需要支付：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;对象存储费用&lt;/li&gt;
+&lt;li&gt;元数据数据库费用&lt;/li&gt;
+&lt;li&gt;API 请求费用&lt;/li&gt;
+&lt;li&gt;可能存在的网络传输费用&lt;/li&gt;
+&lt;li&gt;缓存磁盘费用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;② 多了一层需要维护的基础设施&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;尤其是社区版，元数据服务的可用性、备份和恢复非常重要。&lt;/p&gt;
+&lt;p&gt;如果元数据丢失，仅仅保留底层对象数据，并不能直接恢复原来的完整目录结构。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;③ 并不是所有文件访问模式都适合&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;随机写入、海量元数据操作以及高延迟跨区域访问，都需要进行实际性能测试。&lt;/p&gt;
+&lt;h3 id=&#34;我的建议-6&#34;&gt;我的建议&lt;/h3&gt;
+&lt;p&gt;如果你正在做：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AI 模型训练&lt;/li&gt;
+&lt;li&gt;分布式推理&lt;/li&gt;
+&lt;li&gt;Kubernetes 共享存储&lt;/li&gt;
+&lt;li&gt;大规模数据处理&lt;/li&gt;
+&lt;li&gt;多台 GPU 机器共享数据集&lt;/li&gt;
+&lt;li&gt;传统应用向云端迁移&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;JuiceFS 非常值得研究。&lt;/p&gt;
+&lt;p&gt;但如果你的需求只是用户上传头像，使用 JuiceFS 就属于过度设计。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;十七种方案横向对比&#34;&gt;十、七种方案横向对比&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;维度&lt;/th&gt;
+					&lt;th&gt;AWS S3&lt;/th&gt;
+					&lt;th&gt;R2&lt;/th&gt;
+					&lt;th&gt;Tigris&lt;/th&gt;
+					&lt;th&gt;Vercel Blob&lt;/th&gt;
+					&lt;th&gt;Railway&lt;/th&gt;
+					&lt;th&gt;MinIO&lt;/th&gt;
+					&lt;th&gt;JuiceFS&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;托管存储&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;自建为主&lt;/td&gt;
+					&lt;td&gt;依赖底层&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;免费出网&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;看服务器&lt;/td&gt;
+					&lt;td&gt;看底层&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;免费 API&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;有额度&lt;/td&gt;
+					&lt;td&gt;有额度&lt;/td&gt;
+					&lt;td&gt;有额度&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+					&lt;td&gt;自建承担&lt;/td&gt;
+					&lt;td&gt;看底层&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;S3 接口&lt;/td&gt;
+					&lt;td&gt;原生&lt;/td&gt;
+					&lt;td&gt;兼容&lt;/td&gt;
+					&lt;td&gt;兼容&lt;/td&gt;
+					&lt;td&gt;专有 SDK&lt;/td&gt;
+					&lt;td&gt;兼容&lt;/td&gt;
+					&lt;td&gt;兼容&lt;/td&gt;
+					&lt;td&gt;可用网关&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;POSIX 文件系统&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;❌&lt;/td&gt;
+					&lt;td&gt;✅&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;开发难度&lt;/td&gt;
+					&lt;td&gt;中&lt;/td&gt;
+					&lt;td&gt;低&lt;/td&gt;
+					&lt;td&gt;低&lt;/td&gt;
+					&lt;td&gt;极低&lt;/td&gt;
+					&lt;td&gt;低&lt;/td&gt;
+					&lt;td&gt;高&lt;/td&gt;
+					&lt;td&gt;较高&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;运维负担&lt;/td&gt;
+					&lt;td&gt;低&lt;/td&gt;
+					&lt;td&gt;低&lt;/td&gt;
+					&lt;td&gt;低&lt;/td&gt;
+					&lt;td&gt;极低&lt;/td&gt;
+					&lt;td&gt;极低&lt;/td&gt;
+					&lt;td&gt;高&lt;/td&gt;
+					&lt;td&gt;中高&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;最突出优势&lt;/td&gt;
+					&lt;td&gt;生态&lt;/td&gt;
+					&lt;td&gt;分发成本&lt;/td&gt;
+					&lt;td&gt;全球分布&lt;/td&gt;
+					&lt;td&gt;开发体验&lt;/td&gt;
+					&lt;td&gt;请求成本&lt;/td&gt;
+					&lt;td&gt;数据控制&lt;/td&gt;
+					&lt;td&gt;共享文件系统&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;这里比较的是产品原生主要能力，不包含额外网关、挂载工具及第三方服务。&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;十一如果我是创业者我会怎么选&#34;&gt;十一、如果我是创业者，我会怎么选？&lt;/h2&gt;
+&lt;h3 id=&#34;场景一一个人开发-ai-saas&#34;&gt;场景一：一个人开发 AI SaaS&lt;/h3&gt;
+&lt;p&gt;技术栈：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-6-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-6-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-6-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-6-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-6-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-6-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-6-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-6-4&#34;&gt;4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-6-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-6-5&#34;&gt;5&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Frontend: Next.js + Vercel
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Backend: Railway
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Database: PostgreSQL
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Storage: Cloudflare R2
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;CDN: Cloudflare&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;这是我很喜欢的一套组合。&lt;/p&gt;
+&lt;p&gt;不需要因为前端部署在 Vercel，就必须使用 Vercel Blob。&lt;/p&gt;
+&lt;p&gt;也不需要因为后端部署在 Railway，就必须使用 Railway Buckets。&lt;/p&gt;
+&lt;p&gt;选择每个平台最适合自己的部分。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;场景二ai-图片和视频生成产品&#34;&gt;场景二：AI 图片和视频生成产品&lt;/h3&gt;
+&lt;p&gt;优先考虑：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Cloudflare R2 / Tigris&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这类产品的特点是：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;文件体积大&lt;/li&gt;
+&lt;li&gt;用户重复访问&lt;/li&gt;
+&lt;li&gt;下载量高&lt;/li&gt;
+&lt;li&gt;流量难以预测&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;免费出网能够显著降低产品爆发式增长时的财务风险。&lt;/p&gt;
+&lt;p&gt;如果涉及大规模视频播放，还需要单独评估转码、流媒体协议、缓存策略以及平台服务条款。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;场景三企业级-b2b-saas&#34;&gt;场景三：企业级 B2B SaaS&lt;/h3&gt;
+&lt;p&gt;优先考虑：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;AWS S3&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;客户可能要求：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;数据区域限制&lt;/li&gt;
+&lt;li&gt;审计日志&lt;/li&gt;
+&lt;li&gt;权限隔离&lt;/li&gt;
+&lt;li&gt;长期归档&lt;/li&gt;
+&lt;li&gt;数据不可篡改&lt;/li&gt;
+&lt;li&gt;安全合规&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这时候，每个月节省 $50 已经不是最重要的事情。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;场景四大量私有文件和高频-api-请求&#34;&gt;场景四：大量私有文件和高频 API 请求&lt;/h3&gt;
+&lt;p&gt;优先考虑：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Railway Buckets&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;尤其是：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;文档协作&lt;/li&gt;
+&lt;li&gt;私有知识库&lt;/li&gt;
+&lt;li&gt;SaaS 文件附件&lt;/li&gt;
+&lt;li&gt;高频小文件读取&lt;/li&gt;
+&lt;li&gt;需要身份验证的文件分享&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;通过预签名 URL 让客户端直接访问 Bucket。&lt;/p&gt;
+&lt;p&gt;不要让应用服务器无意义地转发每一个文件。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;场景五全球化产品多区域部署&#34;&gt;场景五：全球化产品，多区域部署&lt;/h3&gt;
+&lt;p&gt;优先考虑：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tigris&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;如果你的计算节点分布在美国、欧洲和亚洲，用户也来自全球不同地区，Tigris 的数据分布机制值得进行实际测试。&lt;/p&gt;
+&lt;p&gt;尤其需要测试各区域的首次读取延迟、P95 延迟和跨区域一致性。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;场景六多-gpu-节点共享-ai-数据集&#34;&gt;场景六：多 GPU 节点，共享 AI 数据集&lt;/h3&gt;
+&lt;p&gt;优先考虑：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;JuiceFS + 对象存储 + 本地 NVMe 缓存&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这种情况下，你真正需要的可能已经不只是对象存储。&lt;/p&gt;
+&lt;p&gt;而是一个可以被多台计算节点共享、能够缓存热点数据、兼容现有训练代码的分布式文件系统。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;场景七我只有一个周末验证-mvp&#34;&gt;场景七：我只有一个周末验证 MVP&lt;/h3&gt;
+&lt;p&gt;优先考虑：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vercel Blob / Railway Buckets&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这个阶段，最重要的事情是找到第一个愿意付费的用户。&lt;/p&gt;
+&lt;p&gt;不是设计一个可以支撑千万用户的存储架构。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;十二比选择哪家存储更重要的-5-个建议&#34;&gt;十二、比选择哪家存储更重要的 5 个建议&lt;/h2&gt;
+&lt;h3 id=&#34;1-数据库里尽量不要存储服务商的完整-url&#34;&gt;1. 数据库里尽量不要存储服务商的完整 URL&lt;/h3&gt;
+&lt;p&gt;不推荐：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-7-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-7-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;https://xxx.r2.dev/uploads/abc.png&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;更推荐：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-8-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-8-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;uploads/abc.png&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;数据库保存 Object Key，访问地址由应用根据配置生成。&lt;/p&gt;
+&lt;p&gt;有条件的话，使用自己的资源域名：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-9-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-9-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;https://cdn.yourdomain.com/uploads/abc.png&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;未来更换存储服务商时，不需要批量修改几百万条数据库记录。&lt;/p&gt;
+&lt;h3 id=&#34;2-封装自己的-storage-adapter&#34;&gt;2. 封装自己的 Storage Adapter&lt;/h3&gt;
+&lt;p&gt;业务层只需要依赖几个基础操作：&lt;/p&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-10-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-10-1&#34;&gt;1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-10-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-10-2&#34;&gt;2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-10-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-10-3&#34;&gt;3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-10-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-10-4&#34;&gt;4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-10-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-10-5&#34;&gt;5&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-typescript&#34; data-lang=&#34;typescript&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;interface&lt;/span&gt; Storage {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  upload(key: &lt;span style=&#34;color:#902000&#34;&gt;string&lt;/span&gt;, data: &lt;span style=&#34;color:#902000&#34;&gt;Buffer&lt;/span&gt;)&lt;span style=&#34;color:#666&#34;&gt;:&lt;/span&gt; Promise&amp;lt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;void&lt;/span&gt;&amp;gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#007020;font-weight:bold&#34;&gt;delete&lt;/span&gt;(key: &lt;span style=&#34;color:#902000&#34;&gt;string&lt;/span&gt;)&lt;span style=&#34;color:#666&#34;&gt;:&lt;/span&gt; Promise&amp;lt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;void&lt;/span&gt;&amp;gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  getUrl(key: &lt;span style=&#34;color:#902000&#34;&gt;string&lt;/span&gt;)&lt;span style=&#34;color:#666&#34;&gt;:&lt;/span&gt; Promise&amp;lt;&lt;span style=&#34;color:#062873;font-weight:bold&#34;&gt;string&lt;/span&gt;&amp;gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;不要让整个应用到处充斥某一家服务商的 SDK。&lt;/p&gt;
+&lt;p&gt;你不需要过度抽象，但应该保留迁移的能力。&lt;/p&gt;
+&lt;h3 id=&#34;3-优先使用客户端直传和直下&#34;&gt;3. 优先使用客户端直传和直下&lt;/h3&gt;
+&lt;p&gt;不要让大文件经过你的业务服务器。&lt;/p&gt;
+&lt;p&gt;通过短期预签名 URL、权限验证和上传限制，让客户端直接访问对象存储。&lt;/p&gt;
+&lt;p&gt;既能降低流量成本，也能减少内存占用和服务器压力。&lt;/p&gt;
+&lt;h3 id=&#34;4-设置生命周期规则&#34;&gt;4. 设置生命周期规则&lt;/h3&gt;
+&lt;p&gt;AI 产品尤其容易积累大量无价值的数据：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;临时上传文件&lt;/li&gt;
+&lt;li&gt;失败任务的中间产物&lt;/li&gt;
+&lt;li&gt;未完成的分片上传&lt;/li&gt;
+&lt;li&gt;用户从未下载的生成结果&lt;/li&gt;
+&lt;li&gt;过期缓存&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;根据产品承诺和数据保留要求，设置自动清理策略。&lt;/p&gt;
+&lt;p&gt;最便宜的存储，是不再保存没有价值的数据。&lt;/p&gt;
+&lt;h3 id=&#34;5-不要把高持久性当成备份&#34;&gt;5. 不要把高持久性当成备份&lt;/h3&gt;
+&lt;p&gt;即使服务商提供极高的数据持久性，也无法替你解决所有问题。&lt;/p&gt;
+&lt;p&gt;误删除、应用 Bug、凭证泄露、账户异常，都可能导致数据损失。&lt;/p&gt;
+&lt;p&gt;重要的数据应该有独立的备份和经过测试的恢复方案。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;最后给创业者一个简单的决策树&#34;&gt;最后，给创业者一个简单的决策树&lt;/h2&gt;
+&lt;div class=&#34;highlight-container&#34;&gt;
+
+  &lt;button class=&#34;copy-code-btn outline&#34;&gt;Copy&lt;/button&gt;
+
+  
+  &lt;div class=&#34;highlight&#34;&gt;&lt;div style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;
+&lt;table style=&#34;border-spacing:0;padding:0;margin:0;border:0;&#34;&gt;&lt;tr&gt;&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-1&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-1&#34;&gt; 1&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-2&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-2&#34;&gt; 2&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-3&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-3&#34;&gt; 3&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-4&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-4&#34;&gt; 4&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-5&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-5&#34;&gt; 5&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-6&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-6&#34;&gt; 6&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-7&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-7&#34;&gt; 7&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-8&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-8&#34;&gt; 8&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-9&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-9&#34;&gt; 9&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-10&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-10&#34;&gt;10&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-11&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-11&#34;&gt;11&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-12&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-12&#34;&gt;12&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-13&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-13&#34;&gt;13&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-14&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-14&#34;&gt;14&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-15&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-15&#34;&gt;15&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-16&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-16&#34;&gt;16&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-17&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-17&#34;&gt;17&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-18&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-18&#34;&gt;18&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-19&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-19&#34;&gt;19&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-20&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-20&#34;&gt;20&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-21&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-21&#34;&gt;21&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-22&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-22&#34;&gt;22&lt;/a&gt;
+&lt;/span&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34; id=&#34;hl-11-23&#34;&gt;&lt;a style=&#34;outline:none;text-decoration:none;color:inherit&#34; href=&#34;#hl-11-23&#34;&gt;23&lt;/a&gt;
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style=&#34;vertical-align:top;padding:0;margin:0;border:0;;width:100%&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; style=&#34;background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;你需要 POSIX 文件系统吗？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;│
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;├── 是 → JuiceFS + 对象存储
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;│
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;└── 否
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ├── 必须私有化部署？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │   └── 评估 MinIO / AIStor 等自建方案
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ├── 深度依赖 AWS 或企业合规？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │   └── AWS S3
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ├── 大量公开图片、文件下载？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │   └── Cloudflare R2
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ├── 全球多区域数据访问？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │   └── Tigris
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ├── 高频请求、私有文件？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │   └── Railway Buckets
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    │
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    └── 只想尽快上线 MVP？
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        └── Vercel Blob&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;如果一定要我给出一个主观结论：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;默认首选：Cloudflare R2&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;最值得关注：Tigris&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;最被低估：Railway Buckets&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开发体验优先：Vercel Blob&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;企业级首选：AWS S3&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;私有化部署：审慎评估 MinIO / AIStor&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI 分布式文件系统：JuiceFS&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;但没有任何一种方案适合所有创业公司。&lt;/p&gt;
+&lt;p&gt;在产品还没有用户的时候，开发效率比存储单价重要。&lt;/p&gt;
+&lt;p&gt;在产品开始增长的时候，单位经济模型比开发体验重要。&lt;/p&gt;
+&lt;p&gt;在产品进入企业市场之后，数据安全和可靠性可能比价格更重要。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;创业者真正应该追求的，不是找到全世界最便宜的对象存储，而是找到一个不会因为产品成功，反而让自己亏钱的存储架构。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;你现在用的是哪家对象存储？每个月的账单是多少？&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;参考资料&#34;&gt;参考资料&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://aws.amazon.com/s3/pricing/&#34;&gt;AWS S3 官方定价&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://developers.cloudflare.com/r2/pricing/&#34;&gt;Cloudflare R2 官方定价&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://developers.cloudflare.com/r2/api/s3/api/&#34;&gt;Cloudflare R2 S3 API 兼容性&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.tigrisdata.com/pricing/&#34;&gt;Tigris 官方定价&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://www.tigrisdata.com/docs/concepts/consistency/&#34;&gt;Tigris 数据一致性&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://vercel.com/docs/vercel-blob/usage-and-pricing&#34;&gt;Vercel Blob 官方定价&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://docs.railway.com/storage-buckets/billing&#34;&gt;Railway Buckets 官方定价&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://github.com/minio/minio&#34;&gt;MinIO GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://juicefs.com/docs/community/introduction/&#34;&gt;JuiceFS 官方架构介绍&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      
+    </item>
     
     <item>
       <title>基于OpenObserve和Fluent Bit搭建企业日志服务平台</title>

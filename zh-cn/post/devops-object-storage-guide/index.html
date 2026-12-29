@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-cn" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+    同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南 - 丸子有记 · DevOps 与独立开发
+    </title>
+  
+
+  
+  
+  
+  <link rel="alternate" hreflang="zh-cn" href="https://wanzi.dev/zh-cn/post/devops-object-storage-guide/" />
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.166.0" />
+
+
+<link rel="canonical" href="https://wanzi.dev/zh-cn/post/devops-object-storage-guide/" />
+
+
+
+
+<meta name="author" content="wanzi" /><meta name="description" content="以 1TB 存储和每月 10TB 下载为例，对比 AWS S3、Cloudflare R2、Tigris、Vercel Blob、Railway Buckets、MinIO 和 JuiceFS 的费用、架构和适用场景。" />
+
+
+
+
+
+  
+
+
+
+
+
+
+<meta name="keywords" content="对象存储, AWS, Cloudflare R2, Tigris, Vercel Blob, Railway, MinIO, JuiceFS" />
+
+
+<meta property="og:url" content="https://wanzi.dev/zh-cn/post/devops-object-storage-guide/">
+	<meta property="og:site_name" content="丸子有记 · DevOps 与独立开发">
+	<meta property="og:title" content="同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南">
+	<meta property="og:description" content="以 1TB 存储和每月 10TB 下载为例，对比 AWS S3、Cloudflare R2、Tigris、Vercel Blob、Railway Buckets、MinIO 和 JuiceFS 的费用、架构和适用场景。">
+	<meta property="og:locale" content="zh_cn">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-29T20:48:00+08:00">
+		<meta property="article:modified_time" content="2026-12-29T20:48:00+08:00">
+		<meta property="article:tag" content="对象存储">
+		<meta property="article:tag" content="Aws">
+		<meta property="article:tag" content="Cloudflare R2">
+		<meta property="article:tag" content="Tigris">
+		<meta property="article:tag" content="Vercel Blob">
+		<meta property="article:tag" content="Railway">
+
+	<meta itemprop="name" content="同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南">
+	<meta itemprop="description" content="以 1TB 存储和每月 10TB 下载为例，对比 AWS S3、Cloudflare R2、Tigris、Vercel Blob、Railway Buckets、MinIO 和 JuiceFS 的费用、架构和适用场景。">
+	<meta itemprop="datePublished" content="2026-12-29T20:48:00+08:00">
+	<meta itemprop="dateModified" content="2026-12-29T20:48:00+08:00">
+	<meta itemprop="wordCount" content="7821">
+	<meta itemprop="keywords" content="对象存储,Aws,Cloudflare R2,Tigris,Vercel Blob,Railway,MinIO,JuiceFS">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南">
+	<meta name="twitter:description" content="以 1TB 存储和每月 10TB 下载为例，对比 AWS S3、Cloudflare R2、Tigris、Vercel Blob、Railway Buckets、MinIO 和 JuiceFS 的费用、架构和适用场景。">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+
+
+
+
+<link rel="stylesheet" href="/css/wanzi.min.4c8639717e424bdb27ce7a3689d2d135a60df5dd037d3712b202adc214551e98.css" integrity="sha256-TIY5cX5CS9snzno2idLRNaYN9d0DfTcSsgKtwhRVHpg=" media="screen"
+  crossorigin="anonymous">
+
+
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="/zh-cn/" aria-label="丸子有记">
+  <svg viewBox="0 0 104 44" width="100" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 16Q14 4 13 11C12 19 5 39 11 36S30 10 29 13C13 62 41 18 42 8C43 3 37 13 39 20Q41 24 47 21M53 20C49 13 37 30 42 31Q46 32 53 20Q46 39 62 19L58 29C74 11 69 19 67 25S69 30 75 24M74 20L85 17L74 30Q80 27 87 29M93 17Q82 37 99 24"/>
+    <path d="M34 39Q54 33 85 35" stroke-width="1.5"/>
+    <circle cx="96" cy="10" r="2.6" stroke="none" fill="var(--accent)"/>
+  </svg>
+</a>
+<nav class="wide-nav" aria-label="菜单">
+  
+  
+
+  
+    
+    <a href="/zh-cn/post/" >文章</a>
+  
+
+  
+    
+    <a href="/zh-cn/tags/" >标签</a>
+  
+
+  
+    
+    <a href="/zh-cn/categories/" >专题</a>
+  
+
+  
+    
+    <a href="/zh-cn/about/" >关于</a>
+  
+
+
+</nav>
+<div class="site-tools">
+  
+    
+      <a href="/" lang="en" hreflang="en" title="English">EN</a>
+    
+  
+  <button type="button" class="theme-toggle" aria-label="切换明暗模式">
+    
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  </button>
+</div>
+
+    <div class="mobile-header">
+  <button type="button" id="menu-toggle" aria-controls="mobile-menu" aria-haspopup="dialog" aria-label="菜单">
+    
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+  </button>
+  <dialog id="mobile-menu" aria-label="菜单">
+    <form method="dialog">
+      <button type="submit" aria-label="关闭菜单" autofocus>×</button>
+    </form>
+    <nav aria-label="菜单">
+      <a href="/zh-cn/">丸子有记</a>
+      
+  
+
+  
+    
+    <a href="/zh-cn/post/" >文章</a>
+  
+
+  
+    
+    <a href="/zh-cn/tags/" >标签</a>
+  
+
+  
+    
+    <a href="/zh-cn/categories/" >专题</a>
+  
+
+  
+    
+    <a href="/zh-cn/about/" >关于</a>
+  
+
+
+    </nav>
+  </dialog>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    <div class="content-wrapper">
+    <aside class="left-sidebar">
+      
+<nav class="toc" id="toc">
+    <div class="toc-title">文章目录</div>
+    <div class="toc-content custom-scrollbar">
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#一先算一笔让你重新思考架构的账">一、先算一笔让你重新思考架构的账</a></li>
+    <li><a href="#二搞懂对象存储的商业模式">二、搞懂对象存储的商业模式</a>
+      <ul>
+        <li><a href="#1-storage存储费用">1. Storage：存储费用</a></li>
+        <li><a href="#2-egress出网流量费用">2. Egress：出网流量费用</a></li>
+        <li><a href="#3-api-requests请求费用">3. API Requests：请求费用</a></li>
+        <li><a href="#4-retrieval数据取回费用">4. Retrieval：数据取回费用</a></li>
+      </ul>
+    </li>
+    <li><a href="#三aws-s3行业标准但不一定是创业公司的最优解">三、AWS S3：行业标准，但不一定是创业公司的最优解</a>
+      <ul>
+        <li><a href="#价格">价格</a></li>
+        <li><a href="#优点">优点</a></li>
+        <li><a href="#缺点">缺点</a></li>
+        <li><a href="#我的建议">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#四cloudflare-r2大多数独立开发者应该优先考虑的方案">四、Cloudflare R2：大多数独立开发者应该优先考虑的方案</a>
+      <ul>
+        <li><a href="#价格-1">价格</a></li>
+        <li><a href="#优点-1">优点</a></li>
+        <li><a href="#缺点-1">缺点</a></li>
+        <li><a href="#我的建议-1">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#五tigris比很多人想象中更值得关注的产品">五、Tigris：比很多人想象中更值得关注的产品</a>
+      <ul>
+        <li><a href="#价格-2">价格</a></li>
+        <li><a href="#优点-2">优点</a></li>
+        <li><a href="#缺点-2">缺点</a></li>
+        <li><a href="#我的建议-2">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#六vercel-blob你买的其实是开发时间">六、Vercel Blob：你买的其实是开发时间</a>
+      <ul>
+        <li><a href="#价格-3">价格</a></li>
+        <li><a href="#优点-3">优点</a></li>
+        <li><a href="#缺点-3">缺点</a></li>
+        <li><a href="#我的建议-3">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#七railway-buckets一个被低估的选择">七、Railway Buckets：一个被低估的选择</a>
+      <ul>
+        <li><a href="#价格-4">价格</a></li>
+        <li><a href="#优点-4">优点</a></li>
+        <li><a href="#缺点-4">缺点</a></li>
+        <li><a href="#我的建议-4">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#八minio开源免费可能是最昂贵的选择">八、MinIO：开源免费，可能是最昂贵的选择</a>
+      <ul>
+        <li><a href="#首先一个非常重要的变化">首先，一个非常重要的变化</a></li>
+        <li><a href="#优点-5">优点</a></li>
+        <li><a href="#缺点-5">缺点</a></li>
+        <li><a href="#算一笔创业者经常忽略的账">算一笔创业者经常忽略的账</a></li>
+        <li><a href="#我的建议-5">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#九juicefs它不是-s3-的竞争对手而是-s3-的另一种使用方式">九、JuiceFS：它不是 S3 的竞争对手，而是 S3 的另一种使用方式</a>
+      <ul>
+        <li><a href="#普通对象存储的使用方式">普通对象存储的使用方式</a></li>
+        <li><a href="#使用-juicefs">使用 JuiceFS</a></li>
+        <li><a href="#juicefs-的架构">JuiceFS 的架构</a></li>
+        <li><a href="#优点-6">优点</a></li>
+        <li><a href="#缺点-6">缺点</a></li>
+        <li><a href="#我的建议-6">我的建议</a></li>
+      </ul>
+    </li>
+    <li><a href="#十七种方案横向对比">十、七种方案横向对比</a></li>
+    <li><a href="#十一如果我是创业者我会怎么选">十一、如果我是创业者，我会怎么选？</a>
+      <ul>
+        <li><a href="#场景一一个人开发-ai-saas">场景一：一个人开发 AI SaaS</a></li>
+        <li><a href="#场景二ai-图片和视频生成产品">场景二：AI 图片和视频生成产品</a></li>
+        <li><a href="#场景三企业级-b2b-saas">场景三：企业级 B2B SaaS</a></li>
+        <li><a href="#场景四大量私有文件和高频-api-请求">场景四：大量私有文件和高频 API 请求</a></li>
+        <li><a href="#场景五全球化产品多区域部署">场景五：全球化产品，多区域部署</a></li>
+        <li><a href="#场景六多-gpu-节点共享-ai-数据集">场景六：多 GPU 节点，共享 AI 数据集</a></li>
+        <li><a href="#场景七我只有一个周末验证-mvp">场景七：我只有一个周末验证 MVP</a></li>
+      </ul>
+    </li>
+    <li><a href="#十二比选择哪家存储更重要的-5-个建议">十二、比选择哪家存储更重要的 5 个建议</a>
+      <ul>
+        <li><a href="#1-数据库里尽量不要存储服务商的完整-url">1. 数据库里尽量不要存储服务商的完整 URL</a></li>
+        <li><a href="#2-封装自己的-storage-adapter">2. 封装自己的 Storage Adapter</a></li>
+        <li><a href="#3-优先使用客户端直传和直下">3. 优先使用客户端直传和直下</a></li>
+        <li><a href="#4-设置生命周期规则">4. 设置生命周期规则</a></li>
+        <li><a href="#5-不要把高持久性当成备份">5. 不要把高持久性当成备份</a></li>
+      </ul>
+    </li>
+    <li><a href="#最后给创业者一个简单的决策树">最后，给创业者一个简单的决策树</a>
+      <ul>
+        <li><a href="#参考资料">参考资料</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+  </nav>
+
+
+    </aside>
+
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">同样存 1TB 文件，为什么有人每月花 $15，有人却花 $900？创业者必读的对象存储选型指南</h1>
+          <div class="post-meta-list">
+  <div class="post-meta-item post-meta-author">
+    
+<svg aria-hidden="true" class="lucide lucide-user-round-pen hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M2 21a8 8 0 0 1 10.821-7.487"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="8" r="5"/></svg>
+    <a href="/zh-cn/about">
+      <span class="post-meta-author-name">
+        wanzi
+      </span>
+    </a>
+    
+  </div>
+
+  <div class="post-meta-item post-meta-time">
+    
+<svg aria-hidden="true" class="lucide lucide-calendar-days hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+    <time datetime=" 2026-12-29">
+      2026-12-29
+    </time>
+
+
+    
+
+  </div>
+
+
+  <div class="post-meta__right">
+    <span class="post-meta-more">
+      约 7821 字 -
+      预计阅读 16 分钟
+      
+      
+      </span>
+
+    <div class="post-meta-item post-meta-category">
+      
+        <a href="https://wanzi.dev/zh-cn/categories/devops/">devops</a>
+    </div>
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <p>如果你正在做一款 AI 产品、独立 SaaS、图片社区，或者视频生成工具，有一个很容易被忽略的成本黑洞：</p>
+<p><strong>对象存储（Object Storage）。</strong></p>
+<p>大多数创业者选型的时候，第一反应是：</p>
+<ul>
+<li>AWS S3 最成熟，直接用。</li>
+<li>Cloudflare R2 免费流量，闭眼选。</li>
+<li>MinIO 开源免费，自己部署。</li>
+<li>项目已经在 Vercel 或 Railway 上，顺手用它们的存储。</li>
+</ul>
+<p>但当你的产品真正开始增长，你会发现：</p>
+<p><strong>存储文件本身可能是整张账单里最便宜的部分。</strong></p>
+<p>真正贵的是用户每一次查看图片、下载文件、播放视频，以及你的 AI 服务反复读取数据。</p>
+<p>今天深入对比 7 个方案：</p>
+<ul>
+<li>Amazon S3</li>
+<li>Cloudflare R2</li>
+<li>Tigris</li>
+<li>Vercel Blob</li>
+<li>Railway Buckets</li>
+<li>MinIO</li>
+<li>JuiceFS</li>
+</ul>
+<p>从价格、架构、开发体验、运维成本和未来扩展性，聊聊创业者到底应该怎么选。</p>
+<hr>
+<h2 id="一先算一笔让你重新思考架构的账">一、先算一笔让你重新思考架构的账</h2>
+<p>假设你做了一款 AI 图片生成产品。</p>
+<p>目前有：</p>
+<ul>
+<li>10,000 名月活用户</li>
+<li>1TB 图片存储</li>
+<li>每月 10TB 下载流量</li>
+<li>每月 100 万次写入</li>
+<li>每月 1,000 万次读取</li>
+</ul>
+<p>这并不是一个特别大的产品。</p>
+<p>但不同的存储方案，账单可能完全不同。</p>
+<table>
+	<thead>
+			<tr>
+					<th>产品</th>
+					<th style="text-align: right">存储成本</th>
+					<th style="text-align: right">出网成本</th>
+					<th style="text-align: right">请求成本</th>
+					<th style="text-align: right">月度合计</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>AWS S3</td>
+					<td style="text-align: right">$23</td>
+					<td style="text-align: right">$891</td>
+					<td style="text-align: right">$9</td>
+					<td style="text-align: right"><strong>$923</strong></td>
+			</tr>
+			<tr>
+					<td>Cloudflare R2</td>
+					<td style="text-align: right">$14.85</td>
+					<td style="text-align: right">$0</td>
+					<td style="text-align: right">$0</td>
+					<td style="text-align: right"><strong>$14.85</strong></td>
+			</tr>
+			<tr>
+					<td>Tigris</td>
+					<td style="text-align: right">$19.90</td>
+					<td style="text-align: right">$0</td>
+					<td style="text-align: right">$9.90</td>
+					<td style="text-align: right"><strong>$29.80</strong></td>
+			</tr>
+			<tr>
+					<td>Railway Buckets</td>
+					<td style="text-align: right">$15</td>
+					<td style="text-align: right">$0</td>
+					<td style="text-align: right">$0</td>
+					<td style="text-align: right"><strong>$15</strong></td>
+			</tr>
+			<tr>
+					<td>Vercel Blob</td>
+					<td style="text-align: right">$23</td>
+					<td style="text-align: right">$500</td>
+					<td style="text-align: right">另计</td>
+					<td style="text-align: right"><strong>$523+</strong></td>
+			</tr>
+			<tr>
+					<td>MinIO</td>
+					<td style="text-align: right">自备磁盘</td>
+					<td style="text-align: right">取决于服务器</td>
+					<td style="text-align: right">自行承担</td>
+					<td style="text-align: right">不固定</td>
+			</tr>
+			<tr>
+					<td>JuiceFS</td>
+					<td style="text-align: right">底层存储费用</td>
+					<td style="text-align: right">取决于架构</td>
+					<td style="text-align: right">另计</td>
+					<td style="text-align: right">不固定</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>计算口径：按 1TB≈1,000GB、标准热存储、直接公网下载估算；AWS 以美国东部常见价格为例，假设共享的 100GB 免费出网额度尚未使用。R2、Tigris 均计入免费存储和请求额度。Vercel 按示例地区按量价格估算，未计套餐抵扣、CDN 请求及回源费用。未包含应用服务器、额外 CDN、税费及平台最低消费。</em></p>
+<p><em>价格核对时间：2026 年 12 月 29 日。Cloudflare 已宣布 R2 Standard 将从 $0.015 调整至 $0.0185/GB/月，新订阅于 2027 年 1 月 1 日起生效，现有按量订阅于 2027 年 3 月 15 日起调整。</em></p>
+<p>同样的业务规模，每个月可能相差 <strong>$900</strong>。</p>
+<p>一年就是超过 $10,000。</p>
+<p>对于一家刚起步的 Bootstrap 公司，这笔钱可能比整个数据库、服务器和监控系统加起来还贵。</p>
+<p>而最值得关注的是，这个差距会随着用户增长继续放大。</p>
+<hr>
+<h2 id="二搞懂对象存储的商业模式">二、搞懂对象存储的商业模式</h2>
+<p>在比较产品之前，你需要先理解四种费用。</p>
+<h3 id="1-storage存储费用">1. Storage：存储费用</h3>
+<p>你的文件放在那里，每个月需要付多少钱。</p>
+<p>这是所有人都会关注的指标，也是最容易误导你的指标。</p>
+<h3 id="2-egress出网流量费用">2. Egress：出网流量费用</h3>
+<p>用户每下载一次文件，你需要付多少钱。</p>
+<p>对于图片、视频、AI 生成内容和文件分享产品，这是最容易失控的部分。</p>
+<h3 id="3-api-requests请求费用">3. API Requests：请求费用</h3>
+<p>每一次上传、读取、列举文件、查询元数据，都可能产生费用。</p>
+<p>如果你的业务包含海量小文件，这部分甚至可能超过存储费用。</p>
+<h3 id="4-retrieval数据取回费用">4. Retrieval：数据取回费用</h3>
+<p>某些低频存储和归档存储虽然单价很低，但读取时需要额外付费，还可能存在最低存储期限。</p>
+<p>所以，真正应该比较的是：</p>
+<p><strong>总成本 = 存储 + 出网 + API 请求 + 数据取回 + 运维 + 工程成本。</strong></p>
+<p>而不是官网首页那个最便宜的数字。</p>
+<hr>
+<h2 id="三aws-s3行业标准但不一定是创业公司的最优解">三、AWS S3：行业标准，但不一定是创业公司的最优解</h2>
+<p>官网：<a href="https://aws.amazon.com/s3/">aws.amazon.com/s3</a></p>
+<p>AWS S3 几乎定义了现代对象存储的 API 标准。</p>
+<p>今天我们说某个产品支持 S3，其实很多时候是在说它兼容 AWS 的接口。</p>
+<h3 id="价格">价格</h3>
+<p>以美国东部 S3 Standard 为例：</p>
+<ul>
+<li>存储：$0.023/GB/月</li>
+<li>公网出网：首档约 $0.09/GB</li>
+<li>100 万次 PUT：$5</li>
+<li>100 万次 GET：$0.40</li>
+</ul>
+<h3 id="优点">优点</h3>
+<p><strong>① 生态系统无可匹敌</strong></p>
+<p>Lambda、CloudFront、IAM、Athena、Glue、SageMaker 等服务可以直接与 S3 集成。</p>
+<p>如果你的基础设施已经全部建立在 AWS 上，S3 的价值远远不止存储。</p>
+<p><strong>② 完整的数据生命周期管理</strong></p>
+<p>从热数据到长期归档：</p>
+<ul>
+<li>S3 Standard</li>
+<li>Intelligent-Tiering</li>
+<li>Standard-IA</li>
+<li>Glacier Instant Retrieval</li>
+<li>Glacier Flexible Retrieval</li>
+<li>Glacier Deep Archive</li>
+</ul>
+<p>你可以根据数据的冷热程度，自动降低长期存储成本。</p>
+<p><strong>③ 企业级安全和治理</strong></p>
+<p>包括版本控制、Object Lock、跨区域复制、精细权限管理及审计能力。</p>
+<p>对于金融、医疗、企业 SaaS，这些可能比价格重要得多。</p>
+<h3 id="缺点">缺点</h3>
+<p><strong>① 公网出网费用昂贵</strong></p>
+<p>如果你做的是一个面向消费者的内容分发产品，用户越活跃，账单越高。</p>
+<p><strong>② 定价体系复杂</strong></p>
+<p>跨区域复制、KMS 请求、数据取回、网络传输，都可能产生额外费用。</p>
+<p><strong>③ 容易形成生态锁定</strong></p>
+<p>单纯迁移文件并不难。</p>
+<p>真正难迁移的是围绕 S3 构建的一整套 IAM、事件通知、数据处理和权限体系。</p>
+<h3 id="我的建议">我的建议</h3>
+<p>适合：</p>
+<ul>
+<li>已经深度使用 AWS 的团队</li>
+<li>企业级 SaaS</li>
+<li>数据仓库、数据湖</li>
+<li>长期数据归档</li>
+<li>有严格合规要求的业务</li>
+</ul>
+<p>但如果你只是做一个图片生成网站，我不会默认推荐 S3。</p>
+<p>一个重要的例外是：<strong>如果你的计算服务就在 AWS 同一区域，S3 到同区域 AWS 服务的数据传输通常免费。</strong></p>
+<p>这时候，S3 的成本竞争力会完全不同。使用 CloudFront 分发也应单独计算，而不是直接套用公网出网价格。</p>
+<hr>
+<h2 id="四cloudflare-r2大多数独立开发者应该优先考虑的方案">四、Cloudflare R2：大多数独立开发者应该优先考虑的方案</h2>
+<p>官网：<a href="https://www.cloudflare.com/developer-platform/products/r2/">cloudflare.com/r2</a></p>
+<p>R2 最有杀伤力的地方只有两个字：</p>
+<p><strong>免出网。</strong></p>
+<p>它直接改变了对象存储的成本模型。</p>
+<h3 id="价格-1">价格</h3>
+<ul>
+<li>标准存储：$0.015/GB/月，已宣布调整至 $0.0185</li>
+<li>出网流量：$0</li>
+<li>100 万次 Class A 操作：$4.50</li>
+<li>100 万次 Class B 操作：$0.36</li>
+</ul>
+<p>每月还有：</p>
+<ul>
+<li>10GB 免费存储</li>
+<li>100 万次免费 Class A 操作</li>
+<li>1,000 万次免费 Class B 操作</li>
+</ul>
+<h3 id="优点-1">优点</h3>
+<p><strong>① 用户增长不再直接推高出网账单</strong></p>
+<p>无论用户下载的是一张图片，还是一个大型安装包，R2 都不收取按 GB 计算的出网费用。</p>
+<p>这对于内容型产品非常重要。</p>
+<p><strong>② 与 Cloudflare 生态深度集成</strong></p>
+<p>你可以组合使用：</p>
+<ul>
+<li>R2：文件存储</li>
+<li>Workers：鉴权和业务逻辑</li>
+<li>CDN：缓存和分发</li>
+<li>WAF：安全防护</li>
+<li>自定义域名：资源访问</li>
+</ul>
+<p>对于小团队，这套架构非常有吸引力。</p>
+<p><strong>③ S3 API 兼容</strong></p>
+<p>大部分基础操作可以继续使用 AWS SDK。</p>
+<p>迁移已有上传下载逻辑的成本通常不高。</p>
+<h3 id="缺点-1">缺点</h3>
+<p><strong>① 免费流量不代表免费请求</strong></p>
+<p>假设每个月有 10 亿次实际到达 R2 的 Class B 请求。</p>
+<p>扣除免费额度后，读取费用依然约为：</p>
+<p><strong>$356.40/月。</strong></p>
+<p>如果你的产品是地图瓦片、海量缩略图、小文件服务，缓存策略非常重要。</p>
+<p><strong>② 并不是完整的 AWS S3</strong></p>
+<p>部分 API 和高级功能存在差异，例如 AWS S3 的桶版本控制接口。</p>
+<p>如果你依赖高级 S3 功能，迁移前必须逐项验证。</p>
+<p><strong>③ 全球网络不等于所有文件都在全球复制</strong></p>
+<p>R2 可以利用 Cloudflare 的边缘网络进行缓存，但缓存命中和首次回源是两种不同的体验。</p>
+<h3 id="我的建议-1">我的建议</h3>
+<p>如果你正在开发：</p>
+<ul>
+<li>AI 图片生成产品</li>
+<li>图床</li>
+<li>文件分享工具</li>
+<li>数字商品下载</li>
+<li>用户生成内容平台</li>
+<li>独立开发者 SaaS</li>
+</ul>
+<p><strong>R2 是我最先评估的方案。</strong></p>
+<p>尤其是已经使用 Cloudflare DNS、Workers 和 CDN 的项目。</p>
+<hr>
+<h2 id="五tigris比很多人想象中更值得关注的产品">五、Tigris：比很多人想象中更值得关注的产品</h2>
+<p>官网：<a href="https://www.tigrisdata.com/">tigrisdata.com</a></p>
+<p>如果说 R2 最大的卖点是免费出网，那么 Tigris 更有意思的地方是：</p>
+<p><strong>它试图让对象存储本身具备全球分布能力。</strong></p>
+<p>传统对象存储通常要求你先选择一个 Region。</p>
+<p>例如，你把数据放在美国东部，那么亚洲用户第一次访问这些数据时，可能需要跨越半个地球。</p>
+<p>Tigris 的 Global 模式会根据访问模式动态分布数据。</p>
+<h3 id="价格-2">价格</h3>
+<ul>
+<li>标准存储：$0.02/GB/月</li>
+<li>出网流量：$0</li>
+<li>100 万次 Class A 请求：$5</li>
+<li>100 万次 Class B 请求：$0.50</li>
+<li>免费存储：5GB</li>
+<li>每月免费请求：1 万次 Class A、10 万次 Class B</li>
+</ul>
+<p>同时提供低频和归档存储。</p>
+<h3 id="优点-2">优点</h3>
+<p><strong>① 面向全球用户的存储架构</strong></p>
+<p>不需要像传统架构那样，从第一天就手动规划多个区域的复制策略。</p>
+<p>对于用户分布在世界各地的产品，非常有价值。</p>
+<p><strong>② 免费出网</strong></p>
+<p>尤其适合跨云计算、分布式 AI 推理和全球文件访问。</p>
+<p><strong>③ 支持 Bucket Forking</strong></p>
+<p>这是一个非常值得 AI 开发者关注的功能。</p>
+<p>你可以基于已有 Bucket 创建分支，用于：</p>
+<ul>
+<li>创建测试环境</li>
+<li>创建数据集实验分支</li>
+<li>AI 模型训练实验</li>
+<li>开发环境数据隔离</li>
+</ul>
+<p>它让对象存储具备了一些类似 Git 分支的使用体验。</p>
+<p><strong>④ 支持多种数据分布策略</strong></p>
+<p>包括：</p>
+<ul>
+<li>Global</li>
+<li>Single-region</li>
+<li>Multi-region</li>
+<li>Dual-region</li>
+</ul>
+<p>可以根据业务需求，在访问延迟、数据位置与一致性之间做选择。</p>
+<h3 id="缺点-2">缺点</h3>
+<p><strong>① 不同模式的一致性保证不同</strong></p>
+<p>Global 模式在同区域内提供强一致性，但跨区域读取可能短暂读到旧数据。</p>
+<p>如果业务要求全球用户立即看到最新版本，需要考虑 Multi-region 或 Single-region 等模式。</p>
+<p><strong>② 生态和市场验证不如 AWS</strong></p>
+<p>遇到复杂问题时，相关案例、第三方集成和社区资料相对较少。</p>
+<p><strong>③ 按请求计费不一定最便宜</strong></p>
+<p>对于海量小对象，仍然要认真计算 API 成本。</p>
+<h3 id="我的建议-2">我的建议</h3>
+<p>如果你正在做：</p>
+<ul>
+<li>全球化 AI 产品</li>
+<li>多区域应用</li>
+<li>全球用户上传和下载</li>
+<li>跨云 GPU 计算</li>
+<li>AI 数据集管理</li>
+</ul>
+<p>我会认真对比 Tigris 和 R2。</p>
+<p><strong>R2 更像是为低成本内容分发而生，Tigris 更值得那些希望简化全球数据分布的团队研究。</strong></p>
+<hr>
+<h2 id="六vercel-blob你买的其实是开发时间">六、Vercel Blob：你买的其实是开发时间</h2>
+<p>官网：<a href="https://vercel.com/docs/vercel-blob">vercel.com/docs/vercel-blob</a></p>
+<p>如果你的技术栈是 Next.js + Vercel，Vercel Blob 可能是开发体验最舒服的选择之一。</p>
+<p>上传一个文件可以简单到：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-0-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-0-5">5</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">import</span> { put } <span style="color:#007020;font-weight:bold">from</span> <span style="color:#4070a0">&#39;@vercel/blob&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">const</span> blob <span style="color:#666">=</span> <span style="color:#007020;font-weight:bold">await</span> put(<span style="color:#4070a0">&#39;avatar.png&#39;</span>, file, {
+</span></span><span style="display:flex;"><span>  access<span style="color:#666">:</span> <span style="color:#4070a0">&#39;public&#39;</span>,
+</span></span><span style="display:flex;"><span>});</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>不需要先研究复杂的 Bucket Policy、IAM 和 Endpoint 配置。</p>
+<h3 id="价格-3">价格</h3>
+<p>以常见地区按量价格为例：</p>
+<ul>
+<li>存储：$0.023/GB/月</li>
+<li>数据传输：$0.05/GB</li>
+<li>100 万次简单操作：$0.40</li>
+<li>100 万次高级操作：$5</li>
+<li>CDN 请求和部分回源费用另计</li>
+</ul>
+<p>实际价格与地区、套餐和抵扣额度有关。</p>
+<h3 id="优点-3">优点</h3>
+<ul>
+<li>与 Next.js 和 Vercel 深度集成</li>
+<li>SDK 简单易用</li>
+<li>支持客户端直接上传</li>
+<li>支持公开及私有文件</li>
+<li>自带 CDN 分发能力</li>
+<li>减少基础设施配置工作</li>
+</ul>
+<p>对于一个周末需要完成的 MVP，这些体验可能比每个月节省 $10 更重要。</p>
+<h3 id="缺点-3">缺点</h3>
+<p><strong>① 数据传输成本并不低</strong></p>
+<p>当你的产品开始产生大量图片和视频访问时，成本会明显上升。</p>
+<p><strong>② 不应该把它当成另一个标准 S3 Endpoint</strong></p>
+<p>Vercel Blob 主要通过自己的 SDK 和 API 提供能力。</p>
+<p>如果业务逻辑大量依赖其专有接口，未来迁移需要额外改造。</p>
+<p><strong>③ 大文件和私有文件需要特别关注计费路径</strong></p>
+<p>根据官方文档，超过 512MB 的 Blob 不会命中缓存。</p>
+<p>私有文件如果通过 Function 代理给用户，还可能产生额外的函数响应传输费用。</p>
+<h3 id="我的建议-3">我的建议</h3>
+<p>适合：</p>
+<ul>
+<li>快速验证产品</li>
+<li>用户头像</li>
+<li>表单附件</li>
+<li>小型 CMS</li>
+<li>内部管理系统</li>
+<li>流量较小的 SaaS</li>
+</ul>
+<p>如果你的产品核心就是大量图片或视频分发，我会从第一天考虑 R2 或 Tigris。</p>
+<p><strong>Vercel Blob 的核心优势是降低开发成本，而不是降低大规模存储成本。</strong></p>
+<hr>
+<h2 id="七railway-buckets一个被低估的选择">七、Railway Buckets：一个被低估的选择</h2>
+<p>官网：<a href="https://docs.railway.com/storage-buckets">docs.railway.com/storage-buckets</a></p>
+<p>很多人使用 Railway 部署应用和数据库，却忽略了它已经提供原生的 S3 兼容对象存储。</p>
+<p>而且它的计费模型非常有竞争力。</p>
+<h3 id="价格-4">价格</h3>
+<ul>
+<li>存储：$0.015/GB/月</li>
+<li>Bucket 出网：免费</li>
+<li>S3 API 操作：免费</li>
+<li>数据取回：免费</li>
+<li>无最低存储期限</li>
+</ul>
+<p>仅从对象存储的价格来看，非常激进。</p>
+<h3 id="优点-4">优点</h3>
+<p><strong>① 不收取 API 请求费用</strong></p>
+<p>这是它和 R2、Tigris 最大的区别之一。</p>
+<p>假设你的业务每个月产生 10 亿次对象读取：</p>
+<ul>
+<li>R2：约 $356</li>
+<li>Tigris：约 $500</li>
+<li>Railway Buckets：$0</li>
+</ul>
+<p>这里仅比较 API 请求费用，不包含其他服务成本。</p>
+<p>对于海量小文件场景，这个差异非常明显。</p>
+<p><strong>② 与 Railway 项目集成简单</strong></p>
+<p>应用、数据库、对象存储可以在同一个项目内管理，减少创业初期的基础设施复杂度。</p>
+<p><strong>③ 支持 S3 SDK</strong></p>
+<p>不需要完全依赖 Railway 专属 SDK。</p>
+<h3 id="缺点-4">缺点</h3>
+<p><strong>① 目前仅支持私有 Bucket</strong></p>
+<p>如果要公开分发文件，需要通过预签名 URL，或者由后端代理。</p>
+<p>这意味着它不如 R2 那样适合直接构建公开静态资源域名。</p>
+<p><strong>② Bucket 免费出网，不代表整个应用免费出网</strong></p>
+<p>这是一个非常容易踩的坑。</p>
+<p>假设你的架构是：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-1-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-1-5">5</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Railway Bucket
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>Railway 后端服务
+</span></span><span style="display:flex;"><span>       ↓
+</span></span><span style="display:flex;"><span>     用户</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>Bucket 本身没有出网费用。</p>
+<p>但是后端服务将文件发送给用户时，会产生 Service Egress。</p>
+<p>按照 $0.05/GB 计算，10TB 流量就是：</p>
+<p><strong>$500。</strong></p>
+<p>更合理的架构是：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-2-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-2-3">3</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>用户 → 后端鉴权 → 获取预签名 URL
+</span></span><span style="display:flex;"><span>                         ↓
+</span></span><span style="display:flex;"><span>用户 ←────── 直接从 Bucket 下载</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>同样是 Railway，同样是 10TB 下载。</p>
+<p>仅仅改变文件传输路径，就可能省下 $500。</p>
+<p>此外，从 Railway 服务上传文件到 Bucket，也可能产生服务端出网费用。</p>
+<p><strong>③ 产品能力相对基础</strong></p>
+<p>目前只有标准存储层，Hobby 套餐还有 1TB 的合计容量限制。</p>
+<h3 id="我的建议-4">我的建议</h3>
+<p>如果你的后端已经部署在 Railway，并且业务主要是：</p>
+<ul>
+<li>私有用户文件</li>
+<li>SaaS 附件</li>
+<li>文档管理</li>
+<li>高频小文件读写</li>
+<li>需要鉴权的文件下载</li>
+</ul>
+<p>Railway Buckets 非常值得考虑。</p>
+<p><strong>尤其是高请求量、低单文件体积的业务，它可能是这几个托管方案中最便宜的一个。</strong></p>
+<hr>
+<h2 id="八minio开源免费可能是最昂贵的选择">八、MinIO：开源免费，可能是最昂贵的选择</h2>
+<p>GitHub：<a href="https://github.com/minio/minio">github.com/minio/minio</a></p>
+<p>很多技术创业者看到 AWS 的存储账单后，第一反应是：</p>
+<blockquote>
+<p>为什么不买一台大硬盘服务器，然后自己部署 MinIO？</p>
+</blockquote>
+<p>这个想法完全合理。</p>
+<p>但你需要知道自己究竟在承担什么。</p>
+<h3 id="首先一个非常重要的变化">首先，一个非常重要的变化</h3>
+<p><strong>MinIO 原开源 GitHub 仓库已于 2026 年 4 月 25 日归档，不再维护。</strong></p>
+<p>目前官方指向 AIStor Free 和 AIStor Enterprise 等替代产品。</p>
+<p>这意味着，今天选择 MinIO，已经不能完全参考过去那些开源部署教程。</p>
+<p>需要重新评估维护状态、安全更新、AGPLv3 许可证义务以及商业支持。</p>
+<h3 id="优点-5">优点</h3>
+<ul>
+<li>数据完全由自己控制</li>
+<li>S3 API 兼容</li>
+<li>可以使用自有服务器和磁盘</li>
+<li>局域网内可以获得很高的吞吐量</li>
+<li>适合私有化部署</li>
+<li>大规模稳定负载下可能拥有成本优势</li>
+</ul>
+<h3 id="缺点-5">缺点</h3>
+<p>自己部署意味着你需要负责：</p>
+<ul>
+<li>硬盘故障</li>
+<li>数据冗余</li>
+<li>网络故障</li>
+<li>异地灾备</li>
+<li>安全更新</li>
+<li>容量扩展</li>
+<li>数据恢复</li>
+<li>监控告警</li>
+</ul>
+<p>买了 10TB 硬盘，不代表你拥有了 10TB 可靠的生产存储。</p>
+<p>冗余、备份和容灾都需要额外容量。</p>
+<p>而且，<strong>数据冗余不等于数据备份。</strong></p>
+<p>一次错误删除、错误脚本或者凭证泄露，仍然可能让你失去全部数据。</p>
+<h3 id="算一笔创业者经常忽略的账">算一笔创业者经常忽略的账</h3>
+<p>假设：</p>
+<ul>
+<li>托管对象存储：$150/月</li>
+<li>自建服务器：$60/月</li>
+<li>每月节省：$90</li>
+</ul>
+<p>但如果你每个月需要花 3 小时维护存储系统，按每小时 $50 的工程时间计算：</p>
+<p>你的真实成本已经变成了 $210。</p>
+<p>还没有计算事故风险。</p>
+<h3 id="我的建议-5">我的建议</h3>
+<p>适合：</p>
+<ul>
+<li>已经拥有服务器和运维团队</li>
+<li>企业私有化部署</li>
+<li>内网 AI 训练集群</li>
+<li>大规模、长期稳定的数据存储</li>
+<li>有特殊数据主权需求的业务</li>
+</ul>
+<p>不推荐早期个人开发者为了节省几十美元，就把自己变成存储系统管理员。</p>
+<p><strong>对于创业者来说，最贵的资源通常不是磁盘，而是自己的时间。</strong></p>
+<hr>
+<h2 id="九juicefs它不是-s3-的竞争对手而是-s3-的另一种使用方式">九、JuiceFS：它不是 S3 的竞争对手，而是 S3 的另一种使用方式</h2>
+<p>官网：<a href="https://juicefs.com/">juicefs.com</a></p>
+<p>JuiceFS 经常被放在对象存储的对比列表里。</p>
+<p>但严格来说，它和前面的产品并不在同一个层级。</p>
+<p>JuiceFS 是一个分布式文件系统。</p>
+<p>它可以将底层的对象存储，转换为应用程序熟悉的文件系统。</p>
+<h3 id="普通对象存储的使用方式">普通对象存储的使用方式</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-3-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-3-4">4</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>s3<span style="color:#666">.</span>get_object(
+</span></span><span style="display:flex;"><span>    Bucket<span style="color:#666">=</span><span style="color:#4070a0">&#34;datasets&#34;</span>,
+</span></span><span style="display:flex;"><span>    Key<span style="color:#666">=</span><span style="color:#4070a0">&#34;images/001.jpg&#34;</span>
+</span></span><span style="display:flex;"><span>)</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="使用-juicefs">使用 JuiceFS</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-4-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-4-2">2</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">with</span> <span style="color:#007020">open</span>(<span style="color:#4070a0">&#34;/mnt/datasets/images/001.jpg&#34;</span>, <span style="color:#4070a0">&#34;rb&#34;</span>) <span style="color:#007020;font-weight:bold">as</span> f:
+</span></span><span style="display:flex;"><span>    data <span style="color:#666">=</span> f<span style="color:#666">.</span>read()</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>你的应用不需要关心底层存储在哪里。</p>
+<p>它看起来就像一个本地硬盘。</p>
+<h3 id="juicefs-的架构">JuiceFS 的架构</h3>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-5">5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-6">6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-7">7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-8">8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-5-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-5-9">9</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>       应用 / AI 训练任务
+</span></span><span style="display:flex;"><span>               │
+</span></span><span style="display:flex;"><span>        POSIX 文件系统
+</span></span><span style="display:flex;"><span>               │
+</span></span><span style="display:flex;"><span>            JuiceFS
+</span></span><span style="display:flex;"><span>           /       \
+</span></span><span style="display:flex;"><span>          /         \
+</span></span><span style="display:flex;"><span>     元数据服务     对象存储
+</span></span><span style="display:flex;"><span>    Redis/MySQL    S3/R2/MinIO</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<h3 id="优点-6">优点</h3>
+<p><strong>① POSIX 兼容</strong></p>
+<p>大量传统软件、Python 库、机器学习框架都可以直接使用，无需重写对象存储访问逻辑。</p>
+<p><strong>② 多台服务器共享文件系统</strong></p>
+<p>多个训练节点、容器或者服务器可以挂载同一个文件系统。</p>
+<p><strong>③ 本地缓存</strong></p>
+<p>对于反复读取相同数据集的 AI 训练任务，本地 SSD 缓存可以显著减少重复远程读取。</p>
+<p><strong>④ 存储和计算解耦</strong></p>
+<p>计算节点可以按需创建和销毁，数据依然保留在远端对象存储中。</p>
+<h3 id="缺点-6">缺点</h3>
+<p><strong>① 它并没有消除底层存储费用</strong></p>
+<p>你依然需要支付：</p>
+<ul>
+<li>对象存储费用</li>
+<li>元数据数据库费用</li>
+<li>API 请求费用</li>
+<li>可能存在的网络传输费用</li>
+<li>缓存磁盘费用</li>
+</ul>
+<p><strong>② 多了一层需要维护的基础设施</strong></p>
+<p>尤其是社区版，元数据服务的可用性、备份和恢复非常重要。</p>
+<p>如果元数据丢失，仅仅保留底层对象数据，并不能直接恢复原来的完整目录结构。</p>
+<p><strong>③ 并不是所有文件访问模式都适合</strong></p>
+<p>随机写入、海量元数据操作以及高延迟跨区域访问，都需要进行实际性能测试。</p>
+<h3 id="我的建议-6">我的建议</h3>
+<p>如果你正在做：</p>
+<ul>
+<li>AI 模型训练</li>
+<li>分布式推理</li>
+<li>Kubernetes 共享存储</li>
+<li>大规模数据处理</li>
+<li>多台 GPU 机器共享数据集</li>
+<li>传统应用向云端迁移</li>
+</ul>
+<p>JuiceFS 非常值得研究。</p>
+<p>但如果你的需求只是用户上传头像，使用 JuiceFS 就属于过度设计。</p>
+<hr>
+<h2 id="十七种方案横向对比">十、七种方案横向对比</h2>
+<table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>AWS S3</th>
+					<th>R2</th>
+					<th>Tigris</th>
+					<th>Vercel Blob</th>
+					<th>Railway</th>
+					<th>MinIO</th>
+					<th>JuiceFS</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>托管存储</td>
+					<td>✅</td>
+					<td>✅</td>
+					<td>✅</td>
+					<td>✅</td>
+					<td>✅</td>
+					<td>自建为主</td>
+					<td>依赖底层</td>
+			</tr>
+			<tr>
+					<td>免费出网</td>
+					<td>❌</td>
+					<td>✅</td>
+					<td>✅</td>
+					<td>❌</td>
+					<td>✅</td>
+					<td>看服务器</td>
+					<td>看底层</td>
+			</tr>
+			<tr>
+					<td>免费 API</td>
+					<td>❌</td>
+					<td>有额度</td>
+					<td>有额度</td>
+					<td>有额度</td>
+					<td>✅</td>
+					<td>自建承担</td>
+					<td>看底层</td>
+			</tr>
+			<tr>
+					<td>S3 接口</td>
+					<td>原生</td>
+					<td>兼容</td>
+					<td>兼容</td>
+					<td>专有 SDK</td>
+					<td>兼容</td>
+					<td>兼容</td>
+					<td>可用网关</td>
+			</tr>
+			<tr>
+					<td>POSIX 文件系统</td>
+					<td>❌</td>
+					<td>❌</td>
+					<td>❌</td>
+					<td>❌</td>
+					<td>❌</td>
+					<td>❌</td>
+					<td>✅</td>
+			</tr>
+			<tr>
+					<td>开发难度</td>
+					<td>中</td>
+					<td>低</td>
+					<td>低</td>
+					<td>极低</td>
+					<td>低</td>
+					<td>高</td>
+					<td>较高</td>
+			</tr>
+			<tr>
+					<td>运维负担</td>
+					<td>低</td>
+					<td>低</td>
+					<td>低</td>
+					<td>极低</td>
+					<td>极低</td>
+					<td>高</td>
+					<td>中高</td>
+			</tr>
+			<tr>
+					<td>最突出优势</td>
+					<td>生态</td>
+					<td>分发成本</td>
+					<td>全球分布</td>
+					<td>开发体验</td>
+					<td>请求成本</td>
+					<td>数据控制</td>
+					<td>共享文件系统</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>这里比较的是产品原生主要能力，不包含额外网关、挂载工具及第三方服务。</em></p>
+<hr>
+<h2 id="十一如果我是创业者我会怎么选">十一、如果我是创业者，我会怎么选？</h2>
+<h3 id="场景一一个人开发-ai-saas">场景一：一个人开发 AI SaaS</h3>
+<p>技术栈：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-6-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-6-5">5</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Frontend: Next.js + Vercel
+</span></span><span style="display:flex;"><span>Backend: Railway
+</span></span><span style="display:flex;"><span>Database: PostgreSQL
+</span></span><span style="display:flex;"><span>Storage: Cloudflare R2
+</span></span><span style="display:flex;"><span>CDN: Cloudflare</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>这是我很喜欢的一套组合。</p>
+<p>不需要因为前端部署在 Vercel，就必须使用 Vercel Blob。</p>
+<p>也不需要因为后端部署在 Railway，就必须使用 Railway Buckets。</p>
+<p>选择每个平台最适合自己的部分。</p>
+<hr>
+<h3 id="场景二ai-图片和视频生成产品">场景二：AI 图片和视频生成产品</h3>
+<p>优先考虑：</p>
+<p><strong>Cloudflare R2 / Tigris</strong></p>
+<p>这类产品的特点是：</p>
+<ul>
+<li>文件体积大</li>
+<li>用户重复访问</li>
+<li>下载量高</li>
+<li>流量难以预测</li>
+</ul>
+<p>免费出网能够显著降低产品爆发式增长时的财务风险。</p>
+<p>如果涉及大规模视频播放，还需要单独评估转码、流媒体协议、缓存策略以及平台服务条款。</p>
+<hr>
+<h3 id="场景三企业级-b2b-saas">场景三：企业级 B2B SaaS</h3>
+<p>优先考虑：</p>
+<p><strong>AWS S3</strong></p>
+<p>客户可能要求：</p>
+<ul>
+<li>数据区域限制</li>
+<li>审计日志</li>
+<li>权限隔离</li>
+<li>长期归档</li>
+<li>数据不可篡改</li>
+<li>安全合规</li>
+</ul>
+<p>这时候，每个月节省 $50 已经不是最重要的事情。</p>
+<hr>
+<h3 id="场景四大量私有文件和高频-api-请求">场景四：大量私有文件和高频 API 请求</h3>
+<p>优先考虑：</p>
+<p><strong>Railway Buckets</strong></p>
+<p>尤其是：</p>
+<ul>
+<li>文档协作</li>
+<li>私有知识库</li>
+<li>SaaS 文件附件</li>
+<li>高频小文件读取</li>
+<li>需要身份验证的文件分享</li>
+</ul>
+<p>通过预签名 URL 让客户端直接访问 Bucket。</p>
+<p>不要让应用服务器无意义地转发每一个文件。</p>
+<hr>
+<h3 id="场景五全球化产品多区域部署">场景五：全球化产品，多区域部署</h3>
+<p>优先考虑：</p>
+<p><strong>Tigris</strong></p>
+<p>如果你的计算节点分布在美国、欧洲和亚洲，用户也来自全球不同地区，Tigris 的数据分布机制值得进行实际测试。</p>
+<p>尤其需要测试各区域的首次读取延迟、P95 延迟和跨区域一致性。</p>
+<hr>
+<h3 id="场景六多-gpu-节点共享-ai-数据集">场景六：多 GPU 节点，共享 AI 数据集</h3>
+<p>优先考虑：</p>
+<p><strong>JuiceFS + 对象存储 + 本地 NVMe 缓存</strong></p>
+<p>这种情况下，你真正需要的可能已经不只是对象存储。</p>
+<p>而是一个可以被多台计算节点共享、能够缓存热点数据、兼容现有训练代码的分布式文件系统。</p>
+<hr>
+<h3 id="场景七我只有一个周末验证-mvp">场景七：我只有一个周末验证 MVP</h3>
+<p>优先考虑：</p>
+<p><strong>Vercel Blob / Railway Buckets</strong></p>
+<p>这个阶段，最重要的事情是找到第一个愿意付费的用户。</p>
+<p>不是设计一个可以支撑千万用户的存储架构。</p>
+<hr>
+<h2 id="十二比选择哪家存储更重要的-5-个建议">十二、比选择哪家存储更重要的 5 个建议</h2>
+<h3 id="1-数据库里尽量不要存储服务商的完整-url">1. 数据库里尽量不要存储服务商的完整 URL</h3>
+<p>不推荐：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-7-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-7-1">1</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://xxx.r2.dev/uploads/abc.png</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>更推荐：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-8-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-8-1">1</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>uploads/abc.png</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>数据库保存 Object Key，访问地址由应用根据配置生成。</p>
+<p>有条件的话，使用自己的资源域名：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-9-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-9-1">1</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://cdn.yourdomain.com/uploads/abc.png</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>未来更换存储服务商时，不需要批量修改几百万条数据库记录。</p>
+<h3 id="2-封装自己的-storage-adapter">2. 封装自己的 Storage Adapter</h3>
+<p>业务层只需要依赖几个基础操作：</p>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-1">1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-2">2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-3">3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-4">4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-10-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-10-5">5</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#007020;font-weight:bold">interface</span> Storage {
+</span></span><span style="display:flex;"><span>  upload(key: <span style="color:#902000">string</span>, data: <span style="color:#902000">Buffer</span>)<span style="color:#666">:</span> Promise&lt;<span style="color:#062873;font-weight:bold">void</span>&gt;;
+</span></span><span style="display:flex;"><span>  <span style="color:#007020;font-weight:bold">delete</span>(key: <span style="color:#902000">string</span>)<span style="color:#666">:</span> Promise&lt;<span style="color:#062873;font-weight:bold">void</span>&gt;;
+</span></span><span style="display:flex;"><span>  getUrl(key: <span style="color:#902000">string</span>)<span style="color:#666">:</span> Promise&lt;<span style="color:#062873;font-weight:bold">string</span>&gt;;
+</span></span><span style="display:flex;"><span>}</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>不要让整个应用到处充斥某一家服务商的 SDK。</p>
+<p>你不需要过度抽象，但应该保留迁移的能力。</p>
+<h3 id="3-优先使用客户端直传和直下">3. 优先使用客户端直传和直下</h3>
+<p>不要让大文件经过你的业务服务器。</p>
+<p>通过短期预签名 URL、权限验证和上传限制，让客户端直接访问对象存储。</p>
+<p>既能降低流量成本，也能减少内存占用和服务器压力。</p>
+<h3 id="4-设置生命周期规则">4. 设置生命周期规则</h3>
+<p>AI 产品尤其容易积累大量无价值的数据：</p>
+<ul>
+<li>临时上传文件</li>
+<li>失败任务的中间产物</li>
+<li>未完成的分片上传</li>
+<li>用户从未下载的生成结果</li>
+<li>过期缓存</li>
+</ul>
+<p>根据产品承诺和数据保留要求，设置自动清理策略。</p>
+<p>最便宜的存储，是不再保存没有价值的数据。</p>
+<h3 id="5-不要把高持久性当成备份">5. 不要把高持久性当成备份</h3>
+<p>即使服务商提供极高的数据持久性，也无法替你解决所有问题。</p>
+<p>误删除、应用 Bug、凭证泄露、账户异常，都可能导致数据损失。</p>
+<p>重要的数据应该有独立的备份和经过测试的恢复方案。</p>
+<hr>
+<h2 id="最后给创业者一个简单的决策树">最后，给创业者一个简单的决策树</h2>
+<div class="highlight-container">
+
+  <button class="copy-code-btn outline">Copy</button>
+
+  
+  <div class="highlight"><div style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-1"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-1"> 1</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-2"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-2"> 2</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-3"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-3"> 3</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-4"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-4"> 4</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-5"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-5"> 5</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-6"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-6"> 6</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-7"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-7"> 7</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-8"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-8"> 8</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-9"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-9"> 9</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-10"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-10">10</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-11"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-11">11</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-12"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-12">12</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-13"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-13">13</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-14"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-14">14</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-15"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-15">15</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-16"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-16">16</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-17"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-17">17</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-18"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-18">18</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-19"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-19">19</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-20"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-20">20</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-21"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-21">21</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-22"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-22">22</a>
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f" id="hl-11-23"><a style="outline:none;text-decoration:none;color:inherit" href="#hl-11-23">23</a>
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>你需要 POSIX 文件系统吗？
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>├── 是 → JuiceFS + 对象存储
+</span></span><span style="display:flex;"><span>│
+</span></span><span style="display:flex;"><span>└── 否
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 必须私有化部署？
+</span></span><span style="display:flex;"><span>    │   └── 评估 MinIO / AIStor 等自建方案
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 深度依赖 AWS 或企业合规？
+</span></span><span style="display:flex;"><span>    │   └── AWS S3
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 大量公开图片、文件下载？
+</span></span><span style="display:flex;"><span>    │   └── Cloudflare R2
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 全球多区域数据访问？
+</span></span><span style="display:flex;"><span>    │   └── Tigris
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    ├── 高频请求、私有文件？
+</span></span><span style="display:flex;"><span>    │   └── Railway Buckets
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    └── 只想尽快上线 MVP？
+</span></span><span style="display:flex;"><span>        └── Vercel Blob</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</div>
+<p>如果一定要我给出一个主观结论：</p>
+<ul>
+<li><strong>默认首选：Cloudflare R2</strong></li>
+<li><strong>最值得关注：Tigris</strong></li>
+<li><strong>最被低估：Railway Buckets</strong></li>
+<li><strong>开发体验优先：Vercel Blob</strong></li>
+<li><strong>企业级首选：AWS S3</strong></li>
+<li><strong>私有化部署：审慎评估 MinIO / AIStor</strong></li>
+<li><strong>AI 分布式文件系统：JuiceFS</strong></li>
+</ul>
+<p>但没有任何一种方案适合所有创业公司。</p>
+<p>在产品还没有用户的时候，开发效率比存储单价重要。</p>
+<p>在产品开始增长的时候，单位经济模型比开发体验重要。</p>
+<p>在产品进入企业市场之后，数据安全和可靠性可能比价格更重要。</p>
+<p><strong>创业者真正应该追求的，不是找到全世界最便宜的对象存储，而是找到一个不会因为产品成功，反而让自己亏钱的存储架构。</strong></p>
+<p>你现在用的是哪家对象存储？每个月的账单是多少？</p>
+<hr>
+<h3 id="参考资料">参考资料</h3>
+<ul>
+<li><a href="https://aws.amazon.com/s3/pricing/">AWS S3 官方定价</a></li>
+<li><a href="https://developers.cloudflare.com/r2/pricing/">Cloudflare R2 官方定价</a></li>
+<li><a href="https://developers.cloudflare.com/r2/api/s3/api/">Cloudflare R2 S3 API 兼容性</a></li>
+<li><a href="https://www.tigrisdata.com/pricing/">Tigris 官方定价</a></li>
+<li><a href="https://www.tigrisdata.com/docs/concepts/consistency/">Tigris 数据一致性</a></li>
+<li><a href="https://vercel.com/docs/vercel-blob/usage-and-pricing">Vercel Blob 官方定价</a></li>
+<li><a href="https://docs.railway.com/storage-buckets/billing">Railway Buckets 官方定价</a></li>
+<li><a href="https://github.com/minio/minio">MinIO GitHub</a></li>
+<li><a href="https://juicefs.com/docs/community/introduction/">JuiceFS 官方架构介绍</a></li>
+</ul>
+
+        </div>
+
+        
+        
+<div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">文章作者</span>
+    <span class="item-content">wanzi</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">上次更新</span>
+    <span class="item-content">
+      2026-12-29
+      
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">许可协议</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+
+        
+        
+<div class="post-reward">
+  <input type="checkbox" name="reward" id="reward" hidden />
+  <label class="reward-button" for="reward">赞赏支持</label>
+  <div class="qr-code">
+    
+    
+    
+  </div>
+</div>
+
+
+        <footer class="post-footer">
+          <div class="post-tags">
+              <a href="https://wanzi.dev/zh-cn/tags/%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8/">对象存储</a>
+                <a href="https://wanzi.dev/zh-cn/tags/aws/">AWS</a>
+                <a href="https://wanzi.dev/zh-cn/tags/cloudflare-r2/">Cloudflare R2</a>
+                <a href="https://wanzi.dev/zh-cn/tags/tigris/">Tigris</a>
+                <a href="https://wanzi.dev/zh-cn/tags/vercel-blob/">Vercel Blob</a>
+                <a href="https://wanzi.dev/zh-cn/tags/railway/">Railway</a>
+                <a href="https://wanzi.dev/zh-cn/tags/minio/">MinIO</a>
+                <a href="https://wanzi.dev/zh-cn/tags/juicefs/">JuiceFS</a>
+                
+            </div>
+
+
+          
+          <nav class="post-nav">
+            
+            
+              <a class="next" href="/zh-cn/post/ai-sdd-openspec-develop/">
+                <span class="next-text nav-default">Openspec进行存量项目开发</span>
+                <span class="prev-text nav-mobile">下一篇</span>
+                
+                <i class="iconfont">
+                  
+<svg aria-hidden="true" class="lucide lucide-chevron-right hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"/></svg>
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+        
+      
+
+
+      
+      
+
+  
+
+  
+  
+    <div class="comment">
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="wzdushu/wzdushu.github.io"
+    data-repo-id="R_kgDONA8Shg"
+    data-category="General"
+    data-category-id="DIC_kwDONA8Shs4CjwIH"
+    data-mapping="title"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    
+      data-loading="lazy"
+    
+    crossorigin="anonymous"
+    async
+  ></script>
+</div>
+
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    <aside class="right-sidebar">
+      
+    </aside>
+  </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="colophon">
+  <span>© 2018–2026 丸子有记</span>
+  <a href="/zh-cn/">Wanzi</a>
+  <a href="/zh-cn/index.xml">RSS</a>
+  <span><a href="https://www.foreverblog.cn/">Forever Blog</a></span>
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.33b3b99842c256a452cd35401b15239cb302bca77db5c95f27b76d844fced5dc.js" integrity="sha256-M7O5mELCVqRSzTVAGxUjnLMCvKd9tclfJ7dthE/O1dw=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
